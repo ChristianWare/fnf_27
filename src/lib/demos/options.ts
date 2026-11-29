@@ -2,8 +2,8 @@
 // when making one, and the photos each starts with. Safe anywhere.
 //
 // The markets match the demo platform's (fnf-demos, src/markets/): each
-// brings its airports, areas, wording and photos. A preview only chooses
-// the market and whether to swap in the prospect's own two photos.
+// brings its airports, areas, wording and home page video. A preview only
+// chooses the market and whether to swap in the prospect's own two photos.
 
 export type DemoAirport = {
   code: string;
@@ -20,40 +20,16 @@ export type DemoMarket = {
   airports: DemoAirport[];
   /** The neighborhoods and suburbs the site names. */
   areas: string[];
-  /** A small copy of the market's home page hero, for the form. */
-  heroThumb: string;
   /** Other states whose prospects this market fits (DC's suburbs). */
   alsoStates?: string[];
   /** How it's named, when "<city>, <state>" doesn't read right. */
   label?: string;
 };
 
-/** "Phoenix, AZ", "Washington, DC", "Florida (statewide)". */
+/** "Phoenix, AZ", or the label when there is one. */
 export const marketLabel = (m: DemoMarket) => m.label ?? `${m.city}, ${m.state}`;
 
 export const DEMO_MARKETS: DemoMarket[] = [
-  {
-    id: "las-vegas",
-    city: "Las Vegas",
-    state: "NV",
-    timeZone: "Pacific",
-    airports: [
-      { code: "LAS", name: "Harry Reid International", kind: "commercial" },
-      { code: "HND", name: "Henderson Executive", kind: "private" },
-      { code: "VGT", name: "North Las Vegas", kind: "private" },
-      { code: "BLD", name: "Boulder City", kind: "tours" },
-    ],
-    areas: [
-      "The Strip",
-      "Downtown",
-      "Henderson",
-      "Summerlin",
-      "North Las Vegas",
-      "Boulder City",
-      "Lake Las Vegas",
-    ],
-    heroThumb: "/demos/las-vegas-hero.jpg",
-  },
   {
     id: "phoenix",
     city: "Phoenix",
@@ -74,7 +50,27 @@ export const DEMO_MARKETS: DemoMarket[] = [
       "Paradise Valley",
       "Glendale",
     ],
-    heroThumb: "/demos/phoenix-hero.jpg",
+  },
+  {
+    id: "las-vegas",
+    city: "Las Vegas",
+    state: "NV",
+    timeZone: "Pacific",
+    airports: [
+      { code: "LAS", name: "Harry Reid International", kind: "commercial" },
+      { code: "HND", name: "Henderson Executive", kind: "private" },
+      { code: "VGT", name: "North Las Vegas", kind: "private" },
+      { code: "BLD", name: "Boulder City", kind: "tours" },
+    ],
+    areas: [
+      "The Strip",
+      "Downtown",
+      "Henderson",
+      "Summerlin",
+      "North Las Vegas",
+      "Boulder City",
+      "Lake Las Vegas",
+    ],
   },
   {
     id: "los-angeles",
@@ -96,7 +92,6 @@ export const DEMO_MARKETS: DemoMarket[] = [
       "Burbank",
       "Malibu",
     ],
-    heroThumb: "/demos/los-angeles-hero.jpg",
   },
   {
     id: "atlanta",
@@ -109,56 +104,16 @@ export const DEMO_MARKETS: DemoMarket[] = [
       { code: "FTY", name: "Fulton County", kind: "private" },
     ],
     areas: ["Buckhead", "Midtown", "Downtown", "Alpharetta", "Sandy Springs", "Decatur", "The Battery Atlanta"],
-    heroThumb: "/demos/atlanta-hero.jpg",
-  },
-  {
-    id: "washington-dc",
-    city: "Washington, DC",
-    state: "DC",
-    alsoStates: ["MD", "VA"],
-    label: "Washington, DC",
-    timeZone: "Eastern",
-    airports: [
-      { code: "DCA", name: "Reagan National", kind: "commercial" },
-      { code: "IAD", name: "Dulles", kind: "commercial" },
-      { code: "BWI", name: "BWI", kind: "commercial" },
-      { code: "HEF", name: "Manassas", kind: "private" },
-    ],
-    areas: ["Georgetown", "Downtown", "Capitol Hill", "Arlington", "Alexandria", "Bethesda", "Tysons"],
-    heroThumb: "/demos/washington-dc-hero.jpg",
-  },
-  {
-    id: "florida",
-    city: "Florida",
-    state: "FL",
-    label: "Florida (statewide)",
-    timeZone: "Eastern",
-    airports: [
-      { code: "MIA", name: "Miami International", kind: "commercial" },
-      { code: "FLL", name: "Fort Lauderdale", kind: "commercial" },
-      { code: "DJT", name: "Palm Beach (Trump International)", kind: "commercial" },
-      { code: "MCO", name: "Orlando", kind: "commercial" },
-      { code: "TPA", name: "Tampa", kind: "commercial" },
-      { code: "JAX", name: "Jacksonville", kind: "commercial" },
-      { code: "OPF", name: "Opa-locka", kind: "private" },
-    ],
-    areas: [
-      "Miami Beach",
-      "Brickell & Downtown Miami",
-      "Fort Lauderdale",
-      "Palm Beach",
-      "Orlando",
-      "Tampa & St. Pete",
-      "Jacksonville",
-    ],
-    heroThumb: "/demos/florida-hero.jpg",
   },
 ];
 
-/** The About page photo every market starts with (small copy). */
-export const DEMO_ABOUT_THUMB = "/demos/about-hero.jpg";
+/** Small copies of the two photos every preview starts with: the round
+ *  photo in the home page's about section, under the hero, and the photo
+ *  beside the numbers in the About page's Our Story. */
+export const DEMO_HOME_THUMB = "/demos/home-photo.jpg";
+export const DEMO_ABOUT_THUMB = "/demos/about-photo.jpg";
 
-/** The market that fits a prospect's state, else Las Vegas. */
+/** The market that fits a prospect's state, else Phoenix. */
 export function marketFor(state: string): DemoMarket {
   const st = state.trim().toUpperCase();
   return DEMO_MARKETS.find((m) => m.state === st || m.alsoStates?.includes(st)) ?? DEMO_MARKETS[0];

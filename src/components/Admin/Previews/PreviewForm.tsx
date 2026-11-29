@@ -24,11 +24,11 @@ import { fmtDate } from "@/lib/dashboard/format";
 import type { ProspectView } from "@/lib/prospects/view";
 import {
   DEMO_ABOUT_THUMB,
+  DEMO_HOME_THUMB,
   DEMO_DAYS,
   DEMO_DOMAIN,
   DEMO_MARKETS,
   marketLabel,
-  type DemoMarket,
   demoSlug,
   marketFor,
 } from "@/lib/demos/options";
@@ -273,23 +273,21 @@ export default function PreviewForm({
           title='Photos'
           text={
             editing
-              ? `Swap either photo for a new one of theirs, or go back to the ${market.city} one.`
-              : `Their site starts with the ${market.city} photos. Swap either one for a photo of theirs, from their Instagram or Facebook. Used only inside their private preview.`
+              ? `Swap either photo for a new one of theirs, or go back to the standard one.`
+              : `Their site starts with our standard photos. Swap either one for a photo of theirs, from their Instagram or Facebook. Used only inside their private preview.`
           }
         >
           <div className={styles.slots}>
             <PhotoSlot
               title='Home page'
-              note='The big photo at the top.'
-              market={market}
-              defaultSrc={market.heroThumb}
+              note='The round photo in the about section, under the hero.'
+              defaultSrc={DEMO_HOME_THUMB}
               value={hero}
               onChange={setHero}
             />
             <PhotoSlot
               title='About page'
-              note='The wide photo under the heading.'
-              market={market}
+              note='The photo beside the numbers in Our Story.'
               defaultSrc={DEMO_ABOUT_THUMB}
               value={about}
               onChange={setAbout}
@@ -443,19 +441,17 @@ function Field({
   );
 }
 
-/** One of the two photos: the market's default or their own, with a
+/** One of the two photos: the standard one or their own, with a
  *  preview of whichever the site will use. */
 function PhotoSlot({
   title,
   note,
-  market,
   defaultSrc,
   value,
   onChange,
 }: {
   title: string;
   note: string;
-  market: DemoMarket;
   defaultSrc: string;
   value: PhotoChoice;
   onChange: (next: PhotoChoice) => void;
@@ -551,7 +547,7 @@ function PhotoSlot({
           className={ui.chip}
           onClick={() => onChange({ ...value, own: false })}
         >
-          The {market.city} default
+          The standard photo
         </button>
         <button
           type='button'
@@ -570,7 +566,7 @@ function PhotoSlot({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={defaultSrc} alt='' className={styles.photoImg} />
           <span className={styles.slotTag}>
-            <Pill tone='white'>{market.city} default</Pill>
+            <Pill tone='white'>Standard photo</Pill>
           </span>
         </figure>
       ) : value.file ? (
