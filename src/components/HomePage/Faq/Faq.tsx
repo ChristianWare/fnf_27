@@ -34,7 +34,7 @@ const homeFaqs: FaqItem[] = [
     question:
       "I already use Limo Anywhere or Moovs. Can I still work with you?",
     answer:
-      "Yes, in one of two ways. Keep your current software and add a custom website with Website Only at $199/mo. Or move your bookings to the Full Platform at $499/mo, which includes the website and the leads tool. Either way, the free leads tool works alongside whatever you use now.",
+      "Yes, in one of two ways. Keep your current software and add a custom website at $199/mo, with every Book now button opening the booking page you already have. Or move your bookings to the Full Platform at $499/mo, which includes the website and the leads tool. Either way, the free leads tool works alongside whatever you use now.",
   },
   {
     id: 5,

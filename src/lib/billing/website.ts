@@ -16,6 +16,7 @@ import { addActivity, setFact } from "@/lib/data/write";
 import { nextFirst } from "@/lib/dashboard/billing";
 import { money } from "@/lib/dashboard/format";
 import { PLANS } from "@/lib/dashboard/plans";
+import type { PlanId } from "@/lib/dashboard/types";
 import { recordPaidInvoice } from "./invoices";
 import {
   retryLeadsPayment,
@@ -434,7 +435,7 @@ export async function cancelEverythingNow(clientId: string) {
 /** A new plan or rate, from the next bill. Nothing prorated. */
 export async function changeWebsiteRate(
   clientId: string,
-  plan: "FULL_PLATFORM" | "WEBSITE_ONLY",
+  plan: PlanId,
   monthlyCents: number,
 ) {
   const row = await siteOf(clientId);

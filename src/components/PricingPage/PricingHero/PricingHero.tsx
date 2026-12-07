@@ -21,9 +21,9 @@ export default function PricingHero() {
                 Pricing
               </h1>
               <p className={styles.copy} data-reveal>
-                Flat monthly prices, published. Start with a free website audit
-                or 30 days of free leads, and add a website when you&apos;re
-                ready. No plan charges per-booking fees.
+                Flat monthly prices, published. Start with 30 days of free
+                leads, and add a website, with or without booking, when
+                you&apos;re ready. No plan charges per-booking fees.
               </p>
             </div>
             <ul className={styles.terms} data-reveal>
@@ -32,9 +32,8 @@ export default function PricingHero() {
             </ul>
           </div>
 
-          {/* The home page's plan cards, with the free audit added first. */}
+          {/* The home page's plan cards. */}
           <PricingPlans
-            withAudit
             help={{
               title: "Want every detail?",
               sub: "See what each plan includes, side by side.",

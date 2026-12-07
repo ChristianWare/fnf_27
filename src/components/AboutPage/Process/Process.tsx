@@ -24,8 +24,8 @@ const EASING = "cubic-bezier(0.22, 0.7, 0.2, 1)";
 const steps = [
   {
     id: 1,
-    title: "Free audit",
-    desc: "We run your site and Google profile through the audit, and we go over what's costing you bookings on a 20-minute call.",
+    title: "First call",
+    desc: "A 20-minute call. We look at your site and your Google profile together, and go over what's costing you bookings.",
     src: AuditImg,
     alt: "An operator checking his phone",
   },

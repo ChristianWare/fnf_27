@@ -55,7 +55,6 @@ const columns = [
         title: "Free tools",
         links: [
           { text: "Free leads tool", href: "/services/leads" },
-          { text: "Website audit", href: "/audit" },
           { text: "Fee calculator", href: "/tools/booking-fee-calculator" },
         ],
       },

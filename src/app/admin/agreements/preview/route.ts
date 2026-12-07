@@ -11,7 +11,7 @@ import {
   buildAgreement,
   cleanDraft,
 } from "@/lib/agreements/types";
-import { PLANS } from "@/lib/dashboard/plans";
+import { PLANS, isPlanId } from "@/lib/dashboard/plans";
 import type { PlanId } from "@/lib/dashboard/types";
 
 export async function POST(request: Request) {
@@ -40,7 +40,7 @@ export async function POST(request: Request) {
     );
   }
   const plan: PlanId =
-    input.plan && input.plan in PLANS
+    isPlanId(input.plan)
       ? input.plan
       : (client.website?.plan ?? "WEBSITE_ONLY");
   const body = buildAgreement(draft, {

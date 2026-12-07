@@ -13,9 +13,9 @@ import Arrow from "@/components/shared/icons/Arrow/Arrow";
 import SlideInImage from "@/components/shared/SlideInImage/SlideInImage";
 import Reveal from "@/components/shared/Reveal/Reveal";
 import Img1 from "../../../../public/images/leads.jpg";
-import Img2 from "../../../../public/images/websiteii.jpg";
-import Img3 from "../../../../public/images/website.jpg";
-import Img4 from "../../../../public/images/audit.jpg";
+import ImgSite from "../../../../public/images/websiteii.jpg";
+import ImgBooking from "../../../../public/images/website.jpg";
+import ImgFull from "../../../../public/images/audit.jpg";
 import PulseEyeBrow from "@/components/shared/PulseEyeBrow/PulseEyeBrow";
 
 const data = [
@@ -33,7 +33,7 @@ const data = [
     ],
     btnText: "See the Full Platform",
     href: "/services/booking-software",
-    src: Img2,
+    src: ImgFull,
   },
   {
     id: 1,
@@ -51,8 +51,8 @@ const data = [
   },
   {
     id: 3,
-    title: "Website Only",
-    price: "$199/mo + $500 setup",
+    title: "Website",
+    price: "$199/mo + $500 setup · Works with your booking software",
     bullets: [
       "Custom website",
       "SEO foundation built in",
@@ -62,22 +62,22 @@ const data = [
     ],
     btnText: "See website plans",
     href: "/services/websites",
-    src: Img3,
+    src: ImgSite,
   },
   {
     id: 4,
-    title: "Free Website Audit",
-    price: "$0 · Your score in a minute",
+    title: "Website + Booking",
+    price: "$249/mo + $500 setup · For an owner who drives",
     bullets: [
-      "What riders see on Google",
-      "Google visibility",
-      "Speed on a phone",
-      "Online booking check",
-      "AI search readiness",
+      "Custom website with booking built in",
+      "Riders see the price, book and pay",
+      "An alert the moment someone books",
+      "Booked times can't be booked twice",
+      "Move up when you hire a driver",
     ],
-    btnText: "Get a free website audit",
-    href: "/audit",
-    src: Img4,
+    btnText: "Get started",
+    href: "/register?plan=booking",
+    src: ImgBooking,
   },
 ];
 
@@ -128,7 +128,7 @@ export default function Problems() {
                 The Direct Booking Website puts your website, booking and dispatch
                 software and the leads tool in one system for $499 a month. Need
                 only one part? The leads tool and the website come on their own
-                too, and the audit is always free.
+                too, and the website comes with or without booking.
               </p>
             </div>
 

@@ -27,8 +27,9 @@
   width: 100%;
 }
 
-/* The pricing page's four plans: four across, two by two at 1468px, one
-   column at 768px. The extra class outranks the home page's rules. */
+/* All four plans: four across, two by two at 1468px, one column at 768px.
+   The extra class outranks the rules for the shorter rows on the service
+   pages. */
 .plans.plansFour {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }

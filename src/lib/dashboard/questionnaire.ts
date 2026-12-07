@@ -1,7 +1,8 @@
 // The questionnaire every website client fills in before the build: ten
 // short sections, each feeding particular pages of their site. The
-// "booking" section changes with the plan: Website Only links to the
-// booking software a client already uses; Full Platform sets up payments.
+// "booking" section changes with the plan: Website links to the booking
+// software a client already uses; Website + Booking and the Full Platform
+// set up payments.
 //
 // An admin can upload their own questions as a .md file for one client
 // (customQuestions.ts), either replacing these or added after them; with
@@ -10,6 +11,7 @@
 // Question ids are what answers are saved under, so an id that already has
 // answers keeps its meaning.
 
+import { hasBooking } from "./plans";
 import type { Answers, PlanId } from "./types";
 
 export type Question = {
@@ -49,6 +51,44 @@ const booking: Record<PlanId, Question[]> = {
       help: "The page riders use to book. Every Book now button on your new site will open it.",
       type: "url",
       placeholder: "https://",
+    },
+  ],
+  WEBSITE_BOOKING: [
+    {
+      id: "stripe",
+      label: "Do you have a Stripe account?",
+      help: "Payments go straight to your own Stripe account, with no per-booking fees.",
+      type: "choice",
+      options: ["Yes", "No, help me set one up"],
+      required: true,
+    },
+    {
+      id: "payWhen",
+      label: "When do riders pay?",
+      type: "choice",
+      options: [
+        "The full fare when they book",
+        "A deposit when they book, the rest after",
+        "After the ride",
+      ],
+      required: true,
+    },
+    {
+      id: "approveFirst",
+      label: "Should a ride be confirmed straight away?",
+      help: "Either way, you get an alert the moment someone books.",
+      type: "choice",
+      options: [
+        "Yes, confirm and charge it straight away",
+        "No, I approve each ride before the card is charged",
+      ],
+      required: true,
+    },
+    {
+      id: "notice",
+      label: "The least notice you need for a ride",
+      type: "text",
+      placeholder: "e.g. 3 hours",
     },
   ],
   FULL_PLATFORM: [
@@ -401,11 +441,10 @@ export function questionnaireFor(plan: PlanId): QuestionSection[] {
     },
     {
       id: "booking",
-      title: plan === "FULL_PLATFORM" ? "Booking and payments" : "Booking",
-      intro:
-        plan === "FULL_PLATFORM"
-          ? "How your booking system should take payments."
-          : "Where your Book now buttons should go.",
+      title: hasBooking(plan) ? "Booking and payments" : "Booking",
+      intro: hasBooking(plan)
+        ? "How your booking system should take payments."
+        : "Where your Book now buttons should go.",
       questions: booking[plan],
     },
     {

@@ -69,7 +69,7 @@
 /* ── The three plans ── */
 .plans {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.5rem;
 }
 
@@ -88,6 +88,10 @@
   --tone: var(--black);
   --ink: var(--white);
   --soft: rgb(255 255 255 / 65%);
+}
+
+.booking {
+  --tone: var(--accent1);
 }
 
 .website {
@@ -158,7 +162,7 @@
 
 .amount {
   font-family: var(--CreatoDisplayMedium);
-  font-size: 5.4rem;
+  font-size: 4.8rem;
   line-height: 1;
   letter-spacing: -2px;
   color: var(--ink);
@@ -222,6 +226,10 @@
 }
 
 .platform .tick {
+  background-color: var(--accent1);
+}
+
+.booking .tick {
   background-color: var(--accent1);
 }
 
@@ -610,11 +618,14 @@
   gap: 1rem;
 }
 
-@media screen and (max-width: 1268px) {
+/* Four across needs room: two rows of two below this. */
+@media screen and (max-width: 1368px) {
   .plans {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
+@media screen and (max-width: 1268px) {
   .amount {
     font-size: 4.6rem;
   }
@@ -624,8 +635,8 @@
   }
 }
 
-/* The plan cards stack when three no longer fit. */
-@media screen and (max-width: 968px) {
+/* The plan cards stack when two no longer fit. */
+@media screen and (max-width: 768px) {
   .plans {
     grid-template-columns: minmax(0, 1fr);
   }

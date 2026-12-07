@@ -41,11 +41,13 @@ export function stripe() {
 
 /* ── Our products in Stripe, created once and remembered ── */
 
-export type ProductKey = "FULL_PLATFORM" | "WEBSITE_ONLY" | "SETUP" | "LEADS";
+export type ProductKey =
+  "FULL_PLATFORM" | "WEBSITE_BOOKING" | "WEBSITE_ONLY" | "SETUP" | "LEADS";
 
 const PRODUCT_NAMES: Record<ProductKey, string> = {
   FULL_PLATFORM: "Full Platform",
-  WEBSITE_ONLY: "Website Only",
+  WEBSITE_BOOKING: "Website + Booking",
+  WEBSITE_ONLY: "Website",
   SETUP: "Website setup",
   LEADS: "Leads Tool",
 };

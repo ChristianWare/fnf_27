@@ -80,6 +80,7 @@ export function SiteLinks({
   previewUrl?: string;
   liveUrl?: string;
   bookingAdminUrl?: string;
+  /** Their plan includes our booking tool, so there's an admin to link. */
   platform: boolean;
 }) {
   const { run, pending } = useAction();

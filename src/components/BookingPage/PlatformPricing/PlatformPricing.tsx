@@ -1,5 +1,6 @@
-// The Full Platform, and Website Only for operators keeping their booking
-// software, in the same cards as the pricing section on the home page.
+// The Full Platform, Website + Booking for an owner who drives, and Website
+// for operators keeping their booking software, in the same cards as the
+// pricing section on the home page.
 
 import LayoutWrapper from "@/components/shared/LayoutWrapper";
 import styles from "./PlatformPricing.module.css";
@@ -7,12 +8,12 @@ import EyeBrow from "@/components/shared/EyeBrow/EyeBrow";
 import Reveal from "@/components/shared/Reveal/Reveal";
 import { PricingPlans } from "@/components/HomePage/Pricing/Pricing";
 
-// The Full Platform (2) first, then Website Only (3).
-const PLATFORM_PLANS = [2, 3];
+// The Full Platform (2) first, then Website + Booking (4) and Website (3).
+const PLATFORM_PLANS = [2, 4, 3];
 
 const help = {
   title: "Flat $499/mo, no per-booking fees.",
-  sub: "The website and the leads tool are included. Keeping your current booking software? Website Only is $199/mo.",
+  sub: "The website and the leads tool are included. Driving yourself? Website + Booking is $249/mo. Keeping your current software? A website is $199/mo.",
   href: "/pricing",
   text: "See full pricing",
 };

@@ -1,6 +1,6 @@
 // A client's initials in a square, colored by their plan: black for the
-// Full Platform, lime for Website Only, lavender for the Leads Tool and
-// yellow for a new sign-up. The same colors as the plan cards.
+// Full Platform, mint for Website + Booking, lime for Website, lavender
+// for the Leads Tool and yellow for a new sign-up. The same colors as the plan cards.
 
 import styles from "./Mark.module.css";
 import type { ClientKind } from "@/lib/admin/derive";

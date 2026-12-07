@@ -87,6 +87,10 @@
   color: var(--white);
 }
 
+.booking {
+  background-color: var(--accent1);
+}
+
 .website {
   background-color: var(--accent3);
 }

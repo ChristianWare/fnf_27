@@ -264,7 +264,7 @@ export const projects: Project[] = [
     ],
     cta: {
       title: "Want this for your fleet?",
-      text: "Ask for the free audit to see where your site stands today, or book a call and I'll walk you through how Nier's runs.",
+      text: "Book a call and I'll walk you through how Nier's runs, and what the same setup would look like for you.",
     },
   },
   {
@@ -429,7 +429,7 @@ export const projects: Project[] = [
     ],
     cta: {
       title: "Want a site like this?",
-      text: "Book a ride on the live demo, run the free audit to see where your site stands today, or book a call and I'll walk you through the dashboards.",
+      text: "Book a ride on the live demo, or book a call and I'll walk you through the dashboards.",
     },
   },
   {
@@ -564,7 +564,7 @@ export const projects: Project[] = [
     ],
     cta: {
       title: "Want a site like this?",
-      text: "This one is still being built. Book a call and I'll show you how the same platform can be shaped around your kind of transportation business, or run the free audit to see where your site stands today.",
+      text: "This one is still being built. Book a call and I'll show you how the same platform can be shaped around your kind of transportation business.",
     },
   },
 ];

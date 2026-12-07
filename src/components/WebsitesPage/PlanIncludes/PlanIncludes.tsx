@@ -18,6 +18,7 @@ type Row = {
   /** Which plans have it, for the small label at the top. */
   tag: string;
   websiteOnly: string;
+  websiteBooking: string;
   fullPlatform: string;
   Icon: ComponentType<SVGProps<SVGSVGElement>>;
 };
@@ -27,24 +28,27 @@ const rows: Row[] = [
   {
     id: 1,
     feature: "Custom design for your company",
-    tag: "Both plans",
+    tag: "Every plan",
     websiteOnly: "Included",
+    websiteBooking: "Included",
     fullPlatform: "Included",
     Icon: Design,
   },
   {
     id: 2,
     feature: "SEO foundation and the rider-search page map",
-    tag: "Both plans",
+    tag: "Every plan",
     websiteOnly: "Included",
+    websiteBooking: "Included",
     fullPlatform: "Included",
     Icon: Target,
   },
   {
     id: 3,
     feature: "Hosting, security and edits",
-    tag: "Both plans",
+    tag: "Every plan",
     websiteOnly: "Included",
+    websiteBooking: "Included",
     fullPlatform: "Included",
     Icon: Cloud,
   },
@@ -53,22 +57,25 @@ const rows: Row[] = [
     feature: "Your current booking software",
     tag: "Your choice",
     websiteOnly: "Keep it; your site links to it",
+    websiteBooking: "Not needed; riders book on your site",
     fullPlatform: "Replaced by your own booking system",
     Icon: Integration,
   },
   {
     id: 5,
-    feature: "Direct booking and dispatch",
-    tag: "Full Platform",
+    feature: "Riders book and pay on your site",
+    tag: "Website + Booking and up",
     websiteOnly: "Not included",
+    websiteBooking: "Included, for 1 or 2 vehicles",
     fullPlatform: "Included",
     Icon: Platform,
   },
   {
     id: 6,
-    feature: "Driver and admin portals, flight tracking, payments",
+    feature: "Dispatch, driver portals and flight tracking",
     tag: "Full Platform",
     websiteOnly: "Not included",
+    websiteBooking: "Not included",
     fullPlatform: "Included",
     Icon: Driver,
   },
@@ -77,21 +84,24 @@ const rows: Row[] = [
     feature: "Leads tool",
     tag: "Full Platform",
     websiteOnly: "Not included",
+    websiteBooking: "Not included",
     fullPlatform: "Included",
     Icon: LeadsIcon,
   },
   {
     id: 8,
     feature: "Setup",
-    tag: "Both plans",
+    tag: "Every plan",
     websiteOnly: "$500 one time",
+    websiteBooking: "$500 one time",
     fullPlatform: "$500 one time",
     Icon: Money,
   },
 ];
 
 const plans = [
-  { key: "websiteOnly", name: "Website Only", price: "$199/mo" },
+  { key: "websiteOnly", name: "Website", price: "$199/mo" },
+  { key: "websiteBooking", name: "Website + Booking", price: "$249/mo" },
   { key: "fullPlatform", name: "Full Platform", price: "$499/mo" },
 ] as const;
 
@@ -118,15 +128,15 @@ export default function PlanIncludes() {
             <Arrow className={styles.badgeArrow} />
           </span>
           <span className={styles.badgeText}>
-            Start at $199 and upgrade to the Full Platform anytime, with no
-            rebuild.
+            Start at $199, then add booking or the Full Platform anytime,
+            with no rebuild.
           </span>
         </div>
       </div>
 
       <ul className={styles.cards}>
         {rows.map(({ Icon, ...row }) => {
-          const fullOnly = row.websiteOnly === "Not included";
+          const fullOnly = row.websiteBooking === "Not included";
           return (
             <li className={styles.card} key={row.id} data-reveal>
               <div className={styles.cardTop}>

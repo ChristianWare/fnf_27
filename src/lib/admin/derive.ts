@@ -6,12 +6,12 @@ import type { IconName } from "@/components/Dashboard/icons";
 import { firstOfMonth, nextFirst, prorate } from "@/lib/dashboard/billing";
 import { fmtShort, money } from "@/lib/dashboard/format";
 import { blueprintCounts, projectSteps } from "@/lib/dashboard/helpers";
-import { LEADS, PLANS } from "@/lib/dashboard/plans";
-import type { Client, Invoice } from "@/lib/dashboard/types";
+import { LEADS, PLANS, thePlan } from "@/lib/dashboard/plans";
+import type { Client, Invoice, PlanId } from "@/lib/dashboard/types";
 
 /* ── Each client ── */
 
-export type ClientKind = "NEW" | "FULL_PLATFORM" | "WEBSITE_ONLY" | "LEADS";
+export type ClientKind = "NEW" | PlanId | "LEADS";
 
 export function clientKind(client: Client): ClientKind {
   if (client.website) return client.website.plan;
@@ -22,6 +22,7 @@ export function clientKind(client: Client): ClientKind {
 export const kindLabel: Record<ClientKind, string> = {
   NEW: "New sign-up",
   FULL_PLATFORM: PLANS.FULL_PLATFORM.name,
+  WEBSITE_BOOKING: PLANS.WEBSITE_BOOKING.name,
   WEBSITE_ONLY: PLANS.WEBSITE_ONLY.name,
   LEADS: LEADS.name,
 };
@@ -161,7 +162,7 @@ export function adminQueue(clients: Client[], now: string): QueueItem[] {
         tone: "yellow",
         icon: "user",
         title: `Approve ${c.business}`,
-        detail: `New sign-up${plan && plan !== "LEADS" ? ` for the ${PLANS[plan].name}` : ""} · ${c.city}`,
+        detail: `New sign-up${plan && plan !== "LEADS" ? ` for ${thePlan(plan)}` : ""} · ${c.city}`,
         at: c.signedUpAt,
         href: page,
         cta: "Review",
@@ -388,7 +389,7 @@ export function revenueByMonth(
 }
 
 export type MixLine = {
-  key: "FULL_PLATFORM" | "WEBSITE_ONLY" | "LEADS";
+  key: PlanId | "LEADS";
   label: string;
   clients: number;
   mrr: number;
@@ -400,6 +401,12 @@ export function planMix(clients: Client[]): MixLine[] {
     FULL_PLATFORM: {
       key: "FULL_PLATFORM",
       label: PLANS.FULL_PLATFORM.name,
+      clients: 0,
+      mrr: 0,
+    },
+    WEBSITE_BOOKING: {
+      key: "WEBSITE_BOOKING",
+      label: PLANS.WEBSITE_BOOKING.name,
       clients: 0,
       mrr: 0,
     },

@@ -5,7 +5,7 @@ import { ButtonLink, PageHead, Panel, Pill, Progress } from "../ui/ui";
 import ChrisImg from "../../../../public/images/chris.png";
 import { isLive, projectSteps, type Step } from "@/lib/dashboard";
 import { daysBetween, fmtDate, fmtShort, money } from "@/lib/dashboard/format";
-import { PLANS } from "@/lib/dashboard/plans";
+import { PLANS, hasBooking } from "@/lib/dashboard/plans";
 import type { Client } from "@/lib/dashboard/types";
 
 const stateLabel: Record<Step["state"], string> = {
@@ -133,7 +133,7 @@ export default function ProjectStatus({
       "Unlimited change requests, most done within two business days",
       "New pages for the searches riders make in your area",
       "A growth report at the start of every month",
-      ...(website.plan === "FULL_PLATFORM"
+      ...(hasBooking(website.plan)
         ? ["Updates and support for your booking software"]
         : []),
     ];

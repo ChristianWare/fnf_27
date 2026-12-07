@@ -11,11 +11,12 @@ import Customer from "@/components/shared/icons/Customer/Customer";
 import AuditImg from "../../../../public/images/freeAudit.jpg";
 import ChrisImg from "../../../../public/images/me.png";
 import PulseEyeBrow from "@/components/shared/PulseEyeBrow/PulseEyeBrow";
+import { CALENDAR } from "@/lib/dashboard/plans";
 
 const items = [
   {
     id: 1,
-    title: "Audit first",
+    title: "A look first",
     desc: "Before I pitch anything, I look at where you stand: your site, your Google profile and your reviews.",
     Icon: AuditIcon,
     src: AuditImg,
@@ -71,9 +72,10 @@ export default function HowIWork() {
             </div>
             <div className={styles.btnContainer} data-reveal>
               <Button
-                href='/audit'
+                href={CALENDAR}
+                target='_blank'
                 btnType='black'
-                text='Get a free website audit'
+                text='Book a call'
                 arrow
               />
             </div>

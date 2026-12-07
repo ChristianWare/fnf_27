@@ -35,9 +35,11 @@ type Props = {
     status: "ACTIVE" | "PAST_DUE" | "CANCELLING" | "CANCELLED";
     /** The setup fee comes after the agreement. */
     agreementSigned: boolean;
-    upgradeRequested: boolean;
+    /** The plan they've asked to move up to, if any. */
+    upgradeRequestedTo?: PlanId;
   };
-  upgrade: { name: string; monthly: number };
+  /** The plans above theirs, smallest first. */
+  upgrades: { id: PlanId; name: string; monthly: number }[];
   leads: {
     access: "INCLUDED" | LeadsStatus;
     raw: "NONE" | "TRIAL" | "ACTIVE" | "CANCELLING" | "PAST_DUE" | "ENDED";
@@ -57,9 +59,44 @@ type Props = {
   now: string;
 };
 
+/** What moving up a plan adds, in the words of the plan they're on. */
+function upgradePitch(from: PlanId, to: PlanId) {
+  if (to === "WEBSITE_BOOKING") {
+    return {
+      title: "Add booking to the site you have. No rebuild.",
+      points: [
+        "Riders book and pay on your site, with $0 per-booking fees",
+        "The price shown right away, from your own rates",
+        "An alert the moment someone books, and your rides on your phone",
+        "Payments straight to your own Stripe account",
+      ],
+    };
+  }
+  if (from === "WEBSITE_BOOKING") {
+    return {
+      title: "Add drivers, dispatch and the Leads Tool. No rebuild.",
+      points: [
+        "Assign rides to your drivers, each with the driver app",
+        "Dispatch and flight tracking from one dashboard",
+        "As many drivers and vehicles as you run",
+        "The Leads Tool, included",
+      ],
+    };
+  }
+  return {
+    title: "Add booking and dispatch to the site you have. No rebuild.",
+    points: [
+      "Riders book and pay on your site, with $0 per-booking fees",
+      "Dispatch, a driver app and flight tracking",
+      "Payments straight to your own Stripe account",
+      "The Leads Tool, included",
+    ],
+  };
+}
+
 export default function Billing({
   plan,
-  upgrade,
+  upgrades,
   leads,
   card,
   invoices,
@@ -68,9 +105,7 @@ export default function Billing({
   const { run, pending } = useAction();
   const [cancelling, setCancelling] = useState(false);
   const [cancelled, setCancelled] = useState(plan?.status === "CANCELLING");
-  const [upgradeAsked, setUpgradeAsked] = useState(
-    plan?.upgradeRequested ?? false,
-  );
+  const [upgradeAsked, setUpgradeAsked] = useState(plan?.upgradeRequestedTo);
   const [leadsState, setLeadsState] = useState(leads.access);
   const [trialEnds, setTrialEnds] = useState(leads.trialEndsAt);
   const [leadsRaw, setLeadsRaw] = useState(leads.raw);
@@ -218,7 +253,7 @@ export default function Billing({
                     <Icon name='arrow' className={ui.btnIcon} />
                   </Link>
                 )}
-                {plan.id === "WEBSITE_ONLY" &&
+                {upgrades.length > 0 &&
                   plan.setupPaidAt &&
                   !cancelled &&
                   !ended && (
@@ -270,9 +305,10 @@ export default function Billing({
               <span className={ui.monoMuted}>Website plan</span>
               <h2 className={styles.noPlanTitle}>No website plan</h2>
               <p>
-                Website Only starts at {money(199)} a month, and the Full
-                Platform adds booking, dispatch and the Leads Tool. Book a call
-                and we&apos;ll show you what yours could look like.
+                A website starts at {money(199)} a month, online booking
+                brings it to {money(249)}, and the Full Platform adds
+                dispatch, drivers and the Leads Tool. Book a call and
+                we&apos;ll show you what yours could look like.
               </p>
               <a
                 href={CALENDAR}
@@ -563,66 +599,69 @@ export default function Billing({
         </div>
       </Modal>
 
-      {/* Upgrade */}
-      {plan?.id === "WEBSITE_ONLY" && (
-        <section id='upgrade' className={styles.upgrade}>
-          <div className={styles.upgradeText}>
-            <span className={styles.upgradeMono}>Upgrade</span>
-            <h2 className={styles.upgradeTitle}>
-              Add booking to the site you have. No rebuild.
-            </h2>
-            <ul className={styles.upgradeList}>
-              {[
-                "Riders book and pay on your site, with $0 per-booking fees",
-                "Dispatch, a driver app and flight tracking",
-                "Payments straight to your own Stripe account",
-                "The Leads Tool, included",
-              ].map((item) => (
-                <li key={item}>
-                  <Icon name='check' />
-                  <p>{item}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className={styles.upgradeSide}>
-            <span className={styles.upgradePrice}>
-              {money(upgrade.monthly)}
-              <span>/month</span>
-            </span>
-            <p>
-              Instead of {money(plan.monthly)}, from the 1st after booking goes
-              live. Your site stays up the whole time.
-            </p>
-            {upgradeAsked ? (
-              <span className={styles.asked}>
-                <Icon name='check' />
-                Requested. Chris will email you within one business day.
-              </span>
-            ) : (
-              <button
-                type='button'
-                className={`${ui.btn} ${ui.btn_lime}`}
-                disabled={pending}
-                onClick={() =>
-                  run(
-                    () => requestUpgrade(),
-                    () => {
-                      setUpgradeAsked(true);
-                      return {
-                        message: "Upgrade requested",
-                        detail: "Chris will email you within one business day.",
-                      };
-                    },
-                  )
-                }
-              >
-                Request the upgrade
-                <Icon name='arrow' className={ui.btnIcon} />
-              </button>
-            )}
-          </div>
-        </section>
+      {/* Upgrade: one panel for each plan above theirs. */}
+      {plan && upgrades.length > 0 && (
+        <div id='upgrade' className={styles.upgrades}>
+          {upgrades.map((to) => {
+            const pitch = upgradePitch(plan.id, to.id);
+            return (
+              <section key={to.id} className={styles.upgrade}>
+                <div className={styles.upgradeText}>
+                  <span className={styles.upgradeMono}>
+                    Upgrade to {to.name}
+                  </span>
+                  <h2 className={styles.upgradeTitle}>{pitch.title}</h2>
+                  <ul className={styles.upgradeList}>
+                    {pitch.points.map((item) => (
+                      <li key={item}>
+                        <Icon name='check' />
+                        <p>{item}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className={styles.upgradeSide}>
+                  <span className={styles.upgradePrice}>
+                    {money(to.monthly)}
+                    <span>/month</span>
+                  </span>
+                  <p>
+                    Instead of {money(plan.monthly)}, from the 1st after it
+                    goes live. Your site stays up the whole time.
+                  </p>
+                  {upgradeAsked === to.id ? (
+                    <span className={styles.asked}>
+                      <Icon name='check' />
+                      Requested. Chris will email you within one business day.
+                    </span>
+                  ) : (
+                    <button
+                      type='button'
+                      className={`${ui.btn} ${ui.btn_lime}`}
+                      disabled={pending}
+                      onClick={() =>
+                        run(
+                          () => requestUpgrade(to.id),
+                          () => {
+                            setUpgradeAsked(to.id);
+                            return {
+                              message: "Upgrade requested",
+                              detail:
+                                "Chris will email you within one business day.",
+                            };
+                          },
+                        )
+                      }
+                    >
+                      Request the upgrade
+                      <Icon name='arrow' className={ui.btnIcon} />
+                    </button>
+                  )}
+                </div>
+              </section>
+            );
+          })}
+        </div>
       )}
 
       {/* Invoices */}

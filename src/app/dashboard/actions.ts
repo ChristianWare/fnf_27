@@ -52,8 +52,18 @@ import {
 import { fmtDate } from "@/lib/dashboard/format";
 import { renderAgreement } from "@/lib/agreements/AgreementPdf";
 import { agreementFileName, isAgreementBody } from "@/lib/agreements/types";
-import { LEADS, PLANS } from "@/lib/dashboard/plans";
-import type { Answers, Asset, AssetLabel } from "@/lib/dashboard/types";
+import {
+  LEADS,
+  PLANS,
+  thePlan,
+  upgradesFrom,
+} from "@/lib/dashboard/plans";
+import type {
+  Answers,
+  Asset,
+  AssetLabel,
+  PlanId,
+} from "@/lib/dashboard/types";
 import { ensureSettings } from "@/lib/leads/workspace";
 
 const s = schema;
@@ -1136,28 +1146,39 @@ export async function keepPlan(): Promise<ActionResult> {
   }
 }
 
-export async function requestUpgrade(): Promise<ActionResult> {
+export async function requestUpgrade(
+  to: PlanId = "FULL_PLATFORM",
+): Promise<ActionResult> {
   const a = await actor();
   if (!a.ok) return fail(a.error);
   const client = await loadClient(a.clientId);
-  if (client?.website?.plan !== "WEBSITE_ONLY")
-    return fail("You're already on the Full Platform.");
-  if (client.website.facts.upgradeRequestedAt) return done();
+  const website = client?.website;
+  if (!client || !website) return fail("There's no website plan to upgrade.");
+  if (!upgradesFrom(website.plan).includes(to))
+    return fail(`You're already on ${thePlan(website.plan)}.`);
+  // Asked for this one already. (Before there were three plans, a request
+  // was always for the Full Platform.)
+  if (
+    website.facts.upgradeRequestedAt &&
+    (website.facts.upgradeRequestedTo ?? "FULL_PLATFORM") === to
+  )
+    return done();
 
   await db
     .update(s.websites)
     .set({
-      facts: sql`${s.websites.facts} || jsonb_build_object('upgradeRequestedAt', ${new Date().toISOString()}::text)`,
+      facts: sql`${s.websites.facts} || jsonb_build_object('upgradeRequestedAt', ${new Date().toISOString()}::text, 'upgradeRequestedTo', ${to}::text)`,
       updatedAt: new Date(),
     })
     .where(eq(s.websites.clientId, a.clientId));
   const id = createId();
-  const text = `I'd like to upgrade ${client.business} to the ${PLANS.FULL_PLATFORM.name}.`;
+  const subject = `Upgrade to ${PLANS[to].name}`;
+  const text = `I'd like to upgrade ${client.business} from ${thePlan(website.plan)} to ${thePlan(to)}.`;
   await db.transaction(async (tx) => {
     await tx.insert(s.threads).values({
       id,
       clientId: a.clientId,
-      subject: "Upgrade to the Full Platform",
+      subject,
     });
     await tx.insert(s.messages).values({
       id: createId(),
@@ -1171,7 +1192,7 @@ export async function requestUpgrade(): Promise<ActionResult> {
   await alertClientMessage(
     a.clientId,
     a.user.name,
-    "Upgrade to the Full Platform",
+    subject,
     text,
     id,
   );

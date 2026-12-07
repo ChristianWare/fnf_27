@@ -143,11 +143,7 @@ function NextCard() {
             btnType='black'
             text='Book a 20-minute call'
           />
-          <Button
-            href='/audit'
-            btnType='gray'
-            text='Get a free website audit'
-          />
+          <Button href='/pricing' btnType='gray' text='See pricing' />
         </div>
       </div>
     </article>

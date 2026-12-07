@@ -11,7 +11,7 @@ import Footer from "@/components/shared/Footer/Footer";
 export const metadata: Metadata = {
   title: { absolute: "Limo Software & Website Pricing | Fonts & Footers" },
   description:
-    "Every plan side by side: the free website audit, the leads tool at $125/mo (free for 30 days), Website Only at $199/mo and the Full Platform at $499/mo with leads included.",
+    "Every plan side by side: the leads tool at $125/mo (free for 30 days), a website at $199/mo, a website with booking at $249/mo and the Full Platform at $499/mo with leads included.",
   alternates: { canonical: "/pricing" },
 };
 
@@ -26,13 +26,13 @@ const pricingFaqs: FaqItem[] = [
     id: 2,
     question: "What does the $500 setup cover?",
     answer:
-      "Building your site: the design, the page map for your airports, routes and cities, your fleet and services pages, and, on the Full Platform, setting up booking with your vehicles and rates.",
+      "Building your site: the design, the page map for your airports, routes and cities, your fleet and services pages, and, on the plans with booking, setting it up with your vehicles and rates.",
   },
   {
     id: 3,
     question: "Can I switch plans?",
     answer:
-      "Yes. Start at $199 and upgrade to the Full Platform anytime, with no rebuild.",
+      "Yes. Start at $199, add booking for $249, or move to the Full Platform anytime, with no rebuild. Your site stays up, and your rides and customers carry over.",
   },
   {
     id: 4,
@@ -47,11 +47,17 @@ const pricingFaqs: FaqItem[] = [
   },
   {
     id: 6,
+    question: "What's the difference between Website + Booking and the Full Platform?",
+    answer:
+      "Website + Booking is for an owner who drives one or two vehicles: riders book and pay on your site, and you run your own calendar. The Full Platform adds dispatch, driver portals, flight tracking and the leads tool, for a fleet with drivers.",
+  },
+  {
+    id: 7,
     question: "If I cancel the $499 plan, do I lose the leads tool?",
     answer: "No. You can keep it on its own for $125/mo.",
   },
   {
-    id: 7,
+    id: 8,
     question: "Are there per-booking fees?",
     answer:
       "No, on any plan. Card payments run through your own Stripe account at Stripe's standard rates.",

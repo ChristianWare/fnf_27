@@ -35,6 +35,10 @@
   color: var(--white);
 }
 
+.WEBSITE_BOOKING {
+  background-color: var(--accent1);
+}
+
 .WEBSITE_ONLY {
   background-color: var(--accent3);
 }

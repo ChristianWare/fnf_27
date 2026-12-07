@@ -11,7 +11,7 @@ import { hashToken } from "@/lib/server/ids";
 import { url } from "@/lib/server/config";
 import { alertAdmins } from "@/lib/server/notify";
 import { addActivity } from "@/lib/data/write";
-import { LEADS, PLANS } from "@/lib/dashboard/plans";
+import { LEADS, thePlan } from "@/lib/dashboard/plans";
 
 const { authTokens, users, clients } = schema;
 
@@ -106,16 +106,16 @@ async function welcomeNewSignUp(clientId: string, name: string, email: string) {
 
   const plan =
     client.requestPlan === "LEADS"
-      ? `${LEADS.name} trial`
+      ? `the ${LEADS.name} trial`
       : client.requestPlan
-        ? PLANS[client.requestPlan].name
+        ? thePlan(client.requestPlan)
         : "an account";
   await alertAdmins(
     "signup",
     `New sign-up: ${client.business}`,
     {
       eyebrow: "New sign-up",
-      heading: `${client.business} signed up for the ${plan}`,
+      heading: `${client.business} signed up for ${plan}`,
       paragraphs: [
         client.requestPlan === "LEADS"
           ? "Their free trial has started on its own. Nothing to approve."

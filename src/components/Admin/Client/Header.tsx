@@ -20,6 +20,7 @@ import type { Client } from "@/lib/dashboard/types";
 const kindTone: Record<ClientKind, Tone> = {
   NEW: "yellow",
   FULL_PLATFORM: "black",
+  WEBSITE_BOOKING: "mint",
   WEBSITE_ONLY: "lime",
   LEADS: "purple",
 };

@@ -1,5 +1,5 @@
 // "Which one do I need?": the three problems we fix, as frosted cards over
-// a background video. The heading, the note and the audit button sit above
+// a background video. The heading, the note and the call button sit above
 // them.
 
 import Link from "next/link";
@@ -7,6 +7,7 @@ import LayoutWrapper from "@/components/shared/LayoutWrapper";
 import styles from "./WhichOne.module.css";
 import EyeBrow from "@/components/shared/EyeBrow/EyeBrow";
 import Button from "@/components/shared/Button/Button";
+import { CALENDAR } from "@/lib/dashboard/plans";
 import Reveal from "@/components/shared/Reveal/Reveal";
 import Arrow from "@/components/shared/icons/Arrow/Arrow";
 import Design from "@/components/shared/icons/Design/Design";
@@ -28,8 +29,8 @@ const problems = [
   {
     id: 2,
     problem: "Clients can't book online",
-    fix: "Booking software (the Full Platform)",
-    price: "$499/mo + $500 setup, leads tool included",
+    fix: "Booking on your own site",
+    price: "From $249/mo + $500 setup. $499 with dispatch and leads",
     href: "/services/booking-software",
     link: "See booking software",
     Icon: Platform,
@@ -69,14 +70,15 @@ export default function WhichOne() {
             </div>
             <div className={styles.topRight} data-reveal>
               <p className={styles.note}>
-                Not sure which problem is costing you most? Get a free website
-                audit. It checks your site and your Google listing and shows you
-                where you stand within 24–48 hours.
+                Not sure which problem is costing you most? Book a 20-minute
+                call. We&apos;ll look at your site and your Google listing
+                together and work out where to start.
               </p>
               <Button
-                href='/audit'
+                href={CALENDAR}
+                target='_blank'
                 btnType='green'
-                text='Get a free website audit'
+                text='Book a call'
                 arrow
               />
             </div>

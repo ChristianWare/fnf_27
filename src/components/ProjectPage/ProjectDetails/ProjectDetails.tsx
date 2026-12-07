@@ -148,18 +148,13 @@ export default function ProjectDetails({ project }: { project: Project }) {
             <p>{cta.text}</p>
             <div className={styles.ctaButtons}>
               <Button
-                href='/audit'
-                btnType='black'
-                text='Get the free audit'
-                arrow
-              />
-              <Button
                 href={CALENDAR}
                 target='_blank'
-                btnType='white'
+                btnType='black'
                 text='Book a call'
                 arrow
               />
+              <Button href='/pricing' btnType='white' text='See pricing' arrow />
             </div>
           </section>
         </aside>

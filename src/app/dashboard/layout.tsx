@@ -35,9 +35,11 @@ export default async function DashboardLayout({
   const tone =
     planId === "FULL_PLATFORM"
       ? "platform"
-      : planId === "WEBSITE_ONLY"
-        ? "website"
-        : "leads";
+      : planId === "WEBSITE_BOOKING"
+        ? "booking"
+        : planId === "WEBSITE_ONLY"
+          ? "website"
+          : "leads";
 
   const nav = buildNav(client, leads);
   // The tour for their plan and stage. It opens on its own until they've

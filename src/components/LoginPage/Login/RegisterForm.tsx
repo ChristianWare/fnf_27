@@ -10,7 +10,7 @@ import { Field, PasswordField, PhoneField } from "./Fields";
 import CityPicker from "@/components/shared/CityPicker/CityPicker";
 
 export type PlanCard = {
-  id: "FULL_PLATFORM" | "WEBSITE_ONLY" | "LEADS";
+  id: "FULL_PLATFORM" | "WEBSITE_BOOKING" | "WEBSITE_ONLY" | "LEADS";
   name: string;
   price: string;
   note: string;

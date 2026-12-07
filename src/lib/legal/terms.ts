@@ -7,7 +7,7 @@ import type { LegalDocData } from "./types";
 export const terms: LegalDocData = {
   eyebrow: "Terms of service",
   title: "Terms of service",
-  updated: "October 8, 2026",
+  updated: "December 6, 2026",
   sections: [
     {
       id: "agreement",
@@ -15,7 +15,7 @@ export const terms: LegalDocData = {
       blocks: [
         {
           type: "p",
-          text: 'These terms are an agreement between you and Fonts & Footers ("Fonts & Footers," "we," "our," or "us") covering your use of fontsandfooters.com (the "Site") and our services: custom websites, the Full Platform booking and dispatch software, the leads tool and the free website audit (together, the "Services"). By using the Site or signing up for a Service you agree to these terms. If you are signing up for a company, you confirm you can bind that company.',
+          text: 'These terms are an agreement between you and Fonts & Footers ("Fonts & Footers," "we," "our," or "us") covering your use of fontsandfooters.com (the "Site") and our services: custom websites, the Full Platform booking and dispatch software, the leads tool and website audits (together, the "Services"). By using the Site or signing up for a Service you agree to these terms. If you are signing up for a company, you confirm you can bind that company.',
         },
       ],
     },
@@ -30,10 +30,11 @@ export const terms: LegalDocData = {
         {
           type: "list",
           items: [
-            "Website Only: a custom website with an SEO foundation, hosting and edits, for a monthly fee plus a one-time setup fee.",
+            "Website: a custom website with an SEO foundation, hosting and edits, working with the booking software you already use, for a monthly fee plus a one-time setup fee.",
+            "Website + Booking: a custom website with online booking and card payments built in, for a monthly fee plus a one-time setup fee.",
             "Full Platform: a custom website with the booking, dispatch, driver and admin software built in, and the leads tool included, for a monthly fee plus a one-time setup fee.",
             "Leads tool: a monthly subscription to the leads tool on its own, with a free trial period.",
-            "Free website audit: a review of a website you submit, provided as is and for information only.",
+            "Website audit: a review of a website, when we provide one, as is and for information only.",
           ],
         },
         {

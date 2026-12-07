@@ -33,9 +33,9 @@ const contactFaqs: FaqItem[] = [
   },
   {
     id: 3,
-    question: "Should I get the free audit first?",
+    question: "What should I have ready for the call?",
     answer:
-      "It helps. It shows where your site stands on the searches riders make, so the call starts from real numbers. Ask for it at fontsandfooters.com/audit; the report comes back within 24–48 hours.",
+      "Nothing formal. It helps to know how many vehicles and drivers you run, what you book with today, and which rides you want more of. If you have a website, we'll look at it together.",
   },
   {
     id: 4,

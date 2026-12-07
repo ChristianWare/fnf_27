@@ -8,7 +8,7 @@
 // the signatures are filled in from the account, so the agreement never
 // disagrees with what Stripe charges.
 
-import { PLANS } from "@/lib/dashboard/plans";
+import { PLANS, hasBooking } from "@/lib/dashboard/plans";
 import type { PlanId } from "@/lib/dashboard/types";
 import { PRESETS } from "@/lib/proposals/types";
 
@@ -18,7 +18,7 @@ export type AgreementTerm = { heading: string; text: string };
 export type AgreementDraft = {
   /** The template it started from: BLACK_CAR, GENERAL or a saved one's id. */
   template: string;
-  /** The service's name, e.g. "Website Only" or "Custom Booking Website". */
+  /** The service's name, e.g. "Website" or "Custom Booking Website". */
   service: string;
   summary: string;
   included: string[];
@@ -54,7 +54,7 @@ export const BUILT_IN: { id: string; name: string; help: string }[] = [
   {
     id: "BLACK_CAR",
     name: "Black car",
-    help: "Fleet, vehicles, airport rides, and booking and dispatch on the Full Platform.",
+    help: "Fleet, vehicles, airport rides, and booking on the plans that include it.",
   },
   {
     id: "GENERAL",
@@ -85,7 +85,7 @@ const work = (general: boolean): AgreementTerm => ({
 
 const fees = (general: boolean): AgreementTerm => ({
   heading: "Fees and payment",
-  text: `You'll pay the fees shown under Investment. The monthly fee is charged automatically to the card on file on the 1st of every month, starting the 1st after the setup fee is paid, or after you add your card when the setup fee is waived. Payments are non-refundable once work on the current billing cycle has started.${general ? "" : " There are no per-booking fees."}`,
+  text: `You'll pay the fees shown under Investment. The monthly fee is charged automatically to the card on file on the 1st of every month, starting the 1st after you pay what's due to start, shown under Investment, and your card is on file. Payments are non-refundable once work on the current billing cycle has started.${general ? "" : " There are no per-booking fees."}`,
 });
 
 const missed: AgreementTerm = {
@@ -151,7 +151,8 @@ function terms(general: boolean, plan: PlanId): AgreementTerm[] {
     provide,
     approvals,
     changes(general),
-    ...(!general && plan === "FULL_PLATFORM" ? [rides] : []),
+    // Riders pay on the site with either booking plan.
+    ...(!general && hasBooking(plan) ? [rides] : []),
     ownership,
     hosting(general),
     confidential,
@@ -170,7 +171,7 @@ const lines = (text: string) =>
 /** A built-in template, filled in for a plan. */
 export function builtInDraft(id: string, plan: PlanId): AgreementDraft {
   if (id === "GENERAL") {
-    const full = plan === "FULL_PLATFORM";
+    const full = hasBooking(plan);
     return {
       template: "GENERAL",
       service: full ? "Custom Website and Booking Software" : "Custom Website",

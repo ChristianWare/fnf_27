@@ -3,10 +3,11 @@
 // One client's own rate is set on their Billing tab.
 
 import { money } from "@/lib/dashboard/format";
+import type { PlanId } from "@/lib/dashboard/types";
 import styles from "./Settings.module.css";
 
 export type PlanPrice = {
-  id: "FULL_PLATFORM" | "WEBSITE_ONLY" | "LEADS";
+  id: PlanId | "LEADS";
   name: string;
   blurb: string;
   monthly: number;

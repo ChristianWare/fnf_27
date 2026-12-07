@@ -22,6 +22,9 @@ export const metadata: Metadata = {
   description:
     "Find out what's costing you bookings: Google, your Google Business Profile, your site on a phone, online booking and AI search. Free, run by hand and emailed within 24–48 hours, for limo and black car operators.",
   alternates: { canonical: "/audit" },
+  // Unlisted: nothing on the site links here and it's kept out of search.
+  // The page still works for anyone sent the link.
+  robots: { index: false, follow: false },
 };
 
 const auditFaqs: FaqItem[] = [

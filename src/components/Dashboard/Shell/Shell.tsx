@@ -20,7 +20,7 @@ type Props = {
   nav: NavGroup[];
   business: string;
   plan: string;
-  tone: "platform" | "website" | "leads" | "admin";
+  tone: "platform" | "booking" | "website" | "leads" | "admin";
   /** The letters in the square beside the business name. */
   mark?: string;
   user: { name: string; email: string; initials: string };

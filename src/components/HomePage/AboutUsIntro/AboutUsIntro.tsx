@@ -22,7 +22,7 @@ const data = [
   {
     id: 3,
     title: "How we work",
-    desc: "audit first, an honest read, and no pitch if it's not a fit.",
+    desc: "a call first, an honest read, and no pitch if it's not a fit.",
     icon: <Arrow className={styles.icon} />,
   },
   {

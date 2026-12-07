@@ -8,7 +8,12 @@
 
 import { LEADS, PLANS } from "@/lib/dashboard/plans";
 
-export type ProposalPlan = "FULL_PLATFORM" | "WEBSITE_ONLY" | "LEADS" | "CUSTOM";
+export type ProposalPlan =
+  | "FULL_PLATFORM"
+  | "WEBSITE_BOOKING"
+  | "WEBSITE_ONLY"
+  | "LEADS"
+  | "CUSTOM";
 
 export type Proposal = {
   /** Who it's for. */
@@ -49,6 +54,7 @@ export type Proposal = {
 
 export const PLAN_LABELS: Record<ProposalPlan, string> = {
   FULL_PLATFORM: PLANS.FULL_PLATFORM.name,
+  WEBSITE_BOOKING: PLANS.WEBSITE_BOOKING.name,
   WEBSITE_ONLY: PLANS.WEBSITE_ONLY.name,
   LEADS: LEADS.name,
   CUSTOM: "Custom",
@@ -112,6 +118,30 @@ export const PRESETS: Record<ProposalPlan, Preset> = {
     caseStudy: true,
     terms: LIMO_TERMS,
   },
+  WEBSITE_BOOKING: {
+    service: PLANS.WEBSITE_BOOKING.name,
+    summary:
+      "A custom website with online booking built in, for an owner who drives. Riders book and pay on your site at any hour, and you get an alert the moment they do.",
+    setup: PLANS.WEBSITE_BOOKING.setup,
+    monthly: PLANS.WEBSITE_BOOKING.monthly,
+    trialDays: 0,
+    included: [
+      "A custom website designed for your brand, with a page for each airport, route and city you serve",
+      "Online booking on your site, with the price shown right away from your flat airport rates and a per-mile or hourly rate",
+      "Card payments in full or as a deposit, through your own Stripe account at Stripe's standard rates",
+      "Return trips, and a confirmation and reminder by email with a link to change or cancel",
+      "An alert the moment someone books, and your rides for today and the days ahead on your phone",
+      "Booked times block themselves, so a car is never booked twice",
+      "Add the rides you take by phone, block time off, and set your hours and minimum notice",
+      "An option to approve each ride before the card is charged",
+      "For an owner who drives, with one or two vehicles. No per-booking fees",
+      "Hosting, security, backups and edits included",
+      "Upgrade to the Full Platform anytime, with no rebuild",
+    ].join("\n"),
+    timeline: "About 3 weeks from kickoff to launch.",
+    caseStudy: true,
+    terms: LIMO_TERMS,
+  },
   WEBSITE_ONLY: {
     service: PLANS.WEBSITE_ONLY.name,
     summary:
@@ -125,7 +155,7 @@ export const PRESETS: Record<ProposalPlan, Preset> = {
       "Built for search: page titles, structured data, a sitemap and fast load times",
       "Your current booking system connected to every page",
       "Hosting, security, backups and edits included",
-      "Upgrade to the Full Platform anytime, with no rebuild",
+      "Add our booking tool or move to the Full Platform anytime, with no rebuild",
     ].join("\n"),
     timeline: "About 3 weeks from kickoff to launch.",
     caseStudy: true,
@@ -201,7 +231,13 @@ const num = (value: unknown, min: number, max: number) => {
 export function parseProposal(body: unknown): Proposal {
   const b = (body ?? {}) as Record<string, unknown>;
   const plan = (
-    ["FULL_PLATFORM", "WEBSITE_ONLY", "LEADS", "CUSTOM"] as const
+    [
+      "FULL_PLATFORM",
+      "WEBSITE_BOOKING",
+      "WEBSITE_ONLY",
+      "LEADS",
+      "CUSTOM",
+    ] as const
   ).includes(b.plan as ProposalPlan)
     ? (b.plan as ProposalPlan)
     : "CUSTOM";

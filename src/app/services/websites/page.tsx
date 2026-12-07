@@ -34,13 +34,19 @@ const websiteFaqs: FaqItem[] = [
     id: 9,
     question: "How much does a limo website cost?",
     answer:
-      "Website Only is $199 a month plus a one-time $500 setup, with hosting, security and edits included. The Full Platform is $499 a month and adds your own booking and dispatch system and the leads tool. There's no long-term contract on either.",
+      "A website is $199 a month plus a one-time $500 setup, with hosting, security and edits included. Website + Booking is $249 a month and adds online booking and card payments for an owner who drives. The Full Platform is $499 a month and adds dispatch, driver portals and the leads tool. There's no long-term contract on any of them.",
   },
   {
     id: 10,
     question: "Can my website take bookings?",
     answer:
-      "Yes, either way. On Website Only, the book buttons go to the booking software you already use, like Limo Anywhere or Moovs. On the Full Platform, riders book right on your site, with no per-booking fees, and the trip lands in your own dashboard.",
+      "Yes, on every plan. On the $199 Website plan, the book buttons go to the booking software you already use, like Limo Anywhere or Moovs. On Website + Booking and the Full Platform, riders book and pay right on your site, with no per-booking fees, and the trip lands in your own dashboard.",
+  },
+  {
+    id: 11,
+    question: "I drive myself and have no booking software. Which plan?",
+    answer:
+      "Website + Booking, at $249 a month. Riders see the price, book and pay by card on your site at any hour. You get an alert the moment they do, booked times block themselves so a car is never booked twice, and you can add the rides you take by phone. It's built for one or two vehicles. When you hire a driver, you move to the Full Platform with no rebuild.",
   },
   {
     id: 1,
@@ -52,13 +58,13 @@ const websiteFaqs: FaqItem[] = [
     id: 2,
     question: "Do I need the Full Platform to get a website?",
     answer:
-      "No. Website Only is $199/mo plus a one-time $500 setup, and it's the same custom site: the page map, the SEO foundation, hosting and edits. It links to the booking software you already use.",
+      "No. The Website plan is $199/mo plus a one-time $500 setup, and it's the same custom site: the page map, the SEO foundation, hosting and edits. It links to the booking software you already use. If you have no booking software, Website + Booking at $249/mo puts booking on the site itself.",
   },
   {
     id: 3,
     question: "Can I keep Limo Anywhere or Moovs?",
     answer:
-      "Yes. On Website Only your site links to your current booking software, so nothing changes about how you take bookings. If you move to the Full Platform later, your own booking system replaces it, with no rebuild.",
+      "Yes. On the Website plan your site links to your current booking software, so nothing changes about how you take bookings. If you move to the Full Platform later, your own booking system replaces it, with no rebuild.",
   },
   {
     id: 4,
@@ -70,7 +76,7 @@ const websiteFaqs: FaqItem[] = [
     id: 5,
     question: "What does the $500 setup cover?",
     answer:
-      "Building your site: the design, the page map for your airports, routes and cities, your fleet and services pages, and, on the Full Platform, setting up booking with your vehicles and rates.",
+      "Building your site: the design, the page map for your airports, routes and cities, your fleet and services pages, and, on the plans with booking, setting it up with your vehicles and rates.",
   },
   {
     id: 6,
@@ -88,7 +94,7 @@ const websiteFaqs: FaqItem[] = [
     id: 8,
     question: "How soon will the new site rank?",
     answer:
-      "New pages usually start showing up within a few months, and rankings keep building from there. Your Google Business Profile and reviews move the needle too, and the free audit shows where you stand today.",
+      "New pages usually start showing up within a few months, and rankings keep building from there. Your Google Business Profile and reviews move the needle too.",
   },
 ];
 

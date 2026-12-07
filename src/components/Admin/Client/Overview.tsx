@@ -11,7 +11,7 @@ import { clientKind, inThirdPerson } from "@/lib/admin/derive";
 import { firstOfMonth, lastDayOf, nextFirst } from "@/lib/dashboard/billing";
 import { fmtAgo, fmtDate, money } from "@/lib/dashboard/format";
 import { projectSteps, trialDaysLeft } from "@/lib/dashboard/helpers";
-import { LEADS } from "@/lib/dashboard/plans";
+import { LEADS, hasBooking } from "@/lib/dashboard/plans";
 import type { ActivityKind, Client } from "@/lib/dashboard/types";
 import type { AgreementTemplate } from "@/lib/agreements/types";
 
@@ -145,7 +145,7 @@ export default function Overview({
             previewUrl={w.previewUrl}
             liveUrl={w.liveUrl}
             bookingAdminUrl={w.bookingAdminUrl}
-            platform={w.plan === "FULL_PLATFORM"}
+            platform={hasBooking(w.plan)}
           />
         )}
         <Archive

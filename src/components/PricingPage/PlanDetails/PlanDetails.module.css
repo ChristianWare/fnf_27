@@ -125,11 +125,11 @@
 }
 
 .tone2 {
-  background-color: var(--accent1);
+  background-color: var(--accent3);
 }
 
 .tone3 {
-  background-color: var(--accent3);
+  background-color: var(--accent1);
 }
 
 .tone4 {

@@ -97,6 +97,10 @@
   background-color: var(--black);
 }
 
+.WEBSITE_BOOKING {
+  background-color: var(--accent1);
+}
+
 .planTop {
   display: flex;
   align-items: center;
@@ -298,6 +302,14 @@
 }
 
 /* ── Upgrade ── */
+/* One upgrade panel under another. */
+.upgrades {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  scroll-margin-top: 2rem;
+}
+
 .upgrade {
   position: relative;
   display: grid;

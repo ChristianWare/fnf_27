@@ -5,10 +5,10 @@ import styles from "./ServicesHero.module.css";
 import EyeBrow from "@/components/shared/EyeBrow/EyeBrow";
 import Button from "@/components/shared/Button/Button";
 import Reveal from "@/components/shared/Reveal/Reveal";
-import AuditImg from "../../../../public/images/audit.jpg";
+import PlatformImg from "../../../../public/images/audit.jpg";
 import LeadsImg from "../../../../public/images/leads.jpg";
-import WebsiteImg from "../../../../public/images/website.jpg";
-import PlatformImg from "../../../../public/images/websiteii.jpg";
+import BookingImg from "../../../../public/images/website.jpg";
+import WebsiteImg from "../../../../public/images/websiteii.jpg";
 import Arrow from "@/components/shared/icons/Arrow/Arrow";
 import PulseEyeBrow from "@/components/shared/PulseEyeBrow/PulseEyeBrow";
 
@@ -17,16 +17,6 @@ import PulseEyeBrow from "@/components/shared/PulseEyeBrow/PulseEyeBrow";
 const services = [
   {
     id: 1,
-    name: "Website Audit",
-    desc: "See what riders and hotels find when they Google you.",
-    value: "Free",
-    note: "Score in a minute",
-    href: "/audit",
-    src: AuditImg,
-    alt: "An operator in a suit checking his phone",
-  },
-  {
-    id: 2,
     name: "Leads Tool",
     desc: "Hotels, venues, corporate accounts and events in your market.",
     value: "30 days",
@@ -36,14 +26,24 @@ const services = [
     alt: "An operator at his desk with a tablet",
   },
   {
-    id: 3,
-    name: "Website Only",
+    id: 2,
+    name: "Website",
     desc: "A custom site built for the searches your riders make.",
     value: "$199",
     note: "Per month + $500 setup",
     href: "/services/websites",
     src: WebsiteImg,
-    alt: "An operator in a suit holding a coffee outside an office",
+    alt: "An operator in a suit working on a laptop",
+  },
+  {
+    id: 3,
+    name: "Website + Booking",
+    desc: "The same site with booking built in, for an owner who drives.",
+    value: "$249",
+    note: "Per month + $500 setup",
+    href: "/services/websites#pricing",
+    src: BookingImg,
+    alt: "An operator in a suit checking his phone",
   },
   {
     id: 4,
@@ -53,7 +53,7 @@ const services = [
     note: "Website + booking platform + leads tool",
     href: "/services/booking-software",
     src: PlatformImg,
-    alt: "A black Chevrolet Suburban at dusk",
+    alt: "An operator in a suit holding a printed report",
   },
 ];
 
@@ -74,10 +74,10 @@ export default function ServicesHero() {
                 our Services
               </h1>
               <p className={styles.copy} data-reveal>
-                Four ways we help: a free audit that shows where you stand, a
-                leads tool that finds accounts in your market, a website that
-                gets you found, and the Full Platform that takes bookings
-                without per-booking fees.
+                Four ways we help: a leads tool that finds accounts in your
+                market, a website that gets you found, the same website with
+                booking built in, and the Full Platform that runs your whole
+                operation without per-booking fees.
               </p>
             </div>
             <div className={styles.btnContainer} data-reveal>

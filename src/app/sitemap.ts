@@ -26,7 +26,6 @@ const pages: [
   ["/services/booking-software", 0.9, "monthly"],
   ["/services/leads", 0.9, "monthly"],
   ["/pricing", 0.8, "monthly"],
-  ["/audit", 0.8, "monthly"],
   ["/tools/booking-fee-calculator", 0.7, "yearly"],
   ["/journal", 0.7, "weekly"],
   ["/projects", 0.6, "monthly"],

@@ -14,7 +14,8 @@ export default async function LeadsLayout({
 }: {
   children: ReactNode;
 }) {
-  // Website Only clients, and sign-ups awaiting approval, aren't offered it.
+  // Clients on the smaller website plans, and sign-ups awaiting approval,
+  // aren't offered it.
   await requireLeadsOffered();
   const { page, viewingAs } = await getLeads();
   if (page.state !== "READY") return children;

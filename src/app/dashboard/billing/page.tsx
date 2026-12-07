@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Billing from "@/components/Dashboard/Billing/Billing";
 import { Notice, PageHead } from "@/components/Dashboard/ui/ui";
 import { requireApproved, isLive, leadsAccess } from "@/lib/dashboard";
-import { LEADS, PLANS } from "@/lib/dashboard/plans";
+import { LEADS, PLANS, upgradesFrom } from "@/lib/dashboard/plans";
 import NextStepOnLoad from "@/components/Dashboard/NextStep/NextStepOnLoad";
 
 export const metadata: Metadata = { title: "Billing" };
@@ -79,13 +79,18 @@ export default async function BillingPage({
             live: isLive(client),
             status: website.status,
             agreementSigned: Boolean(website.facts.agreementSignedAt),
-            upgradeRequested: Boolean(website.facts.upgradeRequestedAt),
+            // A request from before there were three plans was for the
+            // Full Platform.
+            upgradeRequestedTo: website.facts.upgradeRequestedAt
+              ? (website.facts.upgradeRequestedTo ?? "FULL_PLATFORM")
+              : undefined,
           }
         }
-        upgrade={{
-          name: PLANS.FULL_PLATFORM.name,
-          monthly: PLANS.FULL_PLATFORM.monthly,
-        }}
+        upgrades={(website ? upgradesFrom(website.plan) : []).map((id) => ({
+          id,
+          name: PLANS[id].name,
+          monthly: PLANS[id].monthly,
+        }))}
         leads={{
           access: leadsAccess(client),
           raw: client.leads.raw,

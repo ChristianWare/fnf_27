@@ -193,6 +193,9 @@ function lineDetail(invoice: Invoice, client: Client) {
   if (client.website?.plan === "FULL_PLATFORM") {
     return "Your website, booking software, dispatch, driver app, flight tracking and the Leads Tool. Hosting, security, backups and unlimited changes included.";
   }
+  if (client.website?.plan === "WEBSITE_BOOKING") {
+    return "Your custom website with online booking and card payments built in. Hosting, security, backups and unlimited changes included.";
+  }
   return "Your custom website with its SEO foundation. Hosting, security, backups and unlimited changes included.";
 }
 

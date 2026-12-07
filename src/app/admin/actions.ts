@@ -39,7 +39,7 @@ import { partiesOf } from "@/lib/agreements/server";
 import { nextFirst } from "@/lib/dashboard/billing";
 import { fmtDate, money } from "@/lib/dashboard/format";
 import { todos } from "@/lib/dashboard/helpers";
-import { PLANS } from "@/lib/dashboard/plans";
+import { PLANS, isPlanId, thePlan } from "@/lib/dashboard/plans";
 import type { ChangeStatus, PlanId } from "@/lib/dashboard/types";
 
 export type { ActionResult } from "@/lib/actions";
@@ -218,7 +218,7 @@ export async function approveClient(
 ): Promise<ActionResult> {
   const a = await admin();
   if (!a.ok) return fail(a.error);
-  if (!(input.plan in PLANS)) return fail("Choose a plan.");
+  if (!isPlanId(input.plan)) return fail("Choose a plan.");
   const monthly = Number(input.monthly);
   const setup = Number(input.setup);
   if (!(monthly > 0) || !(setup >= 0) || monthly > 100_000 || setup > 100_000)
@@ -288,7 +288,7 @@ export async function approveClient(
     await addActivity(
       clientId,
       "build",
-      `We approved your account for the ${PLANS[input.plan].name}`,
+      `We approved your account for ${thePlan(input.plan)}`,
       "/dashboard/website",
       tx,
     );
@@ -310,8 +310,8 @@ export async function approveClient(
       heading: `You're in, ${first(client.contact.name)}`,
       paragraphs: [
         setup > 0
-          ? `${client.business} is on the ${PLANS[input.plan].name}: ${money(monthly)} a month, with a ${money(setup)} setup fee.`
-          : `${client.business} is on the ${PLANS[input.plan].name}: ${money(monthly)} a month, and your ${money(PLANS[input.plan].setup)} setup fee is waived.`,
+          ? `${client.business} is on ${thePlan(input.plan)}: ${money(monthly)} a month, with a ${money(setup)} setup fee.`
+          : `${client.business} is on ${thePlan(input.plan)}: ${money(monthly)} a month, and your ${money(PLANS[input.plan].setup)} setup fee is waived.`,
       ],
       ...(note ? { quote: { text: note, by: a.user.name } } : {}),
       details: [

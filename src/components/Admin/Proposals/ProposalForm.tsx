@@ -17,6 +17,7 @@ import styles from "./ProposalForm.module.css";
 
 const PLAN_ORDER: ProposalPlan[] = [
   "FULL_PLATFORM",
+  "WEBSITE_BOOKING",
   "WEBSITE_ONLY",
   "LEADS",
   "CUSTOM",

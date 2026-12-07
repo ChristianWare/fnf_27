@@ -11,18 +11,18 @@ import PulseEyeBrow from "@/components/shared/PulseEyeBrow/PulseEyeBrow";
 // version on the cells under it. The Full Platform stays black, like its
 // card.
 const plans = [
-  {
-    id: "audit",
-    name: "Free Website Audit",
-    featured: false,
-    tone: styles.toneOne,
-  },
   { id: "leads", name: "Leads Tool", featured: false, tone: styles.toneTwo },
   {
     id: "website",
-    name: "Website Only",
+    name: "Website",
     featured: false,
     tone: styles.toneThree,
+  },
+  {
+    id: "booking",
+    name: "Website + Booking",
+    featured: false,
+    tone: styles.toneOne,
   },
   {
     id: "platform",
@@ -49,33 +49,54 @@ const rows: { label: string; values: Value[] }[] = [
   {
     label: "Price",
     values: [
-      "Free",
       { text: "$125/mo", note: "Free for the first 30 days" },
       "$199/mo",
+      "$249/mo",
       "$499/mo",
     ],
   },
   {
     label: "Setup",
-    values: ["None", "None", "$500 one time", "$500 one time"],
+    values: ["None", "$500 one time", "$500 one time", "$500 one time"],
   },
   {
-    label: "Website audit",
-    values: [{ yes: true, note: "Report in 24–48 hrs" }, true, true, true],
+    label: "Best for",
+    values: [
+      "Winning accounts",
+      "Keeping your booking software",
+      "An owner who drives, 1 or 2 vehicles",
+      "A fleet with drivers",
+    ],
   },
-  { label: "Leads tool", values: [false, true, false, true] },
-  { label: "Custom website", values: [false, false, true, true] },
+  { label: "Leads tool", values: [true, false, false, true] },
+  { label: "Custom website", values: [false, true, true, true] },
   {
     label: "SEO foundation and rider-search pages",
+    values: [false, true, true, true],
+  },
+  { label: "Hosting and edits", values: [false, true, true, true] },
+  {
+    label: "Online booking on your site",
+    values: [
+      false,
+      { text: "Your own software", note: "Linked from every page" },
+      true,
+      true,
+    ],
+  },
+  {
+    label: "Card payments to your own Stripe",
     values: [false, false, true, true],
   },
-  { label: "Hosting and edits", values: [false, false, true, true] },
-  { label: "Direct booking and dispatch", values: [false, false, false, true] },
-  { label: "Driver and admin portals", values: [false, false, false, true] },
   {
-    label: "Flight tracking and payments",
+    label: "An alert on every booking",
+    values: [false, false, true, true],
+  },
+  {
+    label: "Dispatch and driver portals",
     values: [false, false, false, true],
   },
+  { label: "Flight tracking", values: [false, false, false, true] },
   { label: "Per-booking fees", values: ["None", "None", "None", "None"] },
 ];
 

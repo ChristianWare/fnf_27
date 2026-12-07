@@ -5,6 +5,7 @@ import Button from "@/components/shared/Button/Button";
 import Reveal from "@/components/shared/Reveal/Reveal";
 import HeroCalendar from "../HeroCalendar/HeroCalendar";
 import PulseEyeBrow from "@/components/shared/PulseEyeBrow/PulseEyeBrow";
+import { CALENDAR } from "@/lib/dashboard/plans";
 
 export default function Hero() {
   // Today on the server; the calendar switches to the visitor's own date.
@@ -42,9 +43,10 @@ export default function Hero() {
                 arrow
               />
               <Button
-                href='/audit'
+                href={CALENDAR}
+                target='_blank'
                 btnType='gray'
-                text='Get a free website audit'
+                text='Book a call'
                 arrow
               />
             </div>

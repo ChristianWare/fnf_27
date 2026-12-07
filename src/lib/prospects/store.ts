@@ -348,7 +348,7 @@ export async function linkSignup(info: {
         updatedAt: new Date(),
       })
       .where(and(eq(s.prospects.id, id), isNull(s.prospects.clientId)));
-    await logActivity(id, "SIGNUP", `Signed up for the ${info.planName}`);
+    await logActivity(id, "SIGNUP", `Signed up for ${info.planName}`);
   } catch (error) {
     console.error("[prospects] couldn't link a sign-up", error);
   }

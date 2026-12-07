@@ -54,9 +54,9 @@ export default function WebsitesHero() {
               arrow
               />
             <Button
-              href='/audit'
+              href='#pricing'
               btnType='gray'
-              text='Get a free website audit'
+              text='See the website plans'
               arrow
             />
           </div>

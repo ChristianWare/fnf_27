@@ -20,7 +20,7 @@ import Clock from "@/components/shared/icons/Clock/Clock";
 import Bell from "@/components/shared/icons/Bell/Bell";
 import Lock from "@/components/shared/icons/Lock/Lock";
 import Payment from "@/components/shared/icons/Payment/Payment";
-import AuditImg from "../../../../public/images/audit.jpg";
+import BookingImg from "../../../../public/images/website.jpg";
 import LeadsImg from "../../../../public/images/leads.jpg";
 import WebsiteImg from "../../../../public/images/websiteOnly.jpg";
 import PlatformImg from "../../../../public/images/fullPlatform.jpg";
@@ -29,23 +29,6 @@ import PulseEyeBrow from "@/components/shared/PulseEyeBrow/PulseEyeBrow";
 const options = [
   {
     id: 1,
-    title: "Free Website Audit",
-    desc: "See what's costing you bookings: how you show up on Google, how your site works on a phone, whether riders can book you online, and whether AI search can read you.",
-    bullets: [
-      "All six checks, on your live site and Google",
-      "Your score and top three fixes, ranked",
-      "The full report by email, as a PDF",
-    ],
-    stat: "24–48 hrs",
-    statLabel: "To your report",
-    tag: "Free website audit",
-    note: "No card. Ask for one, and I run it myself and email you the report within 24–48 hours.",
-    NoteIcon: Clock,
-    src: AuditImg,
-    alt: "An operator in a suit checking his phone",
-  },
-  {
-    id: 2,
     title: "Leads Tool",
     desc: "The hotels, venues, companies and events near your base that book rides, every morning, each scored out of 100 and ready with the decision-maker's contact and scripts written for that business.",
     bullets: [
@@ -62,21 +45,38 @@ const options = [
     alt: "An operator at his desk with a tablet",
   },
   {
-    id: 3,
-    title: "Website Only",
-    desc: "A custom site built for the searches your riders make: airport, route, corporate and wedding pages, and a page for every city you serve. It works with the booking software you already use.",
+    id: 2,
+    title: "Website",
+    desc: "A custom site built for the searches your riders make: airport, route, corporate and wedding pages, and a page for every city you serve. It works with the booking software you already use, so every Book now button opens it.",
     bullets: [
       "$199/mo plus $500 one-time setup",
       "SEO foundation, hosting and edits included",
-      "Upgrade to the Full Platform anytime, no rebuild",
+      "Keep Limo Anywhere, Moovs or whatever you book with today",
     ],
     stat: "3 weeks",
     statLabel: "Typical time to launch",
-    tag: "Website Only",
+    tag: "Website",
     note: "Your domain and your phone number stay yours, on every plan.",
     NoteIcon: Lock,
     src: WebsiteImg,
     alt: "Someone typing on a laptop",
+  },
+  {
+    id: 3,
+    title: "Website + Booking",
+    desc: "The same custom site with online booking built in, for an owner who drives one or two vehicles. Riders see the price, book and pay by card at any hour. You get an alert the moment they do, and a booked time can't be booked twice.",
+    bullets: [
+      "$249/mo plus $500 one-time setup",
+      "Card payments in full or as a deposit, to your own Stripe",
+      "Add phone bookings, block time off, approve rides first if you like",
+    ],
+    stat: "24/7",
+    statLabel: "Riders can book",
+    tag: "Website + Booking",
+    note: "Hire a driver later? Move up to the Full Platform with no rebuild. Your rides and customers carry over.",
+    NoteIcon: Clock,
+    src: BookingImg,
+    alt: "An operator in a suit checking his phone",
   },
   {
     id: 4,

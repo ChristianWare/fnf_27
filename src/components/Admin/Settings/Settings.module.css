@@ -49,7 +49,7 @@
 
 .plans {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.6rem;
 }
 
@@ -64,6 +64,10 @@
 
 .plan_FULL_PLATFORM {
   background-color: var(--black);
+}
+
+.plan_WEBSITE_BOOKING {
+  background-color: var(--accent1);
 }
 
 .plan_WEBSITE_ONLY {

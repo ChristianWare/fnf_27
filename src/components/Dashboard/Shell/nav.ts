@@ -4,6 +4,7 @@
 // under "Build history". Clients with the Leads Tool get a Leads group;
 // everyone else gets one link to try it.
 
+import { hasBooking } from "@/lib/dashboard/plans";
 import type { IconName } from "../icons";
 import type { Client } from "@/lib/dashboard/types";
 import {
@@ -201,7 +202,7 @@ export function buildNav(
   }
 
   const tools: NavItem[] = [];
-  if (website?.plan === "FULL_PLATFORM" && live && website.bookingAdminUrl) {
+  if (hasBooking(website?.plan) && live && website?.bookingAdminUrl) {
     tools.push({
       href: website.bookingAdminUrl,
       label: "Booking dashboard",
@@ -209,7 +210,7 @@ export function buildNav(
       external: true,
     });
   }
-  // Website Only clients aren't offered the Leads Tool.
+  // Clients on the smaller website plans aren't offered the Leads Tool.
   if (leadsOffered(client) && (leadsAccess(client) === "NONE" || !leads.ready)) {
     tools.push({
       href: "/dashboard/leads",

@@ -36,7 +36,7 @@ import { url } from "@/lib/server/config";
 import { emailPerson } from "@/lib/server/notify";
 import { humanCheck } from "@/lib/server/turnstile";
 import { botReason, botText, STAMP_FIELD, TRAP_FIELD } from "@/lib/server/spam";
-import { LEADS, PLANS } from "@/lib/dashboard/plans";
+import { LEADS, thePlan } from "@/lib/dashboard/plans";
 import { linkSignup } from "@/lib/prospects/store";
 
 const SUPPORT = "hello@fontsandfooters.com";
@@ -201,11 +201,17 @@ export type RegisterState = {
   values?: Record<string, string>;
 };
 
-const PLAN_CHOICES = ["FULL_PLATFORM", "WEBSITE_ONLY", "LEADS"] as const;
+const PLAN_CHOICES = [
+  "FULL_PLATFORM",
+  "WEBSITE_BOOKING",
+  "WEBSITE_ONLY",
+  "LEADS",
+] as const;
 type PlanChoice = (typeof PLAN_CHOICES)[number];
 
+/** The plan in a sentence: "the Leads Tool", "the Website plan". */
 const planLabel = (plan: PlanChoice) =>
-  plan === "LEADS" ? LEADS.name : PLANS[plan].name;
+  plan === "LEADS" ? `the ${LEADS.name}` : thePlan(plan);
 
 export async function register(
   _previous: RegisterState,
@@ -317,7 +323,7 @@ export async function register(
     await addActivity(
       clientId,
       plan === "LEADS" ? "leads" : "build",
-      `You signed up for the ${planLabel(plan)}`,
+      `You signed up for ${planLabel(plan)}`,
       undefined,
       tx,
     );

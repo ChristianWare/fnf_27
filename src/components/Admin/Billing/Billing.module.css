@@ -125,6 +125,10 @@
   background-color: var(--black);
 }
 
+.mix_WEBSITE_BOOKING {
+  background-color: var(--accent1);
+}
+
 .mix_WEBSITE_ONLY {
   background-color: var(--accent3);
 }

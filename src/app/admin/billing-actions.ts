@@ -5,7 +5,7 @@
 
 import { revalidatePath } from "next/cache";
 import { refreshAgreementFees } from "@/lib/agreements/server";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { getSessionUser } from "@/lib/auth/dal";
 import { done, fail, type ActionResult } from "@/lib/actions";
@@ -24,7 +24,7 @@ import {
 import { stopLeadsPlanForFullPlatform } from "@/lib/billing/leads";
 import { nextFirst } from "@/lib/dashboard/billing";
 import { fmtDate, money } from "@/lib/dashboard/format";
-import { LEADS, PLANS } from "@/lib/dashboard/plans";
+import { LEADS, PLANS, isPlanId, thePlan } from "@/lib/dashboard/plans";
 import { ensureSettings } from "@/lib/leads/workspace";
 import type { PlanId } from "@/lib/dashboard/types";
 
@@ -49,7 +49,7 @@ export async function saveRates(
   input: { plan: PlanId; monthly: number; setup: number },
 ): Promise<ActionResult> {
   if (!(await admin())) return fail(NOT_ADMIN);
-  if (!(input.plan in PLANS)) return fail("Choose a plan.");
+  if (!isPlanId(input.plan)) return fail("Choose a plan.");
   const monthly = Number(input.monthly);
   const setup = Number(input.setup);
   if (!(monthly > 0) || monthly > 100_000)
@@ -67,6 +67,13 @@ export async function saveRates(
       .set({
         plan: input.plan,
         monthlyCents: Math.round(monthly * 100),
+        // On a new plan, an upgrade they asked for is settled: the
+        // request is cleared so they can ask for the next one up.
+        ...(w.plan !== input.plan
+          ? {
+              facts: sql`${s.websites.facts} - 'upgradeRequestedAt' - 'upgradeRequestedTo'`,
+            }
+          : {}),
         // The setup fee can't change once it's paid.
         ...(w.facts.setupFeePaidAt || !(setup >= 0)
           ? {}
@@ -93,7 +100,7 @@ export async function saveRates(
       eyebrow: "Billing",
       heading: "Your new rate",
       paragraphs: [
-        `From your ${from} bill, ${client.business} is on the ${PLANS[input.plan].name} at ${money(monthly)} a month. Nothing is prorated.`,
+        `From your ${from} bill, ${client.business} is on ${thePlan(input.plan)} at ${money(monthly)} a month. Nothing is prorated.`,
       ],
       button: { label: "Open Billing", href: url("/dashboard/billing") },
     });

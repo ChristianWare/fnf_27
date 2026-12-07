@@ -14,7 +14,7 @@ const steps = [
   {
     id: 2,
     title: "See what those leads see when they Google you",
-    desc: "Before you email a hotel, get the free audit. It shows what that hotel finds when it looks you up: your site, your Google profile and your reviews.",
+    desc: "Before you email a hotel, look yourself up the way it will: your site, your Google profile and your reviews. Book a call and we'll go through what it finds together.",
   },
   {
     id: 3,

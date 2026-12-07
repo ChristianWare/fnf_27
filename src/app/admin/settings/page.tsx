@@ -22,7 +22,7 @@ export default async function SettingsPage() {
       : clients.filter((c) => c.website?.plan === id);
 
   const plans: PlanPrice[] = [
-    ...(["FULL_PLATFORM", "WEBSITE_ONLY"] as const).map((id) => ({
+    ...(["FULL_PLATFORM", "WEBSITE_BOOKING", "WEBSITE_ONLY"] as const).map((id) => ({
       id,
       name: PLANS[id].name,
       blurb: PLANS[id].blurb,

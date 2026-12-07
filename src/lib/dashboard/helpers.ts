@@ -3,7 +3,7 @@
 // anything server-only (cookies, the database).
 
 import { money } from "./format";
-import { LEADS, PLANS } from "./plans";
+import { LEADS, PLANS, hasBooking, isPlanId } from "./plans";
 import type { Asset, BlueprintPage, Client } from "./types";
 
 /* ── Brand assets: what we need ── */
@@ -140,13 +140,12 @@ export const awaitingApproval = (client: Client) =>
   !client.website &&
   !client.approvedAt &&
   client.leads.status === "NONE" &&
-  (client.request?.plan === "FULL_PLATFORM" ||
-    client.request?.plan === "WEBSITE_ONLY");
+  isPlanId(client.request?.plan);
 
 /**
  * The build pages (Questionnaire, Brand assets, Blueprint, Design) open
  * once the agreement is signed and billing is set up: the setup fee paid,
- * or the card added when it's waived.
+ * or the card added when there's no fee.
  */
 export const buildUnlocked = (client: Client) => {
   const f = client.website?.facts;
@@ -156,8 +155,8 @@ export const buildUnlocked = (client: Client) => {
 
 /**
  * Whether the Leads Tool is offered to them at all: included with the Full
- * Platform, theirs already, or their plan on its own. Website Only clients
- * and anyone awaiting approval aren't offered it.
+ * Platform, theirs already, or their plan on its own. Clients on the other
+ * website plans and anyone awaiting approval aren't offered it.
  */
 export const leadsOffered = (client: Client) =>
   leadsAccess(client) !== "NONE" ||
@@ -200,6 +199,9 @@ export function projectSteps(client: Client): Step[] {
   if (!website) return [];
   const f = website.facts;
   const full = website.plan === "FULL_PLATFORM";
+  // Website + Booking: our booking tool for an owner who drives, so
+  // there's Stripe and rates to set up but no drivers to add.
+  const booking = hasBooking(website.plan);
   const counts = blueprintCounts(client.blueprint);
   const lastAsset = client.assets.at(-1)?.addedAt;
 
@@ -293,7 +295,7 @@ export function projectSteps(client: Client): Step[] {
       href: "/dashboard/website/design",
       cta: "Choose",
     },
-    ...(full
+    ...(booking
       ? ([
           {
             id: "stripe",
@@ -313,16 +315,20 @@ export function projectSteps(client: Client): Step[] {
             after: ["questionnaire"],
             doneAt: f.ratesSetAt,
           },
-          {
-            id: "drivers",
-            title: "Add your drivers",
-            text: "Each one gets the driver app and their trips.",
-            owner: "you",
-            after: ["stripe"],
-            doneAt: f.driversAddedAt,
-            href: "/dashboard/support",
-            cta: "Send names",
-          },
+          ...(full
+            ? ([
+                {
+                  id: "drivers",
+                  title: "Add your drivers",
+                  text: "Each one gets the driver app and their trips.",
+                  owner: "you",
+                  after: ["stripe"],
+                  doneAt: f.driversAddedAt,
+                  href: "/dashboard/support",
+                  cta: "Send names",
+                },
+              ] satisfies StepDef[])
+            : []),
         ] satisfies StepDef[])
       : ([
           {
@@ -348,7 +354,9 @@ export function projectSteps(client: Client): Step[] {
       owner: "us",
       after: full
         ? ["blueprint", "design", "assets", "rates", "drivers"]
-        : ["blueprint", "design", "assets", "booking"],
+        : booking
+          ? ["blueprint", "design", "assets", "stripe", "rates"]
+          : ["blueprint", "design", "assets", "booking"],
       doneAt: f.previewReadyAt,
     },
     {
@@ -523,9 +531,7 @@ export function trialDaysLeft(client: Client, now: string) {
 export const planName = (client: Client) =>
   client.website
     ? PLANS[client.website.plan].name
-    : awaitingApproval(client) &&
-        (client.request?.plan === "FULL_PLATFORM" ||
-          client.request?.plan === "WEBSITE_ONLY")
+    : awaitingApproval(client) && isPlanId(client.request?.plan)
       ? `${PLANS[client.request.plan].name} · Pending`
       : LEADS.name;
 

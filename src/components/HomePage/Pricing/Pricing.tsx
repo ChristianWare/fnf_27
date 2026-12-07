@@ -4,7 +4,7 @@ import LayoutWrapper from "@/components/shared/LayoutWrapper";
 import styles from "./Pricing.module.css";
 import EyeBrow from "@/components/shared/EyeBrow/EyeBrow";
 import Button from "@/components/shared/Button/Button";
-import AuditIcon from "@/components/shared/icons/AuditIcon/AuditIcon";
+import Calendar from "@/components/shared/icons/Calendar/Calendar";
 import LeadsIcon from "@/components/shared/icons/LeadsIcon/LeadsIcon";
 import Platform from "@/components/shared/icons/Platform/Platform";
 import Design from "@/components/shared/icons/Design/Design";
@@ -31,30 +31,8 @@ type Plan = {
   features: string[];
 };
 
-// Shown first on the pricing page only. The home page lists the three paid
-// plans.
-const auditPlan: Plan = {
-  id: 0,
-  name: "Free Website Audit",
-  desc: "See what's costing you bookings: how you show up on Google, how your site works on a phone, and whether riders can book you online.",
-  price: "$0",
-  per: "Always free",
-  setup: "Your full report by email in 24–48 hours. No card.",
-  btnText: "Get a free website audit",
-  href: "/audit",
-  Icon: AuditIcon,
-  featured: false,
-  tab: "For seeing where you stand",
-  features: [
-    "All six checks, on your live site",
-    "Top three fixes, ranked",
-    "Google visibility",
-    "Speed on a phone",
-    "Online booking check",
-    "AI search readability",
-  ],
-};
-
+// From the smallest up. The ids are how the service pages pick which
+// cards to show (PricingPlans' `only`), so they don't follow the order.
 const plans: Plan[] = [
   {
     id: 1,
@@ -80,6 +58,47 @@ const plans: Plan[] = [
     ],
   },
   {
+    id: 3,
+    name: "Website",
+    desc: "A custom website with an SEO foundation, hosting and edits. It works with the booking software you already use.",
+    price: "$199",
+    per: "Monthly",
+    setup: "Plus a one-time $500 setup.",
+    btnText: "See website plans",
+    href: "/services/websites",
+    Icon: Design,
+    featured: false,
+    tab: "For getting found",
+    features: [
+      "Custom website",
+      "SEO foundation",
+      "Hosting & edits",
+      "Works with Limo Anywhere, Moovs and others",
+      "Upgrade anytime, no rebuild",
+    ],
+  },
+  {
+    id: 4,
+    name: "Website + Booking",
+    desc: "Your website with online booking built in, for an owner who drives. Riders book and pay at any hour, and you get an alert the moment they do.",
+    price: "$249",
+    per: "Monthly",
+    setup: "Plus a one-time $500 setup.",
+    btnText: "Get started",
+    href: "/register?plan=booking",
+    Icon: Calendar,
+    featured: false,
+    tab: "For the owner who drives",
+    features: [
+      "Custom website",
+      "Online booking, with the price up front",
+      "Card payments and deposits",
+      "An alert on every booking",
+      "No double bookings",
+      "No per-booking fees",
+    ],
+  },
+  {
     id: 2,
     name: "Full Platform",
     desc: "Your website and your booking and dispatch software in one system, with the leads tool included.",
@@ -101,26 +120,6 @@ const plans: Plan[] = [
       "No per-booking fees",
     ],
   },
-  {
-    id: 3,
-    name: "Website Only",
-    desc: "A custom website with an SEO foundation, hosting and edits. It works with the booking software you already use.",
-    price: "$199",
-    per: "Monthly",
-    setup: "Plus a one-time $500 setup.",
-    btnText: "See website plans",
-    href: "/services/websites",
-    Icon: Design,
-    featured: false,
-    tab: "For getting found",
-    features: [
-      "Custom website",
-      "SEO foundation",
-      "Hosting & edits",
-      "Works with your software",
-      "Upgrade anytime, no rebuild",
-    ],
-  },
 ];
 
 // The plan cards and the black help bar under them. Used by this section on
@@ -134,19 +133,15 @@ const defaultHelp = {
 
 export function PricingPlans({
   help = defaultHelp,
-  withAudit = false,
   only,
 }: {
   help?: { title: string; sub: string; href: string; text: string };
-  /** Adds the free website audit as the first of four cards. */
-  withAudit?: boolean;
   /** Shows just these plans, by id, in this order. */
   only?: number[];
 }) {
-  const all = withAudit ? [auditPlan, ...plans] : plans;
   const shown = only
-    ? only.flatMap((id) => all.filter((plan) => plan.id === id))
-    : all;
+    ? only.flatMap((id) => plans.filter((plan) => plan.id === id))
+    : plans;
   const columns =
     shown.length === 4
       ? styles.plansFour

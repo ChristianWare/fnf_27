@@ -70,7 +70,7 @@ export const clients = pgTable(
     archivedAt: at("archived_at"),
     /** What they asked for when they signed up. */
     requestPlan: text("request_plan", {
-      enum: ["FULL_PLATFORM", "WEBSITE_ONLY", "LEADS"],
+      enum: ["FULL_PLATFORM", "WEBSITE_BOOKING", "WEBSITE_ONLY", "LEADS"],
     }),
     requestMessage: text("request_message"),
     /** Admin-only. */
@@ -171,7 +171,9 @@ export const websites = pgTable("websites", {
   clientId: text("client_id")
     .primaryKey()
     .references(() => clients.id, { onDelete: "cascade" }),
-  plan: text("plan", { enum: ["FULL_PLATFORM", "WEBSITE_ONLY"] }).notNull(),
+  plan: text("plan", {
+    enum: ["FULL_PLATFORM", "WEBSITE_BOOKING", "WEBSITE_ONLY"],
+  }).notNull(),
   /** Billing: PAST_DUE when the last charge failed. */
   status: text("status", {
     enum: ["ACTIVE", "PAST_DUE", "CANCELLING", "CANCELLED"],

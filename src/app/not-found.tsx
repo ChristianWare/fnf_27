@@ -37,9 +37,9 @@ const places = [
     desc: "Every plan side by side, with the prices published.",
   },
   {
-    href: "/audit",
-    title: "Free website audit",
-    desc: "Where your site stands, emailed within 24–48 hours.",
+    href: "/contact",
+    title: "Book a call",
+    desc: "Twenty minutes on where you stand and which plan fits.",
   },
   {
     href: "/journal",

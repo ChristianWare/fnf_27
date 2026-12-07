@@ -141,7 +141,16 @@ export const websiteService = {
   provider: { "@id": ORG_ID },
   areaServed: { "@type": "Country", name: "United States" },
   offers: [
-    offer("Website Only", { price: 199, per: "month" }),
+    offer("Website", {
+      price: 199,
+      per: "month",
+      note: "Works with the booking software you already use.",
+    }),
+    offer("Website + Booking", {
+      price: 249,
+      per: "month",
+      note: "Online booking and card payments built in, for an owner who drives.",
+    }),
     offer("Website setup", { price: 500, note: "One time." }),
   ],
 };

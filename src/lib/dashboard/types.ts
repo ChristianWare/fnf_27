@@ -5,7 +5,9 @@
 import type { CustomQuestions } from "./customQuestions";
 import type { AgreementBody } from "@/lib/agreements/types";
 
-export type PlanId = "FULL_PLATFORM" | "WEBSITE_ONLY";
+/** The three website plans. WEBSITE_ONLY shows as "Website": the id is
+ *  kept because it's saved against clients. */
+export type PlanId = "FULL_PLATFORM" | "WEBSITE_BOOKING" | "WEBSITE_ONLY";
 
 /** The Leads Tool on its own. Full Platform clients have it included. */
 export type LeadsStatus = "NONE" | "TRIAL" | "ACTIVE";
@@ -20,17 +22,20 @@ export type ProjectFacts = {
   assetsCompleteAt?: string;
   blueprintApprovedAt?: string;
   designChosenAt?: string;
-  /** Website Only: the link riders use to book today. */
+  /** Website: the link riders use to book today. */
   bookingLinkAddedAt?: string;
-  /** Full Platform: payments, rates and drivers. */
+  /** Website + Booking and Full Platform: payments and rates. */
   stripeConnectedAt?: string;
   ratesSetAt?: string;
+  /** Full Platform: drivers. */
   driversAddedAt?: string;
   previewReadyAt?: string;
   previewApprovedAt?: string;
   launchedAt?: string;
-  /** Website Only: they asked to move to the Full Platform. */
+  /** They asked to move up a plan, and which one (the Full Platform when
+   *  it isn't recorded: requests from before there were three plans). */
   upgradeRequestedAt?: string;
+  upgradeRequestedTo?: PlanId;
 };
 
 export type Website = {
@@ -44,7 +49,7 @@ export type Website = {
   targetLaunch?: string;
   liveUrl?: string;
   previewUrl?: string;
-  /** Full Platform: the booking software's admin. */
+  /** Website + Booking and Full Platform: the booking software's admin. */
   bookingAdminUrl?: string;
   /** The next 1st. Monthly billing starts the 1st after the setup fee. */
   nextBillingAt?: string;

@@ -28,7 +28,7 @@ const principles = [
     items: [
       {
         text: "Flat monthly plans, published on the site",
-        note: "$199 · $499",
+        note: "$199 · $249 · $499",
       },
       { text: "Setup quoted before any work starts", note: "$500" },
       { text: "No per-booking fees on any plan", note: "$0" },

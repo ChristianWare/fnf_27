@@ -28,26 +28,26 @@ const servicesFaqs: FaqItem[] = [
     id: 1,
     question: "Which service should I start with?",
     answer:
-      "Start with the problem you have. If you're nowhere on Google, that's the website. If clients can't book online, that's the booking software on the Full Platform. If business is slow, that's the leads tool. Not sure? Ask for the free website audit. I check your site and your Google listing and send you where you stand within 24–48 hours.",
+      "Start with the problem you have. If you're nowhere on Google, that's the website. If clients can't book online, that's Website + Booking if you drive yourself, or the Full Platform if you run drivers. If business is slow, that's the leads tool. Not sure? Book a 20-minute call and we'll look at your site and your Google listing together.",
   },
   {
     id: 2,
     question: "Do I have to buy everything?",
     answer:
-      "No. Each service works on its own. The leads tool is $125/mo by itself, and Website Only is $199/mo with the booking software you already use. The Full Platform at $499/mo is the only plan that bundles them: your website, booking and dispatch, and the leads tool.",
+      "No. Each service works on its own. The leads tool is $125/mo by itself, a website is $199/mo with the booking software you already use, and Website + Booking is $249/mo with booking built in. The Full Platform at $499/mo is the only plan that bundles everything: your website, booking and dispatch, and the leads tool.",
   },
   {
     id: 3,
     question:
-      "What's the difference between Website Only and the Full Platform?",
+      "What's the difference between the three website plans?",
     answer:
-      "Both get you the same custom website with an SEO foundation, hosting and edits. Website Only links to your current booking software. The Full Platform replaces it with your own booking system, with driver and admin portals, flight tracking and payments, and it includes the leads tool.",
+      "All three get you the same custom website with an SEO foundation, hosting and edits. Website links to the booking software you already use. Website + Booking puts booking and card payments on the site itself, for an owner who drives one or two vehicles. The Full Platform adds dispatch, driver and admin portals and flight tracking for a fleet with drivers, and it includes the leads tool.",
   },
   {
     id: 4,
     question: "Can I keep Limo Anywhere or Moovs?",
     answer:
-      "Yes. With Website Only, your site links to the software you already use, so nothing changes about how you take bookings. If you ever want to move to your own booking system, you can upgrade to the Full Platform with no rebuild.",
+      "Yes. With the Website plan, your site links to the software you already use, so nothing changes about how you take bookings. If you ever want to move to your own booking system, you can upgrade with no rebuild.",
   },
   {
     id: 5,
@@ -57,15 +57,15 @@ const servicesFaqs: FaqItem[] = [
   },
   {
     id: 6,
-    question: "What does the free website audit check?",
+    question: "I drive myself. Do I need the Full Platform to take bookings?",
     answer:
-      "How you show up on Google, your Google Business Profile, how your site works on a phone, whether riders can book you online, the pages riders search for, and whether AI search can read you. I run it myself and email you the full report, with your score and top three fixes, within 24–48 hours. No card.",
+      "No. Website + Booking at $249/mo lets riders see the price, book and pay on your site at any hour. You get an alert the moment they do, and a booked time can't be booked twice. The Full Platform is for when you have drivers to dispatch.",
   },
   {
     id: 7,
     question: "How long does it take to launch?",
     answer:
-      "Most sites launch within 3 weeks. The leads tool works right away, and the free audit comes back within 24–48 hours.",
+      "Most sites launch within 3 weeks. The leads tool works right away.",
   },
   {
     id: 8,

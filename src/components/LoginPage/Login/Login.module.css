@@ -434,6 +434,14 @@
   background-color: var(--accent3);
 }
 
+.planCard:nth-child(4) {
+  background-color: var(--accent4Light);
+}
+
+.planCard:nth-child(4).planOn {
+  background-color: var(--accent4);
+}
+
 .planCard p {
   font-size: 14px;
   line-height: 1.4;

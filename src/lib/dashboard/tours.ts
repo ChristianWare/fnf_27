@@ -2,10 +2,12 @@
 // each plan and stage, pointing at the sidebar items they actually have.
 //
 //   pending         Signed up for a website plan, waiting for approval
-//   website:build   Website Only, before launch
+//   website:build   Website, before launch
+//   booking:build   Website + Booking, before launch
 //   platform:build  Full Platform, before launch
 //   leads           The Leads Tool on its own
-//   website:live    Website Only, the first visit after launch
+//   website:live    Website, the first visit after launch
+//   booking:live    Website + Booking, the first visit after launch
 //   platform:live   Full Platform, the first visit after launch
 //
 // A step points at a sidebar item by its href (the Shell marks each link
@@ -23,15 +25,17 @@ import {
   leadsAccess,
   projectSteps,
 } from "./helpers";
-import { PLANS } from "./plans";
+import { hasBooking, isPlanId, thePlan } from "./plans";
 import type { Client } from "./types";
 
 export const TOUR_IDS = [
   "pending",
-  "website:build",
-  "platform:build",
   "leads",
+  "website:build",
   "website:live",
+  "booking:build",
+  "booking:live",
+  "platform:build",
   "platform:live",
 ] as const;
 
@@ -91,16 +95,15 @@ export function tourFor(client: Client, nav: NavGroup[]): Tour {
 
   // ── Signed up for a website plan, waiting for approval ──
   if (awaitingApproval(client)) {
-    const asked =
-      client.request?.plan === "FULL_PLATFORM"
-        ? PLANS.FULL_PLATFORM.name
-        : PLANS.WEBSITE_ONLY.name;
+    const asked = thePlan(
+      isPlanId(client.request?.plan) ? client.request.plan : "WEBSITE_ONLY",
+    );
     return {
       id: "pending",
       steps: keep([
         {
           title: `Welcome, ${first}`,
-          body: `Thanks for signing up for the ${asked}. We're reviewing your sign-up and setting up your plan, usually within one business day. Here's a quick look at what happens next.`,
+          body: `Thanks for signing up for ${asked}. We're reviewing your sign-up and setting up your plan, usually within one business day. Here's a quick look at what happens next.`,
         },
         {
           target: "/dashboard",
@@ -177,8 +180,11 @@ export function tourFor(client: Client, nav: NavGroup[]): Tour {
   }
 
   const platform = website.plan === "FULL_PLATFORM";
-  // The Leads Tool comes with the Full Platform; Website Only clients
-  // only hear about it if they already have it.
+  // Website + Booking has our booking tool too, without the driver side.
+  const withBooking = hasBooking(website.plan);
+  const tourPlan = platform ? "platform" : withBooking ? "booking" : "website";
+  // The Leads Tool comes with the Full Platform; clients on the other
+  // plans only hear about it if they already have it.
   const leadsSteps: TourStep[] =
     platform || access !== "NONE"
       ? [
@@ -194,9 +200,9 @@ export function tourFor(client: Client, nav: NavGroup[]): Tour {
 
   // ── After launch: what changed ──
   if (isLive(client)) {
-    const booking = platform ? website.bookingAdminUrl : undefined;
+    const booking = withBooking ? website.bookingAdminUrl : undefined;
     return {
-      id: platform ? "platform:live" : "website:live",
+      id: `${tourPlan}:live` as const,
       steps: keep([
         {
           title: "Your site is live",
@@ -222,7 +228,9 @@ export function tourFor(client: Client, nav: NavGroup[]): Tour {
               {
                 target: booking,
                 title: "Booking dashboard",
-                body: "Where your rides run: new bookings, assigning drivers, flight tracking and payments. It opens in a new tab.",
+                body: platform
+                  ? "Where your rides run: new bookings, assigning drivers, flight tracking and payments. It opens in a new tab."
+                  : "Where your rides run: new bookings, your calendar, your rates and payments. It opens in a new tab.",
               },
             ]
           : []),
@@ -252,11 +260,11 @@ export function tourFor(client: Client, nav: NavGroup[]): Tour {
     ? ""
     : " It opens once you've signed and set up billing.";
   return {
-    id: platform ? "platform:build" : "website:build",
+    id: `${tourPlan}:build` as const,
     steps: keep([
       {
         title: `Welcome, ${first}`,
-        body: `This is your Fonts & Footers dashboard, where we build your new ${platform ? "website and booking system" : "website"} together. This quick tour shows you where everything is, and what to do first. It takes about a minute.`,
+        body: `This is your Fonts & Footers dashboard, where we build your new ${withBooking ? "website and booking system" : "website"} together. This quick tour shows you where everything is, and what to do first. It takes about a minute.`,
       },
       {
         target: "/dashboard",
@@ -294,7 +302,7 @@ export function tourFor(client: Client, nav: NavGroup[]): Tour {
         title: "Questionnaire",
         body: general
           ? `About 30 minutes on your business, your customers and your brand. Your site's pages and wording come from these answers. It saves as you go.${opens}`
-          : platform
+          : withBooking
             ? `About 30 minutes on your story, your rides, your fleet and your prices. Your site's pages and wording come from these answers, and your booking system is set up from them. It saves as you go.${opens}`
             : `About 30 minutes on your story, your rides, your fleet and your prices, and the booking system you use now. Your site's pages and wording come from these answers. It saves as you go.${opens}`,
       },

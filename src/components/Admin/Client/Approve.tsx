@@ -11,7 +11,7 @@ import { useAction } from "@/components/Dashboard/useAction";
 import { ui } from "@/components/Dashboard/ui/ui";
 import { approveClient, declineClient } from "@/app/admin/actions";
 import { fmtShort, money } from "@/lib/dashboard/format";
-import { PLANS } from "@/lib/dashboard/plans";
+import { PLANS, thePlan } from "@/lib/dashboard/plans";
 import type { PlanId } from "@/lib/dashboard/types";
 import AgreementEditor from "@/components/Admin/Agreement/AgreementEditor";
 import {
@@ -88,7 +88,7 @@ export default function Approve({
         <div className={styles.titles}>
           <h2 className={styles.heading}>Approved</h2>
           <p>
-            {business} is on the {PLANS[plan].name} at {money(Number(monthly))}{" "}
+            {business} is on {thePlan(plan)} at {money(Number(monthly))}{" "}
             a month
             {setupDue > 0
               ? ` and ${money(setupDue)} setup. ${first} has been emailed: sign the agreement, pay the setup fee, and monthly billing starts the 1st after that.`
@@ -129,7 +129,7 @@ export default function Approve({
           <span className={ui.monoMuted}>
             {name}
             {request.plan && request.plan !== "LEADS"
-              ? ` · asked for the ${PLANS[request.plan].name}`
+              ? ` · asked for ${thePlan(request.plan)}`
               : ""}
           </span>
         </blockquote>

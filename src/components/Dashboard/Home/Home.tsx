@@ -33,7 +33,7 @@ type Cta = {
 };
 
 type PlanCard = {
-  id: "platform" | "website" | "leads";
+  id: "platform" | "booking" | "website" | "leads";
   name: string;
   price: string;
   priceNote: string;
@@ -64,6 +64,28 @@ function planCards(client: Client, now: string): PlanCard[] {
     href: CALENDAR,
     icon: "arrowUpRight",
   };
+  // What the card for their own plan links to.
+  const status: Cta = {
+    label: "Project status",
+    href: "/dashboard/website",
+    icon: "arrow",
+  };
+  const bookingAdmin: Cta | undefined =
+    live && client.website?.bookingAdminUrl
+      ? {
+          label: "Open booking dashboard",
+          href: client.website.bookingAdminUrl,
+          icon: "arrowUpRight",
+        }
+      : undefined;
+  const liveSite: Cta | undefined =
+    live && client.website?.liveUrl
+      ? {
+          label: "Visit your site",
+          href: client.website.liveUrl,
+          icon: "arrowUpRight",
+        }
+      : undefined;
 
   const platform: PlanCard = {
     id: "platform",
@@ -76,6 +98,19 @@ function planCards(client: Client, now: string): PlanCard[] {
       "Booking, dispatch and a driver app",
       "Payments to your own Stripe",
       "The Leads Tool, included",
+    ],
+  };
+  const booking: PlanCard = {
+    id: "booking",
+    name: PLANS.WEBSITE_BOOKING.name,
+    price: money(PLANS.WEBSITE_BOOKING.monthly),
+    priceNote: `+ ${money(PLANS.WEBSITE_BOOKING.setup)} setup`,
+    blurb: PLANS.WEBSITE_BOOKING.blurb,
+    features: [
+      "Custom website and SEO pages",
+      "Riders book and pay on your site",
+      "Payments to your own Stripe",
+      "An alert the moment someone books",
     ],
   };
   const website: PlanCard = {
@@ -108,44 +143,44 @@ function planCards(client: Client, now: string): PlanCard[] {
   if (plan === "FULL_PLATFORM") {
     platform.current = true;
     platform.status = { text: "Your plan", tone: "lime" };
-    platform.cta =
-      live && client.website?.bookingAdminUrl
-        ? {
-            label: "Open booking dashboard",
-            href: client.website.bookingAdminUrl,
-            icon: "arrowUpRight",
-          }
-        : {
-            label: "Project status",
-            href: "/dashboard/website",
-            icon: "arrow",
-          };
+    platform.cta = bookingAdmin ?? status;
+    for (const card of [booking, website]) {
+      card.status = { text: "Included", tone: "white" };
+      card.note = "Everything here is part of your Full Platform plan.";
+    }
+  } else if (plan === "WEBSITE_BOOKING") {
+    booking.current = true;
+    booking.status = { text: "Your plan", tone: "black" };
+    booking.cta = bookingAdmin ?? liveSite ?? status;
     website.status = { text: "Included", tone: "white" };
-    website.note = "Everything here is part of your Full Platform plan.";
-  } else if (plan === "WEBSITE_ONLY") {
-    website.current = true;
-    website.status = { text: "Your plan", tone: "black" };
-    website.cta =
-      live && client.website?.liveUrl
-        ? {
-            label: "Visit your site",
-            href: client.website.liveUrl,
-            icon: "arrowUpRight",
-          }
-        : {
-            label: "Project status",
-            href: "/dashboard/website",
-            icon: "arrow",
-          };
+    website.note = "Everything here is part of your plan.";
     platform.cta = {
       label: "Upgrade, no rebuild",
       href: "/dashboard/billing#upgrade",
       icon: "arrow",
       variant: "lime",
     };
-    platform.note = "We add booking to the site you have.";
+    platform.note = "We add dispatch, drivers and the Leads Tool to what you have.";
+  } else if (plan === "WEBSITE_ONLY") {
+    website.current = true;
+    website.status = { text: "Your plan", tone: "black" };
+    website.cta = liveSite ?? status;
+    booking.cta = {
+      label: "Add booking, no rebuild",
+      href: "/dashboard/billing#upgrade",
+      icon: "arrow",
+    };
+    booking.note = "We add booking to the site you have.";
+    platform.cta = {
+      label: "Upgrade, no rebuild",
+      href: "/dashboard/billing#upgrade",
+      icon: "arrow",
+      variant: "lime",
+    };
+    platform.note = "Booking, dispatch and the Leads Tool, on the site you have.";
   } else {
     platform.cta = { ...call, variant: "lime" };
+    booking.cta = call;
     website.cta = call;
   }
 
@@ -176,9 +211,9 @@ function planCards(client: Client, now: string): PlanCard[] {
       href: "/dashboard/leads",
       icon: "arrow",
     };
-  } else if (plan === "WEBSITE_ONLY") {
-    // Not offered on its own to Website Only clients: it comes with the
-    // Full Platform.
+  } else if (plan) {
+    // Not offered on its own to clients on the smaller website plans: it
+    // comes with the Full Platform.
     leads.status = { text: "With Full Platform", tone: "white" };
     leads.note = "Included when you upgrade to the Full Platform.";
   } else {
@@ -190,11 +225,19 @@ function planCards(client: Client, now: string): PlanCard[] {
     leads.note = "No card needed.";
   }
 
+  // The website plans from the smallest up, then the Leads Tool.
+  const cards = [website, booking, platform, leads];
+
   // Waiting for approval: the plan they asked for is marked, and nothing
   // else is offered until their account is set up.
   if (awaitingApproval(client)) {
-    const asked = client.request?.plan === "FULL_PLATFORM" ? platform : website;
-    for (const card of [platform, website, leads]) {
+    const asked =
+      client.request?.plan === "FULL_PLATFORM"
+        ? platform
+        : client.request?.plan === "WEBSITE_BOOKING"
+          ? booking
+          : website;
+    for (const card of cards) {
       card.cta = undefined;
       card.note = undefined;
       card.status = undefined;
@@ -207,7 +250,7 @@ function planCards(client: Client, now: string): PlanCard[] {
     }
   }
 
-  return [platform, website, leads];
+  return cards;
 }
 
 /** Visitors this month, for the snapshot. */
@@ -305,7 +348,7 @@ export default function Home({
         </div>
       </header>
 
-      {/* The three plans, side by side. */}
+      {/* The four plans, side by side. */}
       <section className={styles.plans} aria-label='Plans'>
         {cards.map((card) => (
           <article

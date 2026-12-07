@@ -45,7 +45,7 @@ const projectFaqs: FaqItem[] = [
     id: 5,
     question: "What does a build like Nier's cost?",
     answer:
-      "Nier runs on the Full Platform: $499/mo plus a one-time $500 setup, with the leads tool included and no per-booking fees. If you only need a website, Website Only is $199/mo plus the same setup.",
+      "Nier runs on the Full Platform: $499/mo plus a one-time $500 setup, with the leads tool included and no per-booking fees. If you only need a website, that's $199/mo plus the same setup, or $249/mo with booking built in.",
   },
 ];
 
