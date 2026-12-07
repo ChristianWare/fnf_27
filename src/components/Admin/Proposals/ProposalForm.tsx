@@ -1,17 +1,24 @@
 "use client";
 
 // The proposal form: pick a plan to fill in its price and what it
-// includes, edit anything, then download the PDF. Nothing is saved; the
-// fields go to /admin/proposals/pdf and the file comes back.
+// includes, edit anything, then download the PDF. A second option puts
+// two plans side by side in one PDF, with one marked as recommended.
+// Nothing is saved; the fields go to /admin/proposals/pdf and the file
+// comes back.
 
 import { useState, type ReactNode } from "react";
-import { ui } from "@/components/Dashboard/ui/ui";
+import { Pill, ui } from "@/components/Dashboard/ui/ui";
 import { useToast } from "@/components/Dashboard/Toast/Toast";
 import {
+  NEXT_STEPS,
+  NEXT_STEPS_TWO,
   PLAN_LABELS,
+  SECOND_PLAN,
   firstChargeDate,
   type Proposal,
+  type ProposalOption,
   type ProposalPlan,
+  type Recommend,
 } from "@/lib/proposals/types";
 import styles from "./ProposalForm.module.css";
 
@@ -91,6 +98,63 @@ function Switch({
   );
 }
 
+/** One plan's numbers in the summary card. */
+function SumRows({
+  setup,
+  monthly,
+  trialDays,
+  waived,
+  firstCharge,
+}: {
+  setup: number;
+  monthly: number;
+  trialDays: number;
+  waived: boolean;
+  firstCharge: string;
+}) {
+  // Only the one-time fee is due to start; the monthly plan begins on the
+  // next 1st.
+  const dueToStart = waived ? 0 : setup;
+  return (
+    <dl className={styles.sumRows}>
+      {(setup > 0 || waived) && (
+        <div className={styles.sumRow}>
+          <dt>{monthly > 0 ? "Setup" : "One-time"}</dt>
+          <dd>
+            {waived ? (
+              <>
+                {setup > 0 && <s className={styles.struck}>{money(setup)}</s>}{" "}
+                Waived
+              </>
+            ) : (
+              money(setup)
+            )}
+          </dd>
+        </div>
+      )}
+      {monthly > 0 && (
+        <div className={styles.sumRow}>
+          <dt>Monthly</dt>
+          <dd>
+            {money(monthly)}/mo
+            {trialDays > 0 ? ` after ${trialDays} free days` : ""}
+          </dd>
+        </div>
+      )}
+      {monthly > 0 && firstCharge && (
+        <div className={styles.sumRow}>
+          <dt>First monthly charge</dt>
+          <dd>{firstCharge}</dd>
+        </div>
+      )}
+      <div className={`${styles.sumRow} ${styles.sumTotal}`}>
+        <dt>Due to start</dt>
+        <dd>{money(dueToStart)}</dd>
+      </div>
+    </dl>
+  );
+}
+
 export default function ProposalForm({
   initial,
   presets,
@@ -117,6 +181,55 @@ export default function ProposalForm({
       set(key, Number.isFinite(n) && n >= 0 ? n : 0);
     };
 
+  // The second option, when there is one.
+  const two = p.second;
+
+  const optionOf = (plan: ProposalPlan): ProposalOption => {
+    const { service, summary, setup, monthly, trialDays, included, timeline } =
+      presets[plan];
+    return { plan, service, summary, setup, monthly, trialDays, included, timeline };
+  };
+
+  // Turning it on starts from the plan beside the first one. The next
+  // step's wording follows, unless it's been rewritten.
+  const toggleSecond = (on: boolean) =>
+    setP((prev) => ({
+      ...prev,
+      second: on ? optionOf(SECOND_PLAN[prev.plan]) : null,
+      nextSteps:
+        on && prev.nextSteps === NEXT_STEPS
+          ? NEXT_STEPS_TWO
+          : !on && prev.nextSteps === NEXT_STEPS_TWO
+            ? NEXT_STEPS
+            : prev.nextSteps,
+    }));
+
+  const setSecond = <K extends keyof ProposalOption>(
+    key: K,
+    value: ProposalOption[K],
+  ) =>
+    setP((prev) =>
+      prev.second ? { ...prev, second: { ...prev.second, [key]: value } } : prev,
+    );
+
+  const text2 =
+    (key: "service" | "summary" | "included" | "timeline") =>
+    (e: { target: { value: string } }) =>
+      setSecond(key, e.target.value);
+
+  const amount2 =
+    (key: "setup" | "monthly" | "trialDays") =>
+    (e: { target: { value: string } }) => {
+      const n = Number(e.target.value);
+      setSecond(key, Number.isFinite(n) && n >= 0 ? n : 0);
+    };
+
+  const RECOMMEND: { id: Recommend; label: string }[] = [
+    { id: "first", label: p.service || "Option 1" },
+    { id: "second", label: two?.service || "Option 2" },
+    { id: "none", label: "Neither" },
+  ];
+
   // A new plan refills the price, the list and the terms; the client's
   // details and the note stay.
   const pickPlan = (plan: ProposalPlan) =>
@@ -127,18 +240,16 @@ export default function ProposalForm({
       waiveSetup: prev.waiveSetup,
     }));
 
-  const setupDue = p.waiveSetup ? 0 : p.setup;
-  // Only the one-time fee is due to start; the monthly plan begins on the
-  // next 1st.
-  const dueToStart = setupDue;
-  const firstCharge = /^\d{4}-\d{2}-\d{2}$/.test(p.date)
-    ? new Intl.DateTimeFormat("en-US", {
-        month: "long",
-        day: "numeric",
-        year: "numeric",
-        timeZone: "UTC",
-      }).format(new Date(`${firstChargeDate(p.date, p.trialDays)}T00:00:00Z`))
-    : "";
+  const chargeDate = (trialDays: number) =>
+    /^\d{4}-\d{2}-\d{2}$/.test(p.date)
+      ? new Intl.DateTimeFormat("en-US", {
+          month: "long",
+          day: "numeric",
+          year: "numeric",
+          timeZone: "UTC",
+        }).format(new Date(`${firstChargeDate(p.date, trialDays)}T00:00:00Z`))
+      : "";
+  const firstCharge = chargeDate(p.trialDays);
 
   async function generate() {
     if (busy) return;
@@ -148,6 +259,10 @@ export default function ProposalForm({
     }
     if (!p.service.trim()) {
       toast("Add the name of the service first.", { tone: "error" });
+      return;
+    }
+    if (two && !two.service.trim()) {
+      toast("Add the name of the second option first.", { tone: "error" });
       return;
     }
     setBusy(true);
@@ -257,7 +372,9 @@ export default function ProposalForm({
         {/* The plan. */}
         <section className={styles.panel}>
           <div className={styles.panelHead}>
-            <h2 className={styles.heading}>The plan</h2>
+            <h2 className={styles.heading}>
+              {two ? "Option 1" : "The plan"}
+            </h2>
             <p className={styles.help}>
               Picking a plan fills in its price, what it includes and the
               terms. Custom starts blank, for other industries and one-off
@@ -323,7 +440,9 @@ export default function ProposalForm({
         {/* The money. */}
         <section className={styles.panel}>
           <div className={styles.panelHead}>
-            <h2 className={styles.heading}>Investment</h2>
+            <h2 className={styles.heading}>
+              {two ? "Option 1 investment" : "Investment"}
+            </h2>
           </div>
           <div className={styles.grid}>
             <Field
@@ -371,7 +490,11 @@ export default function ProposalForm({
               <Switch
                 on={p.waiveSetup}
                 label='Waive the setup fee'
-                text='Keep the fee amount in the field above. The PDF shows it crossed out, with $0 due to start.'
+                text={
+                  two
+                    ? "Covers both options. Keep each fee amount in its field. The PDF shows them crossed out, with $0 due to start."
+                    : "Keep the fee amount in the field above. The PDF shows it crossed out, with $0 due to start."
+                }
                 onChange={(on) => set("waiveSetup", on)}
               />
               {p.waiveSetup && (
@@ -388,6 +511,156 @@ export default function ProposalForm({
                 </Field>
               )}
             </div>
+          )}
+        </section>
+
+        {/* A second plan beside the first. */}
+        <section className={styles.panel}>
+          <div className={styles.panelHead}>
+            <h2 className={styles.heading}>
+              {two ? "Option 2" : "A second option"}
+            </h2>
+          </div>
+          <Switch
+            on={Boolean(two)}
+            label='Offer a second option'
+            text='One PDF with both plans side by side, each with its price and what it includes. The note, the terms and the next step cover both.'
+            onChange={toggleSecond}
+          />
+          {two && (
+            <>
+              <div
+                className={ui.chips}
+                role='radiogroup'
+                aria-label='Second plan'
+              >
+                {PLAN_ORDER.map((plan) => (
+                  <button
+                    key={plan}
+                    type='button'
+                    role='radio'
+                    aria-checked={two.plan === plan}
+                    className={ui.chip}
+                    onClick={() =>
+                      setP((prev) => ({ ...prev, second: optionOf(plan) }))
+                    }
+                  >
+                    {PLAN_LABELS[plan]}
+                  </button>
+                ))}
+              </div>
+              <div className={styles.grid}>
+                <Field label='Service name' wide>
+                  <input
+                    className={ui.input}
+                    value={two.service}
+                    onChange={text2("service")}
+                    placeholder='Website redesign'
+                  />
+                </Field>
+                <Field
+                  label='Summary'
+                  help='One or two sentences under the service name.'
+                  wide
+                >
+                  <textarea
+                    className={`${ui.textarea} ${styles.short}`}
+                    value={two.summary}
+                    onChange={text2("summary")}
+                  />
+                </Field>
+                <Field label="What's included" help='One item per line.' wide>
+                  <textarea
+                    className={`${ui.textarea} ${styles.tall}`}
+                    value={two.included}
+                    onChange={text2("included")}
+                  />
+                </Field>
+                <Field label='Timeline' wide>
+                  <input
+                    className={ui.input}
+                    value={two.timeline}
+                    onChange={text2("timeline")}
+                    placeholder='About 3 weeks from kickoff to launch.'
+                  />
+                </Field>
+                <Field label='Setup or one-time fee ($)'>
+                  <input
+                    className={ui.input}
+                    type='number'
+                    inputMode='decimal'
+                    min={0}
+                    value={two.setup}
+                    onChange={amount2("setup")}
+                  />
+                </Field>
+                <Field label='Monthly ($)' help='0 for no monthly charge.'>
+                  <input
+                    className={ui.input}
+                    type='number'
+                    inputMode='decimal'
+                    min={0}
+                    value={two.monthly}
+                    onChange={amount2("monthly")}
+                  />
+                </Field>
+                <Field
+                  label='Free days before billing'
+                  help='0 unless there is a free period first.'
+                >
+                  <input
+                    className={ui.input}
+                    type='number'
+                    inputMode='numeric'
+                    min={0}
+                    value={two.trialDays}
+                    onChange={amount2("trialDays")}
+                  />
+                </Field>
+              </div>
+
+              <div className={styles.waive}>
+                <div className={styles.switchText}>
+                  <span className={styles.switchLabel}>
+                    Which one do you recommend?
+                  </span>
+                  <span className={styles.help}>
+                    It gets a Recommended mark in the PDF.
+                  </span>
+                </div>
+                <div
+                  className={ui.chips}
+                  role='radiogroup'
+                  aria-label='Recommended option'
+                >
+                  {RECOMMEND.map((choice) => (
+                    <button
+                      key={choice.id}
+                      type='button'
+                      role='radio'
+                      aria-checked={p.recommend === choice.id}
+                      className={ui.chip}
+                      onClick={() => set("recommend", choice.id)}
+                    >
+                      {choice.label}
+                    </button>
+                  ))}
+                </div>
+                {p.recommend !== "none" && (
+                  <Field
+                    label='Why (optional)'
+                    help='A sentence shown under the two options, after "My recommendation".'
+                  >
+                    <textarea
+                      className={`${ui.textarea} ${styles.short}`}
+                      value={p.recommendReason}
+                      onChange={text("recommendReason")}
+                      placeholder='You keep the booking software you already know, and the site starts bringing in searches.'
+                    />
+                  </Field>
+                )}
+              </div>
+            </>
           )}
         </section>
 
@@ -448,47 +721,45 @@ export default function ProposalForm({
         <div className={styles.summary}>
           <span className={ui.label}>Summary</span>
           <p className={styles.sumTitle}>
-            {p.service || "Service"} for{" "}
+            {two ? "Two options" : p.service || "Service"} for{" "}
             {p.business || p.contactName || "your client"}
           </p>
-          <dl className={styles.sumRows}>
-            {(p.setup > 0 || p.waiveSetup) && (
-              <div className={styles.sumRow}>
-                <dt>{p.monthly > 0 ? "Setup" : "One-time"}</dt>
-                <dd>
-                  {p.waiveSetup ? (
-                    <>
-                      {p.setup > 0 && (
-                        <s className={styles.struck}>{money(p.setup)}</s>
-                      )}{" "}
-                      Waived
-                    </>
-                  ) : (
-                    money(p.setup)
-                  )}
-                </dd>
-              </div>
-            )}
-            {p.monthly > 0 && (
-              <div className={styles.sumRow}>
-                <dt>Monthly</dt>
-                <dd>
-                  {money(p.monthly)}/mo
-                  {p.trialDays > 0 ? ` after ${p.trialDays} free days` : ""}
-                </dd>
-              </div>
-            )}
-            {p.monthly > 0 && firstCharge && (
-              <div className={styles.sumRow}>
-                <dt>First monthly charge</dt>
-                <dd>{firstCharge}</dd>
-              </div>
-            )}
-            <div className={`${styles.sumRow} ${styles.sumTotal}`}>
-              <dt>Due to start</dt>
-              <dd>{money(dueToStart)}</dd>
+          {two ? (
+            <div className={styles.sumOptions}>
+              {(
+                [
+                  { option: p as ProposalOption, id: "first" },
+                  { option: two, id: "second" },
+                ] as const
+              ).map(({ option, id }, i) => (
+                <div className={styles.sumOption} key={id}>
+                  <div className={styles.sumOptionHead}>
+                    <span className={styles.sumOptionName}>
+                      {option.service || `Option ${i + 1}`}
+                    </span>
+                    {p.recommend === id && (
+                      <Pill tone='lime'>Recommended</Pill>
+                    )}
+                  </div>
+                  <SumRows
+                    setup={option.setup}
+                    monthly={option.monthly}
+                    trialDays={option.trialDays}
+                    waived={p.waiveSetup}
+                    firstCharge={chargeDate(option.trialDays)}
+                  />
+                </div>
+              ))}
             </div>
-          </dl>
+          ) : (
+            <SumRows
+              setup={p.setup}
+              monthly={p.monthly}
+              trialDays={p.trialDays}
+              waived={p.waiveSetup}
+              firstCharge={firstCharge}
+            />
+          )}
           <button
             type='button'
             className={`${ui.btn} ${ui.btn_black} ${styles.generate}`}

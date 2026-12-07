@@ -15,6 +15,27 @@ export type ProposalPlan =
   | "LEADS"
   | "CUSTOM";
 
+/** One plan on offer: its name, what it includes and what it costs. */
+export type ProposalOption = {
+  plan: ProposalPlan;
+  /** The name of the service, e.g. "Full Platform" or "Website redesign". */
+  service: string;
+  /** One or two sentences under the service name. */
+  summary: string;
+  /** The one-time fee: setup, or the whole price of a one-off project. */
+  setup: number;
+  /** 0 for no monthly charge. */
+  monthly: number;
+  /** Free days before the monthly charge starts (the Leads Tool's trial). */
+  trialDays: number;
+  /** One item per line. */
+  included: string;
+  timeline: string;
+};
+
+/** Which option carries the Recommended mark, when there are two. */
+export type Recommend = "first" | "second" | "none";
+
 export type Proposal = {
   /** Who it's for. */
   contactName: string;
@@ -50,6 +71,15 @@ export type Proposal = {
   /** One term per line. */
   terms: string;
   nextSteps: string;
+  /**
+   * A second plan, shown beside the first so the client can choose. Null
+   * for a proposal with one plan. The terms, the note and a waived setup
+   * fee cover both.
+   */
+  second: ProposalOption | null;
+  recommend: Recommend;
+  /** A sentence on why, shown under the two options. */
+  recommendReason: string;
 };
 
 export const PLAN_LABELS: Record<ProposalPlan, string> = {
@@ -79,8 +109,12 @@ const CUSTOM_TERMS = [
   "You can cancel at any time, no questions asked. No long-term contract.",
 ].join("\n");
 
-const NEXT_STEPS =
+export const NEXT_STEPS =
   "Reply to this proposal to accept, and I'll send your sign-up link and a short questionnaire to get started. Questions first? Book a 20-minute call: calendly.com/chris-ware-dev/discovery-call";
+
+/** The next step when there are two options to choose from. */
+export const NEXT_STEPS_TWO =
+  "Reply with the option you'd like, and I'll send your sign-up link and a short questionnaire to get started. Questions first? Book a 20-minute call: calendly.com/chris-ware-dev/discovery-call";
 
 type Preset = Pick<
   Proposal,
@@ -215,9 +249,28 @@ export function blankProposal(plan: ProposalPlan = "FULL_PLATFORM"): Proposal {
     waiveReason: "",
     note: "",
     nextSteps: NEXT_STEPS,
+    second: null,
+    recommend: "first",
+    recommendReason: "",
     ...PRESETS[plan],
   };
 }
+
+/** A plan's preset as an option, for the second one on a proposal. */
+export function presetOption(plan: ProposalPlan): ProposalOption {
+  const { service, summary, setup, monthly, trialDays, included, timeline } =
+    PRESETS[plan];
+  return { plan, service, summary, setup, monthly, trialDays, included, timeline };
+}
+
+/** The plan to offer beside another: the next one up, or the one below. */
+export const SECOND_PLAN: Record<ProposalPlan, ProposalPlan> = {
+  WEBSITE_ONLY: "WEBSITE_BOOKING",
+  WEBSITE_BOOKING: "FULL_PLATFORM",
+  FULL_PLATFORM: "WEBSITE_BOOKING",
+  LEADS: "FULL_PLATFORM",
+  CUSTOM: "CUSTOM",
+};
 
 const str = (value: unknown, max: number) =>
   typeof value === "string" ? value.slice(0, max).trim() : "";
@@ -227,20 +280,37 @@ const num = (value: unknown, min: number, max: number) => {
   return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : min;
 };
 
+const PLAN_IDS = [
+  "FULL_PLATFORM",
+  "WEBSITE_BOOKING",
+  "WEBSITE_ONLY",
+  "LEADS",
+  "CUSTOM",
+] as const;
+
+const planOf = (value: unknown): ProposalPlan =>
+  PLAN_IDS.includes(value as ProposalPlan) ? (value as ProposalPlan) : "CUSTOM";
+
+/** The second option's fields, checked the same way as the first's. */
+function parseOption(value: unknown): ProposalOption | null {
+  if (!value || typeof value !== "object") return null;
+  const o = value as Record<string, unknown>;
+  return {
+    plan: planOf(o.plan),
+    service: str(o.service, 120),
+    summary: str(o.summary, 800),
+    setup: num(o.setup, 0, 1_000_000),
+    monthly: num(o.monthly, 0, 1_000_000),
+    trialDays: Math.round(num(o.trialDays, 0, 365)),
+    included: str(o.included, 4000),
+    timeline: str(o.timeline, 400),
+  };
+}
+
 /** The form's fields, checked and trimmed. Throws when it can't be used. */
 export function parseProposal(body: unknown): Proposal {
   const b = (body ?? {}) as Record<string, unknown>;
-  const plan = (
-    [
-      "FULL_PLATFORM",
-      "WEBSITE_BOOKING",
-      "WEBSITE_ONLY",
-      "LEADS",
-      "CUSTOM",
-    ] as const
-  ).includes(b.plan as ProposalPlan)
-    ? (b.plan as ProposalPlan)
-    : "CUSTOM";
+  const plan = planOf(b.plan);
   const date = /^\d{4}-\d{2}-\d{2}$/.test(String(b.date))
     ? String(b.date)
     : today();
@@ -266,11 +336,19 @@ export function parseProposal(body: unknown): Proposal {
     caseStudy: b.caseStudy === true,
     terms: str(b.terms, 4000),
     nextSteps: str(b.nextSteps, 800),
+    second: parseOption(b.second),
+    recommend:
+      b.recommend === "second" || b.recommend === "none"
+        ? b.recommend
+        : "first",
+    recommendReason: str(b.recommendReason, 400),
   };
 
   if (!proposal.business && !proposal.contactName)
     throw new Error("Add the client's name or business.");
   if (!proposal.service) throw new Error("Add the name of the service.");
+  if (proposal.second && !proposal.second.service)
+    throw new Error("Add the name of the second option.");
   return proposal;
 }
 

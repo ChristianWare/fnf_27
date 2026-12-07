@@ -1,5 +1,7 @@
 // A proposal, as a PDF: the cover and the plan on the first page, then
-// the investment, the proof, the terms and the next step. The same fonts,
+// the investment, the proof, the terms and the next step. With a second
+// option, the two plans sit side by side under the cover, each one's list
+// follows, and the investment shows a column for each. The same fonts,
 // colors and footer as the invoices. Server only: it reads the fonts and
 // the logo from /public.
 
@@ -16,7 +18,12 @@ import {
   renderToBuffer,
 } from "@react-pdf/renderer";
 import { SUPPORT_EMAIL } from "@/lib/dashboard/plans";
-import { firstChargeDate, lines, type Proposal } from "./types";
+import {
+  firstChargeDate,
+  lines,
+  type Proposal,
+  type ProposalOption,
+} from "./types";
 
 const publicDir = path.join(process.cwd(), "public");
 const font = (file: string) => path.join(publicDir, "fonts", file);
@@ -178,6 +185,55 @@ const styles = StyleSheet.create({
     textTransform: "uppercase",
     color: BLACK,
   },
+  // Two options: the cards under the cover.
+  options: { flexDirection: "row", gap: 12, marginTop: 4 },
+  option: {
+    flex: 1,
+    padding: 14,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: LIGHT2,
+    gap: 8,
+  },
+  optionPicked: { borderColor: BLACK, backgroundColor: LIGHT },
+  optionHead: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    height: 16,
+  },
+  optionName: { fontSize: 15, letterSpacing: -0.3, lineHeight: 1.15 },
+  priceRow: { flexDirection: "row", alignItems: "flex-end", gap: 4 },
+  price: { fontSize: 30, lineHeight: 1, letterSpacing: -0.8, color: BLACK },
+  per: { fontSize: 10.5, color: TEXT, marginBottom: 3 },
+  optionFee: { fontSize: 9.5, lineHeight: 1.4, color: BLACK },
+  // Two options: a column of amounts for each in the investment table.
+  cOption: { width: 118, alignItems: "flex-end" },
+  // Room on the left, so two long names wrap instead of touching.
+  optionHeadCell: { width: 118, paddingLeft: 12, textAlign: "right" },
+  cellNote: { fontSize: 8.5, color: TEXT, marginTop: 2, textAlign: "right" },
+  grandWide: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginTop: 14,
+    paddingVertical: 11,
+    borderRadius: 10,
+    backgroundColor: BLACK,
+  },
+  grandWideLabel: {
+    flex: 1,
+    paddingLeft: 14,
+    fontFamily: "Plex",
+    fontSize: 8,
+    color: "#ffffff",
+  },
+  grandWideValue: {
+    width: 118,
+    fontSize: 16,
+    lineHeight: 1,
+    color: "#ffffff",
+    textAlign: "right",
+  },
   totals: { alignItems: "flex-end", marginTop: 14 },
   grand: {
     flexDirection: "row",
@@ -279,8 +335,204 @@ function Bullets({ items }: { items: string[] }) {
   );
 }
 
+/** The lime mark on the option that's recommended. */
+function Recommended() {
+  return (
+    <View style={[styles.waived, { marginTop: 0 }]}>
+      <Text style={styles.waivedText}>Recommended</Text>
+    </View>
+  );
+}
+
+/** One option's card: its name and its price. */
+function OptionCard({
+  option,
+  label,
+  picked,
+  waived,
+}: {
+  option: ProposalOption;
+  label: string;
+  picked: boolean;
+  waived: boolean;
+}) {
+  const monthly = option.monthly > 0;
+  const fees: string[] = [];
+  if (monthly && option.setup > 0 && !waived)
+    fees.push(`${money(option.setup)} setup, one time`);
+  if (monthly && option.trialDays > 0)
+    fees.push(`Free for the first ${option.trialDays} days`);
+
+  return (
+    <View style={[styles.option, picked ? styles.optionPicked : {}]}>
+      <View style={styles.optionHead}>
+        <Text style={styles.mono}>{label}</Text>
+        {picked && <Recommended />}
+      </View>
+      <Text style={styles.optionName}>{option.service}</Text>
+      <View style={{ gap: 5 }}>
+        <View style={styles.priceRow}>
+          <Text style={styles.price}>
+            {money(monthly ? option.monthly : waived ? 0 : option.setup)}
+          </Text>
+          <Text style={styles.per}>{monthly ? "a month" : "one time"}</Text>
+        </View>
+        {monthly && waived && (
+          <Text style={styles.optionFee}>
+            {option.setup > 0 && (
+              <Text style={{ color: TEXT, textDecoration: "line-through" }}>
+                {money(option.setup)}
+              </Text>
+            )}
+            {option.setup > 0 ? " " : ""}$0 setup, waived
+          </Text>
+        )}
+        {fees.map((fee) => (
+          <Text style={styles.optionFee} key={fee}>
+            {fee}
+          </Text>
+        ))}
+      </View>
+    </View>
+  );
+}
+
+/** Both options' amounts, a column each, and what's due to start. */
+function InvestmentForTwo({
+  p,
+  options,
+}: {
+  p: Proposal;
+  options: [ProposalOption, ProposalOption];
+}) {
+  const anySetup = p.waiveSetup || options.some((o) => o.setup > 0);
+  const anyMonthly = options.some((o) => o.monthly > 0);
+  const allMonthly = options.every((o) => o.monthly > 0);
+  const anyTrial = options.some((o) => o.monthly > 0 && o.trialDays > 0);
+  const charges = options.map((o) =>
+    o.monthly > 0 ? fmtDate(firstChargeDate(p.date, o.trialDays)) : "",
+  );
+  const starts = [...new Set(charges.filter(Boolean))];
+  // One date in the sentence when it's the same for both; otherwise each
+  // column carries its own.
+  const oneStart = starts.length === 1 ? starts[0] : "";
+
+  return (
+    <View style={styles.section} wrap={false}>
+      <Text style={styles.mono}>Investment</Text>
+      <View style={styles.table}>
+        <View style={styles.thead}>
+          <Text style={[styles.mono, styles.cDesc]}>Item</Text>
+          {options.map((o, i) => (
+            <Text style={[styles.mono, styles.optionHeadCell]} key={i}>
+              {o.service}
+            </Text>
+          ))}
+        </View>
+
+        {anySetup && (
+          <View style={styles.trow}>
+            <View style={styles.cDesc}>
+              <Text style={styles.lineTitle}>
+                {allMonthly ? "Setup" : anyMonthly ? "One-time fee" : "Project"}
+              </Text>
+              <Text style={styles.lineDetail}>
+                {p.waiveSetup && p.waiveReason
+                  ? `One time. Waived: ${p.waiveReason}.`
+                  : allMonthly
+                    ? "One time: the design, build and launch."
+                    : anyMonthly
+                      ? "One time, paid to start."
+                      : "One time, for the project."}
+              </Text>
+            </View>
+            {options.map((o, i) => (
+              <View style={styles.cOption} key={i}>
+                {p.waiveSetup ? (
+                  <>
+                    {o.setup > 0 && (
+                      <Text style={styles.struck}>{money(o.setup)}</Text>
+                    )}
+                    <Text style={styles.amount}>$0</Text>
+                    <View style={styles.waived}>
+                      <Text style={styles.waivedText}>Waived</Text>
+                    </View>
+                  </>
+                ) : (
+                  <Text style={styles.amount}>{money(o.setup)}</Text>
+                )}
+              </View>
+            ))}
+          </View>
+        )}
+
+        {anyMonthly && (
+          <View style={styles.trow}>
+            <View style={styles.cDesc}>
+              <Text style={styles.lineTitle}>Monthly plan</Text>
+              <Text style={styles.lineDetail}>
+                Charged automatically to your card on the 1st of every month.
+                {anyTrial ? "" : " Month to month, no long-term contract."}
+                {oneStart
+                  ? ` For example, if we start today, your first monthly payment won't be due until ${oneStart}${allMonthly ? ", whichever option you choose" : ""}.`
+                  : ""}
+              </Text>
+            </View>
+            {options.map((o, i) => (
+              <View style={styles.cOption} key={i}>
+                <Text style={styles.amount}>
+                  {o.monthly > 0 ? `${money(o.monthly)}/mo` : "None"}
+                </Text>
+                {o.monthly > 0 && o.trialDays > 0 && (
+                  <Text style={styles.cellNote}>
+                    after {o.trialDays} free days
+                  </Text>
+                )}
+                {o.monthly > 0 && !oneStart && (
+                  <Text style={styles.cellNote}>from {charges[i]}</Text>
+                )}
+              </View>
+            ))}
+          </View>
+        )}
+      </View>
+
+      <View style={styles.grandWide}>
+        <Text style={styles.grandWideLabel}>DUE TO START</Text>
+        {options.map((o, i) => (
+          <Text
+            style={[
+              styles.grandWideValue,
+              i === options.length - 1 ? { paddingRight: 14, width: 132 } : {},
+            ]}
+            key={i}
+          >
+            {money(p.waiveSetup ? 0 : o.setup)}
+          </Text>
+        ))}
+      </View>
+    </View>
+  );
+}
+
 function ProposalPdf({ p, logo }: { p: Proposal; logo: Buffer }) {
   const who = p.business || p.contactName;
+  const first: ProposalOption = {
+    plan: p.plan,
+    service: p.service,
+    summary: p.summary,
+    setup: p.setup,
+    monthly: p.monthly,
+    trialDays: p.trialDays,
+    included: p.included,
+    timeline: p.timeline,
+  };
+  const options: [ProposalOption, ProposalOption] | null = p.second
+    ? [first, p.second]
+    : null;
+  const picked =
+    p.recommend === "first" ? 0 : p.recommend === "second" ? 1 : -1;
+  const recommended = options && picked >= 0 ? options[picked as 0 | 1] : null;
   const included = lines(p.included);
   const terms = lines(p.terms);
   const setupDue = p.waiveSetup ? 0 : p.setup;
@@ -295,7 +547,11 @@ function ProposalPdf({ p, logo }: { p: Proposal; logo: Buffer }) {
     <Document
       title={`Proposal for ${who}`}
       author='Fonts & Footers'
-      subject={`${p.service} for ${who}`}
+      subject={
+        p.second
+          ? `${p.service} or ${p.second.service} for ${who}`
+          : `${p.service} for ${who}`
+      }
     >
       <Page size='LETTER' style={styles.page}>
         <View style={styles.header}>
@@ -312,13 +568,17 @@ function ProposalPdf({ p, logo }: { p: Proposal; logo: Buffer }) {
           </View>
         </View>
 
-        <View style={styles.titleBlock}>
+        {/* A little tighter with two options, so their cards share the
+            first page with the cover. */}
+        <View style={[styles.titleBlock, options ? { marginTop: 28 } : {}]}>
           <View style={styles.pill}>
             <Text style={styles.pillText}>Proposal</Text>
           </View>
           {/* The service on one line, the client on the next. */}
           <View>
-            <Text style={styles.title}>{p.service} for</Text>
+            <Text style={styles.title}>
+              {options ? "Two options for" : `${p.service} for`}
+            </Text>
             <Text style={styles.title}>{who}</Text>
           </View>
         </View>
@@ -360,7 +620,80 @@ function ProposalPdf({ p, logo }: { p: Proposal; logo: Buffer }) {
           </View>
         ) : null}
 
-        {(p.summary || included.length > 0) && (
+        {/* Two options: side by side first, then each one's list. */}
+        {options && (
+          <View style={[styles.section, { marginTop: 20 }]} wrap={false}>
+            <Text style={styles.mono}>Your options</Text>
+            <View style={styles.options}>
+              {options.map((option, i) => (
+                <OptionCard
+                  key={i}
+                  option={option}
+                  label={`Option ${i + 1}`}
+                  picked={picked === i}
+                  waived={p.waiveSetup}
+                />
+              ))}
+            </View>
+          </View>
+        )}
+        {recommended && p.recommendReason ? (
+          <Text style={[styles.body, { marginTop: 12 }]}>
+            <Text style={{ color: BLACK }}>
+              My recommendation: {recommended.service}.
+            </Text>{" "}
+            {p.recommendReason}
+          </Text>
+        ) : null}
+
+        {options?.map((option, i) => {
+          const items = lines(option.included);
+          if (items.length === 0 && !option.timeline) return null;
+          // The heading stays with the start of its list, so it never
+          // sits alone at a page's foot.
+          return (
+            <View style={styles.section} key={i}>
+              <View style={{ gap: 10 }} wrap={false}>
+                <View
+                  style={[
+                    styles.optionHead,
+                    { justifyContent: "flex-start", gap: 8 },
+                  ]}
+                >
+                  <Text style={styles.mono}>Option {i + 1}</Text>
+                  {picked === i && <Recommended />}
+                </View>
+                <Text style={styles.h2}>{option.service}</Text>
+                {option.summary ? (
+                  <Text style={styles.body}>{option.summary}</Text>
+                ) : null}
+                {items.length > 0 && (
+                  <>
+                    <Text style={[styles.mono, { marginTop: 6 }]}>
+                      What&apos;s included
+                    </Text>
+                    <Bullets items={items.slice(0, 3)} />
+                  </>
+                )}
+              </View>
+              {items.length > 3 && (
+                <View style={{ marginTop: -3 }}>
+                  <Bullets items={items.slice(3)} />
+                </View>
+              )}
+              {option.timeline ? (
+                <View wrap={false}>
+                  <Text style={[styles.mono, { marginTop: 6 }]}>Timeline</Text>
+                  <Text style={[styles.body, { color: BLACK, marginTop: 4 }]}>
+                    {option.timeline}
+                  </Text>
+                </View>
+              ) : null}
+            </View>
+          );
+        })}
+
+        {!options && (p.summary || included.length > 0) && (
           <View style={styles.section}>
             <Text style={styles.mono}>The plan</Text>
             <Text style={styles.h2}>{p.service}</Text>
@@ -376,7 +709,7 @@ function ProposalPdf({ p, logo }: { p: Proposal; logo: Buffer }) {
           </View>
         )}
 
-        {p.timeline ? (
+        {!options && p.timeline ? (
           <View style={styles.section} wrap={false}>
             <Text style={styles.mono}>Timeline</Text>
             <Text style={[styles.body, { color: BLACK }]}>{p.timeline}</Text>
@@ -384,79 +717,83 @@ function ProposalPdf({ p, logo }: { p: Proposal; logo: Buffer }) {
         ) : null}
 
         {/* The investment. */}
-        <View style={styles.section} wrap={false}>
-          <Text style={styles.mono}>Investment</Text>
-          <View style={styles.table}>
-            <View style={styles.thead}>
-              <Text style={[styles.mono, styles.cDesc]}>Item</Text>
-              <Text style={[styles.mono, { width: 150, textAlign: "right" }]}>
-                Amount
-              </Text>
+        {options ? (
+          <InvestmentForTwo p={p} options={options} />
+        ) : (
+          <View style={styles.section} wrap={false}>
+            <Text style={styles.mono}>Investment</Text>
+            <View style={styles.table}>
+              <View style={styles.thead}>
+                <Text style={[styles.mono, styles.cDesc]}>Item</Text>
+                <Text style={[styles.mono, { width: 150, textAlign: "right" }]}>
+                  Amount
+                </Text>
+              </View>
+
+              {hasSetupLine && (
+                <View style={styles.trow}>
+                  <View style={styles.cDesc}>
+                    <Text style={styles.lineTitle}>
+                      {p.monthly > 0 ? "Setup" : p.service}
+                    </Text>
+                    <Text style={styles.lineDetail}>
+                      {p.waiveSetup && p.waiveReason
+                        ? `One time. Waived: ${p.waiveReason}.`
+                        : p.monthly > 0
+                          ? "One time: the design, build and launch."
+                          : "One time, for the project."}
+                    </Text>
+                  </View>
+                  <View style={styles.cAmount}>
+                    {p.waiveSetup ? (
+                      <>
+                        {p.setup > 0 && (
+                          <Text style={styles.struck}>{money(p.setup)}</Text>
+                        )}
+                        <Text style={styles.amount}>$0</Text>
+                        <View style={styles.waived}>
+                          <Text style={styles.waivedText}>Waived</Text>
+                        </View>
+                      </>
+                    ) : (
+                      <Text style={styles.amount}>{money(p.setup)}</Text>
+                    )}
+                  </View>
+                </View>
+              )}
+
+              {p.monthly > 0 && (
+                <View style={styles.trow}>
+                  <View style={styles.cDesc}>
+                    <Text style={styles.lineTitle}>{p.service}, monthly</Text>
+                    <Text style={styles.lineDetail}>
+                      {p.trialDays > 0
+                        ? `Free for the first ${p.trialDays} days, then charged automatically to your card on the 1st of every month. For example, if we start today, your first monthly payment won't be due until ${firstCharge}.`
+                        : `Charged automatically to your card on the 1st of every month. Month to month, no long-term contract. For example, if we start today, your first monthly payment won't be due until ${firstCharge}.`}
+                    </Text>
+                  </View>
+                  <View style={styles.cAmount}>
+                    <Text style={styles.amount}>{money(p.monthly)}/mo</Text>
+                  </View>
+                </View>
+              )}
             </View>
 
-            {hasSetupLine && (
-              <View style={styles.trow}>
-                <View style={styles.cDesc}>
-                  <Text style={styles.lineTitle}>
-                    {p.monthly > 0 ? "Setup" : p.service}
-                  </Text>
-                  <Text style={styles.lineDetail}>
-                    {p.waiveSetup && p.waiveReason
-                      ? `One time. Waived: ${p.waiveReason}.`
-                      : p.monthly > 0
-                        ? "One time: the design, build and launch."
-                        : "One time, for the project."}
-                  </Text>
-                </View>
-                <View style={styles.cAmount}>
-                  {p.waiveSetup ? (
-                    <>
-                      {p.setup > 0 && (
-                        <Text style={styles.struck}>{money(p.setup)}</Text>
-                      )}
-                      <Text style={styles.amount}>$0</Text>
-                      <View style={styles.waived}>
-                        <Text style={styles.waivedText}>Waived</Text>
-                      </View>
-                    </>
-                  ) : (
-                    <Text style={styles.amount}>{money(p.setup)}</Text>
-                  )}
-                </View>
+            <View style={styles.totals}>
+              <View style={styles.grand}>
+                <Text style={styles.grandLabel}>DUE TO START</Text>
+                <Text style={styles.grandValue}>{money(dueToStart)}</Text>
               </View>
-            )}
-
-            {p.monthly > 0 && (
-              <View style={styles.trow}>
-                <View style={styles.cDesc}>
-                  <Text style={styles.lineTitle}>{p.service}, monthly</Text>
-                  <Text style={styles.lineDetail}>
-                    {p.trialDays > 0
-                      ? `Free for the first ${p.trialDays} days, then charged automatically to your card on the 1st of every month. For example, if we start today, your first monthly payment won't be due until ${firstCharge}.`
-                      : `Charged automatically to your card on the 1st of every month. Month to month, no long-term contract. For example, if we start today, your first monthly payment won't be due until ${firstCharge}.`}
-                  </Text>
-                </View>
-                <View style={styles.cAmount}>
-                  <Text style={styles.amount}>{money(p.monthly)}/mo</Text>
-                </View>
-              </View>
-            )}
-          </View>
-
-          <View style={styles.totals}>
-            <View style={styles.grand}>
-              <Text style={styles.grandLabel}>DUE TO START</Text>
-              <Text style={styles.grandValue}>{money(dueToStart)}</Text>
+              {p.monthly > 0 && (
+                <Text style={styles.then}>
+                  {p.trialDays > 0
+                    ? `Then ${money(p.monthly)} a month after ${p.trialDays} free days, starting ${firstCharge}.`
+                    : `Then ${money(p.monthly)} a month, starting ${firstCharge}.`}
+                </Text>
+              )}
             </View>
-            {p.monthly > 0 && (
-              <Text style={styles.then}>
-                {p.trialDays > 0
-                  ? `Then ${money(p.monthly)} a month after ${p.trialDays} free days, starting ${firstCharge}.`
-                  : `Then ${money(p.monthly)} a month, starting ${firstCharge}.`}
-              </Text>
-            )}
           </View>
-        </View>
+        )}
 
         {p.caseStudy && (
           <View style={styles.section} wrap={false}>
@@ -523,11 +860,17 @@ function ProposalPdf({ p, logo }: { p: Proposal; logo: Buffer }) {
   );
 }
 
+const fitAll = <T extends object>(fields: T): T =>
+  Object.fromEntries(
+    Object.entries(fields).map(([k, v]) => [
+      k,
+      typeof v === "string" ? fit(v) : v,
+    ]),
+  ) as T;
+
 /** Every piece of text, made safe for the fonts. */
 function fitProposal(p: Proposal): Proposal {
-  return Object.fromEntries(
-    Object.entries(p).map(([k, v]) => [k, typeof v === "string" ? fit(v) : v]),
-  ) as Proposal;
+  return { ...fitAll(p), second: p.second ? fitAll(p.second) : null };
 }
 
 /** The finished PDF, ready to download. */

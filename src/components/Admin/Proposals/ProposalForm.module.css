@@ -71,7 +71,8 @@
   background-color: var(--light);
 }
 
-.waive input {
+.waive input,
+.waive textarea {
   background-color: var(--white);
 }
 
@@ -152,6 +153,35 @@
 
 .struck {
   color: var(--text);
+}
+
+/* Two options: a block each in the summary. */
+.sumOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.sumOption {
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem 2rem 0.4rem;
+  border-radius: 1.6rem;
+  background-color: var(--light);
+}
+
+.sumOptionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.sumOptionName {
+  font-family: var(--CreatoDisplayMedium);
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--black);
 }
 
 .generate {

@@ -13,7 +13,7 @@ export default async function ProposalsPage() {
       <PageHead
         crumb='Studio'
         title='Proposals'
-        text='Fill in the fields and download a branded PDF to send. Pick a plan to fill in its price and what it includes, or Custom for anything else. Nothing is saved.'
+        text='Fill in the fields and download a branded PDF to send. Pick a plan to fill in its price and what it includes, or Custom for anything else. Add a second option to show two plans side by side. Nothing is saved.'
       />
       <ProposalForm initial={blankProposal()} presets={PRESETS} />
     </>
