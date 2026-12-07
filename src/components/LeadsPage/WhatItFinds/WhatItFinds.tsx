@@ -204,7 +204,7 @@ export default function WhatItFinds({
       <EyeBrow text={home ? "Leads tool" : "What it finds"} color='black' />
       <h2 id='what-it-finds' className={styles.heading}>
         {home
-          ? "While you wait, utilize our leads tool to fill your calendar"
+          ? "While you wait for traffic, utilize our leads tool to fill your calendar"
           : "The Accounts and Events in Your Market, Every Morning"}
       </h2>
       {home && (
