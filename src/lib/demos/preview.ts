@@ -17,6 +17,8 @@ export type PlatformDemo = {
   url: string;
   business: string;
   marketId: string;
+  /** "classic" or "rose". Older platform builds leave it out: Classic. */
+  design?: string;
   contactName: string;
   email: string;
   phone: string;
@@ -39,6 +41,7 @@ export type PreviewEditing = {
   id: string;
   url: string;
   marketId: string;
+  design: string;
   expiresAt: string;
   business: string;
   /** "" when the logo shows the business name. */
@@ -57,6 +60,7 @@ export function toPreviewEditing(d: PlatformDemo): PreviewEditing {
     id: d.id,
     url: d.url,
     marketId: d.marketId,
+    design: d.design ?? "classic",
     expiresAt: d.expiresAt,
     business: d.business,
     shortName: name === d.business ? "" : name,

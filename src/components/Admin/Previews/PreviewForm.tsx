@@ -26,6 +26,7 @@ import {
   DEMO_ABOUT_THUMB,
   DEMO_HOME_THUMB,
   DEMO_DAYS,
+  DEMO_DESIGNS,
   DEMO_DOMAIN,
   DEMO_MARKETS,
   marketLabel,
@@ -107,12 +108,14 @@ export default function PreviewForm({
   );
   const [slugEdited, setSlugEdited] = useState(false);
   const [marketId, setMarketId] = useState(editing?.marketId ?? marketFor(p.state).id);
+  const [design, setDesign] = useState<string>(editing?.design ?? "classic");
   const [days, setDays] = useState<number>(30);
   const [hero, setHero] = useState<PhotoChoice>(startPhoto(editing?.heroUrl));
   const [about, setAbout] = useState<PhotoChoice>(startPhoto(editing?.aboutUrl));
   const [pending, setPending] = useState(false);
 
   const market = DEMO_MARKETS.find((m) => m.id === marketId) ?? DEMO_MARKETS[0];
+  const designInfo = DEMO_DESIGNS.find((d) => d.id === design) ?? DEMO_DESIGNS[0];
   const expires = useMemo(
     () => editing?.expiresAt ?? new Date(new Date(now).getTime() + days * 86_400_000).toISOString(),
     [now, days, editing?.expiresAt],
@@ -140,6 +143,7 @@ export default function PreviewForm({
     form.set("ref", p.id);
     if (editing) {
       form.set("business", business.trim());
+      form.set("design", design);
       const heroSend = editedPhoto(hero, editing.heroUrl);
       const aboutSend = editedPhoto(about, editing.aboutUrl);
       if (heroSend) form.set("hero", heroSend);
@@ -159,6 +163,7 @@ export default function PreviewForm({
     form.set("business", business.trim());
     form.set("slug", slug);
     form.set("marketId", marketId);
+    form.set("design", design);
     form.set("days", String(days));
     if (hero.own && hero.file) form.set("hero", hero.file.blob);
     if (about.own && about.file) form.set("about", about.file.blob);
@@ -268,6 +273,24 @@ export default function PreviewForm({
         </Panel>
         )}
 
+        {/* ── Design ── */}
+        <Panel
+          title='Design'
+          text='How their site looks. Booking, logins and everything behind them are the same in every design.'
+        >
+          <label className={`${ui.field} ${styles.marketPick}`}>
+            <span className={ui.label}>Their design</span>
+            <select className={ui.select} value={design} onChange={(e) => setDesign(e.target.value)}>
+              {DEMO_DESIGNS.map((d) => (
+                <option key={d.id} value={d.id}>
+                  {d.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <p className={styles.designNote}>{designInfo.text}</p>
+        </Panel>
+
         {/* ── Photos ── */}
         <Panel
           title='Photos'
@@ -356,6 +379,10 @@ export default function PreviewForm({
             <li>
               <Icon name='globe' className={styles.madeIcon} />
               Their site in {market.city}, with {market.airports.length} airports
+            </li>
+            <li>
+              <Icon name='palette' className={styles.madeIcon} />
+              The {designInfo.label} design
             </li>
             {editing ? (
               <li>

@@ -50,6 +50,15 @@
   margin-bottom: 0.4rem;
 }
 
+.designNote {
+  max-width: 52rem;
+  margin-top: 0.8rem;
+  font-family: var(--cdCopy);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
 .markets {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -26,6 +26,23 @@ export type DemoMarket = {
   label?: string;
 };
 
+/** The site designs a preview can use. The ids match the demo platform's
+ *  (fnf-demos, src/designs/). */
+export const DEMO_DESIGNS = [
+  {
+    id: "classic",
+    label: "Classic",
+    text: "The original look: dark navy and red, bold sans-serif headings.",
+  },
+  {
+    id: "rose",
+    label: "Rosé",
+    text: "Soft and elegant: cream, plum and blush, serif headings. Only the home page hero is new so far; the rest of the site follows.",
+  },
+] as const;
+
+export type DemoDesignId = (typeof DEMO_DESIGNS)[number]["id"];
+
 /** "Phoenix, AZ", or the label when there is one. */
 export const marketLabel = (m: DemoMarket) => m.label ?? `${m.city}, ${m.state}`;
 
