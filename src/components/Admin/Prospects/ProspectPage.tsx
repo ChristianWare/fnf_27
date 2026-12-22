@@ -8,12 +8,14 @@
 // timeline. The side column holds where they are, the trial, their details
 // and deleting them. On a phone it's one column, the call first.
 //
-// From today's list, "Save and next" logs the call and opens whoever's
-// next, so you can work down the list without going back to it.
+// Saving the call opens whoever's next in the list you came from (Today's
+// calls, or Everyone as you'd filtered it: listOrder.ts), so you can work
+// down it without going back. After the last one it goes back to
+// Prospects. Opened some other way, "next" is today's list.
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Icon from "@/components/Dashboard/icons";
 import { Panel, Pill, btn, ui } from "@/components/Dashboard/ui/ui";
 import { useAction } from "@/components/Dashboard/useAction";
@@ -40,6 +42,7 @@ import {
 import PreviewPanel from "@/components/Admin/Previews/PreviewPanel";
 import ConfirmDialog from "@/components/Dashboard/ConfirmDialog/ConfirmDialog";
 import { stageTone } from "./tones";
+import { nextInList } from "./listOrder";
 import styles from "./ProspectPage.module.css";
 
 /** "2026-10-26T09:00" in Arizona, for a datetime-local input. */
@@ -102,8 +105,17 @@ export default function ProspectPage({
   const [jot, setJot] = useState("");
   const dnc = p.stage === "DO_NOT_CALL";
   const needsWhen = outcome === "INTERESTED";
-  const canNext = queue.inQueue && Boolean(queue.nextId);
-  const nextHref = queue.nextId ? `/admin/prospects/${queue.nextId}` : "/admin/prospects";
+  // Who's next in the list you came from (read after hydration: it's in
+  // this tab's storage); undefined when this prospect wasn't in it.
+  const [listNext, setListNext] = useState<string | null | undefined>(undefined);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- read once, after hydration, from storage the server can't see
+    setListNext(nextInList(p.id));
+  }, [p.id]);
+  const nextId = listNext !== undefined ? listNext : queue.inQueue ? queue.nextId : null;
+  const canNext = Boolean(nextId);
+  // No one after this one: back to the list.
+  const nextHref = nextId ? `/admin/prospects/${nextId}` : "/admin/prospects";
 
   const saveCall = (next: boolean) => {
     if (!outcome) return;
@@ -268,21 +280,19 @@ export default function ProspectPage({
                       type='button'
                       className={btn("black")}
                       disabled={pending}
-                      onClick={() => saveCall(canNext)}
+                      onClick={() => saveCall(true)}
                     >
-                      {canNext ? "Save and next" : "Save"}
-                      {canNext && <Icon name='arrow' className={styles.btnIcon} />}
+                      {canNext ? "Save and next" : "Save and back to the list"}
+                      <Icon name='arrow' className={styles.btnIcon} />
                     </button>
-                    {canNext && (
-                      <button
-                        type='button'
-                        className={btn("light")}
-                        disabled={pending}
-                        onClick={() => saveCall(false)}
-                      >
-                        Save and stay
-                      </button>
-                    )}
+                    <button
+                      type='button'
+                      className={btn("light")}
+                      disabled={pending}
+                      onClick={() => saveCall(false)}
+                    >
+                      Save and stay
+                    </button>
                   </div>
                 </div>
               )}

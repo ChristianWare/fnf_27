@@ -30,6 +30,7 @@ import ConfirmDialog from "@/components/Dashboard/ConfirmDialog/ConfirmDialog";
 import ImportProspects from "./ImportProspects";
 import ProspectBoard from "./ProspectBoard";
 import { stageTone } from "./tones";
+import { writeListOrder } from "./listOrder";
 import styles from "./Prospects.module.css";
 
 export type { ProspectView };
@@ -171,8 +172,15 @@ export default function Prospects({
     writeLayout({ layout, notNowOpen: open });
   };
 
-  /** Remember where we are, then go to their page. */
-  const remember = () => writeView({ tab, query, filter, market, site, scroll: window.scrollY });
+  // Everyone, in the order it's shown now (Everyone keeps this up to date).
+  const shownIds = useRef<string[]>([]);
+
+  /** Remember where we are and the list we're working down (so their page
+   *  knows who's next), then go to their page. */
+  const remember = () => {
+    writeView({ tab, query, filter, market, site, scroll: window.scrollY });
+    writeListOrder(tab === "TODAY" ? [...queue.due, ...queue.fresh] : shownIds.current);
+  };
   const openPage = (id: string) => {
     remember();
     router.push(`/admin/prospects/${id}`);
@@ -256,6 +264,9 @@ export default function Prospects({
           setMarket={setMarket}
           site={site}
           setSite={setSite}
+          onShown={(ids) => {
+            shownIds.current = ids;
+          }}
           layout={layout}
           setLayout={setLayout}
           notNowOpen={notNowOpen}
@@ -381,6 +392,7 @@ function Everyone({
   setMarket,
   site,
   setSite,
+  onShown,
   layout,
   setLayout,
   notNowOpen,
@@ -399,6 +411,8 @@ function Everyone({
   /** Has a website, has none, or "" for both. */
   site: SiteFilter;
   setSite: (v: SiteFilter) => void;
+  /** The ids shown, in order, each time they change. */
+  onShown: (ids: string[]) => void;
   layout: Layout;
   setLayout: (v: Layout) => void;
   notNowOpen: boolean;
@@ -450,6 +464,10 @@ function Everyone({
             .includes(q),
       );
   }, [rows, query, filter, market, site, board]);
+
+  useEffect(() => {
+    onShown(shown.map((r) => r.id));
+  }, [shown, onShown]);
 
   return (
     <div className={styles.everyone}>
