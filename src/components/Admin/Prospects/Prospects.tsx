@@ -46,6 +46,11 @@ const FILTERS: { key: "OPEN" | "ALL" | ProspectStage; label: string }[] = [
 
 type FilterKey = (typeof FILTERS)[number]["key"];
 
+/** Who has a website: everyone, only those with one, or only those without. */
+type SiteFilter = "" | "HAS" | "NONE";
+
+const hasSite = (r: { website: string }) => Boolean(r.website.trim());
+
 /* ── Where you were, kept for when you come back from a prospect ── */
 
 const VIEW_KEY = "fnf:prospects:view";
@@ -55,6 +60,7 @@ type SavedView = {
   query: string;
   filter: FilterKey;
   market: string;
+  site: SiteFilter;
   scroll: number;
 };
 
@@ -120,6 +126,7 @@ export default function Prospects({
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<FilterKey>("OPEN");
   const [market, setMarket] = useState("");
+  const [site, setSite] = useState<SiteFilter>("");
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [layout, setLayoutState] = useState<Layout>("list");
   const [notNowOpen, setNotNowOpenState] = useState(false);
@@ -138,6 +145,7 @@ export default function Prospects({
     if (typeof saved.query === "string") setQuery(saved.query);
     if (saved.filter) setFilter(saved.filter);
     if (typeof saved.market === "string") setMarket(saved.market);
+    if (saved.site === "HAS" || saved.site === "NONE") setSite(saved.site);
     /* eslint-enable react-hooks/set-state-in-effect */
     const y = Number(saved.scroll) || 0;
     if (y > 0) requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, y)));
@@ -164,7 +172,7 @@ export default function Prospects({
   };
 
   /** Remember where we are, then go to their page. */
-  const remember = () => writeView({ tab, query, filter, market, scroll: window.scrollY });
+  const remember = () => writeView({ tab, query, filter, market, site, scroll: window.scrollY });
   const openPage = (id: string) => {
     remember();
     router.push(`/admin/prospects/${id}`);
@@ -246,6 +254,8 @@ export default function Prospects({
           setFilter={setFilter}
           market={market}
           setMarket={setMarket}
+          site={site}
+          setSite={setSite}
           layout={layout}
           setLayout={setLayout}
           notNowOpen={notNowOpen}
@@ -369,6 +379,8 @@ function Everyone({
   setFilter,
   market,
   setMarket,
+  site,
+  setSite,
   layout,
   setLayout,
   notNowOpen,
@@ -384,6 +396,9 @@ function Everyone({
   /** A state code ("AZ"), or "" for every market. */
   market: string;
   setMarket: (v: string) => void;
+  /** Has a website, has none, or "" for both. */
+  site: SiteFilter;
+  setSite: (v: SiteFilter) => void;
   layout: Layout;
   setLayout: (v: Layout) => void;
   notNowOpen: boolean;
@@ -400,6 +415,12 @@ function Everyone({
     return [...n.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   }, [rows]);
 
+  // How many have a website and how many don't.
+  const siteCounts = useMemo(() => {
+    const has = rows.filter(hasSite).length;
+    return { HAS: has, NONE: rows.length - has };
+  }, [rows]);
+
   const counts = useMemo(() => {
     const out: Record<string, number> = { ALL: rows.length, OPEN: 0 };
     for (const r of rows) {
@@ -412,7 +433,7 @@ function Everyone({
   const board = layout === "board";
 
   // The board has a column for every stage, so it skips the stage filter;
-  // search and market still apply.
+  // search, market and website still apply.
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
     return rows
@@ -420,6 +441,7 @@ function Everyone({
         board || filter === "ALL" ? true : filter === "OPEN" ? !CLOSED.includes(r.stage) : r.stage === filter,
       )
       .filter((r) => !market || r.state.trim().toUpperCase() === market)
+      .filter((r) => !site || (site === "HAS") === hasSite(r))
       .filter(
         (r) =>
           !q ||
@@ -427,7 +449,7 @@ function Everyone({
             .toLowerCase()
             .includes(q),
       );
-  }, [rows, query, filter, market, board]);
+  }, [rows, query, filter, market, site, board]);
 
   return (
     <div className={styles.everyone}>
@@ -455,6 +477,14 @@ function Everyone({
             </select>
           </label>
         )}
+        <label>
+          <span className={ui.srOnly}>Website</span>
+          <select className={ui.select} value={site} onChange={(e) => setSite(e.target.value as SiteFilter)}>
+            <option value=''>With or without a website</option>
+            <option value='HAS'>Has a website ({siteCounts.HAS})</option>
+            <option value='NONE'>No website ({siteCounts.NONE})</option>
+          </select>
+        </label>
       </div>
       {!board && (
         <div className={styles.filters} role='group' aria-label='Show'>
