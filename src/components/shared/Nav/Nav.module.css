@@ -108,6 +108,12 @@
   display: none;
 }
 
+/* "Contact us": a black button, the last option in the open mobile
+   menu. Hidden on desktop. */
+.menuContact {
+  display: none;
+}
+
 .hamburger {
   display: none;
   z-index: 10000;
@@ -249,6 +255,17 @@
 
   .accountItem {
     display: block;
+  }
+
+  .menuContact {
+    display: block;
+    width: 100%;
+    max-width: 44rem;
+  }
+
+  .menuContact a {
+    justify-content: center;
+    padding: 18px 22px;
   }
 
   .hamburgerContainer {

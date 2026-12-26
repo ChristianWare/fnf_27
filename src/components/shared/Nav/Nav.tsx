@@ -82,7 +82,6 @@ export default function Nav({ hamburgerColor = "" }: NavProps) {
     { text: "Projects", href: "/projects" },
     { text: "About", href: "/about" },
     { text: "Journal", href: "/journal" },
-    { text: "Contact", href: "/contact" },
   ];
 
   const pathname = usePathname();
@@ -148,6 +147,15 @@ export default function Nav({ hamburgerColor = "" }: NavProps) {
                 arrow
               />
             </div> */}
+            {/* The last option in the open mobile menu; hidden on desktop. */}
+            <div className={styles.menuContact}>
+              <Button
+                href='/contact'
+                text='Contact us'
+                btnType='black'
+                onClick={closeMenu}
+              />
+            </div>
           </div>
 
           <div className={styles.navRight}>
