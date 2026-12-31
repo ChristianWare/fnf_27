@@ -48,6 +48,7 @@ import HomePage_Pricing from "@/components/HomePage/Pricing/Pricing";
 import HomePage_Problems from "@/components/HomePage/Problems/Problems";
 import HomePage_ProofStrip from "@/components/HomePage/ProofStrip/ProofStrip";
 import HomePage_ServicesHeroPreview from "@/components/HomePage/ServicesHeroPreview/ServicesHeroPreview";
+import HomePage_ThreeSteps from "@/components/HomePage/ThreeSteps/ThreeSteps";
 import HomePage_TrafficTimeline from "@/components/HomePage/TrafficTimeline/TrafficTimeline";
 import HomePage_WhoDoesWhat from "@/components/HomePage/WhoDoesWhat/WhoDoesWhat";
 import LeadsPage_EachLead from "@/components/LeadsPage/EachLead/EachLead";
@@ -249,6 +250,9 @@ export const demos: Record<string, Demo> = {
   "HomePage/ProofStrip/ProofStrip.tsx": { draw: () => <HomePage_ProofStrip /> },
   "HomePage/ServicesHeroPreview/ServicesHeroPreview.tsx": {
     draw: () => <HomePage_ServicesHeroPreview />,
+  },
+  "HomePage/ThreeSteps/ThreeSteps.tsx": {
+    draw: () => <HomePage_ThreeSteps />,
   },
   "HomePage/TrafficTimeline/TrafficTimeline.tsx": {
     draw: () => <HomePage_TrafficTimeline />,

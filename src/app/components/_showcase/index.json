@@ -2009,6 +2009,17 @@
       "inside": []
     },
     {
+      "file": "src/components/HomePage/ThreeSteps/ThreeSteps.tsx",
+      "folder": "HomePage",
+      "name": "ThreeSteps",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/"
+      ],
+      "inside": []
+    },
+    {
       "file": "src/components/HomePage/TrafficTimeline/TrafficTimeline.tsx",
       "folder": "HomePage",
       "name": "TrafficTimeline",
@@ -2560,6 +2571,7 @@
         "ProjectHero",
         "SampleReport",
         "ServicesHero",
+        "ThreeSteps",
         "TrafficTimeline",
         "WebsitesCaseStudy",
         "WebsitesHero",
@@ -2830,6 +2842,7 @@
         "Problems",
         "Process",
         "ServicesHero",
+        "ThreeSteps",
         "WhatItDoes",
         "WhatWeDo",
         "WhoDoesWhat"
@@ -3741,6 +3754,7 @@
         "ProofBand",
         "ServicesHero",
         "TemplateVsCustom",
+        "ThreeSteps",
         "TrafficTimeline",
         "UserTour",
         "WebsitesCaseStudy",
@@ -3995,6 +4009,7 @@
         "ProjectsHero",
         "ProofStrip",
         "ServicesHero",
+        "ThreeSteps",
         "WebsitesHero",
         "WhatItChecks",
         "WhatWeDo",
@@ -4085,6 +4100,7 @@
         "ProofStrip",
         "ServicesHero",
         "TemplateVsCustom",
+        "ThreeSteps",
         "TrafficTimeline",
         "UserTour",
         "WebsitesCaseStudy",
@@ -4111,7 +4127,8 @@
       ],
       "inside": [
         "LimoSeo",
-        "Problems"
+        "Problems",
+        "ThreeSteps"
       ]
     },
     {
