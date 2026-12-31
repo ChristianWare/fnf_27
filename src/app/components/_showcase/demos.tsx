@@ -487,6 +487,10 @@ export const demos: Record<string, Demo> = {
           <figcaption className={styles.tileName}>white</figcaption>
           <PulseEyeBrow text='Eyebrow text' color='white' />
         </figure>
+        <figure className={`${styles.piece} ${styles.onDark}`}>
+          <figcaption className={styles.tileName}>green</figcaption>
+          <PulseEyeBrow text='Eyebrow text' color='green' />
+        </figure>
       </div>
     ),
   },

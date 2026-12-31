@@ -53,6 +53,11 @@
   --pulse-color: var(--white);
 }
 
+/* The green button's green, for dark sections. */
+.green {
+  --pulse-color: var(--accent3);
+}
+
 @keyframes dotPulse {
   0%,
   100% {

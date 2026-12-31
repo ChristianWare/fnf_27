@@ -28,7 +28,7 @@ export default function Heroii() {
       <div className={styles.inner}>
         <LayoutWrapper>
           <div className={styles.content}>
-            <PulseEyeBrow text='Black car & limo operators' color='white' />
+            <PulseEyeBrow text='Black car & limo operators' color='green' />
             <h1 className={styles.heading} data-reveal data-reveal-style='fade'>
               Turn your Facebook and Instagram into a booking machine.
             </h1>
@@ -43,7 +43,7 @@ export default function Heroii() {
                 href={CALENDAR}
                 target='_blank'
                 btnType='green'
-                text='Start free trail'
+                text='Start free trial'
                 arrow
               />
               <Button

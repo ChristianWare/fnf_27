@@ -2,8 +2,9 @@ import styles from "./PulseEyeBrow.module.css";
 
 interface Props {
   text: string;
-  /** "white" for dark sections. Black by default. */
-  color?: "black" | "white";
+  /** "white" or "green" (the green button's color) for dark sections.
+   *  Black by default. */
+  color?: "black" | "white" | "green";
 }
 
 /**
@@ -12,6 +13,7 @@ interface Props {
  *
  * <PulseEyeBrow text='Now booking' />
  * <PulseEyeBrow text='Now booking' color='white' />
+ * <PulseEyeBrow text='Now booking' color='green' />
  */
 export default function PulseEyeBrow({ text, color = "black" }: Props) {
   return (

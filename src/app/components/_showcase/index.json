@@ -1983,9 +1983,7 @@
       "name": "ProofStrip",
       "parts": [],
       "client": false,
-      "usedOn": [
-        "/"
-      ],
+      "usedOn": [],
       "inside": []
     },
     {
