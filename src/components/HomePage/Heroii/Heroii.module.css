@@ -117,6 +117,10 @@
   .container {
     min-height: 640px;
   }
+
+  .heading {
+    max-width: 500px;
+  }
 }
 
 @media screen and (max-width: 768px) {
@@ -128,7 +132,7 @@
 
 @media screen and (max-width: 568px) {
   .container {
-    min-height: 520px;
+    min-height: 89.5vh;
     padding: 6rem 0rem;
     border-radius: 2rem;
   }
