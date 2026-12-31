@@ -42,8 +42,9 @@
 }
 
 .text {
-  font-size: 2rem;
-  font-family: var(--CreatoDisplayMedium);
+  font-size: 1.6rem;
+  font-family: var(--CreatoDisplayExtraBold);
+  text-transform: uppercase;
   line-height: 0;
   color: var(--black);
   letter-spacing: -0.1px;
