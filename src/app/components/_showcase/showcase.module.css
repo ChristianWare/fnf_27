@@ -1,0 +1,290 @@
+/* /components: the labels and boxes around each component. The components
+   themselves bring their own styles. */
+
+.page {
+  background-color: var(--light2);
+  min-height: 100vh;
+  padding-bottom: 8rem;
+}
+
+.intro {
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 4rem 30px 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.title {
+  font-size: 6rem;
+  line-height: 1;
+}
+
+.lead {
+  max-width: 72rem;
+  color: var(--black);
+  line-height: 1.5;
+}
+
+.filters,
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.chip,
+.chipOn {
+  font-family: var(--IBMPlex);
+  font-size: 1.2rem;
+  line-height: 1;
+  padding: 1rem 1.4rem;
+  border-radius: 99rem;
+  border: 1px solid var(--black);
+  color: var(--black);
+  background-color: transparent;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.chipOn {
+  background-color: var(--black);
+  color: var(--white);
+}
+
+.chip:hover {
+  background-color: var(--white);
+}
+
+.section {
+  margin-top: 6rem;
+  scroll-margin-top: 2rem;
+}
+
+.sectionHead {
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 0 30px 2rem;
+}
+
+.sectionTitle {
+  font-size: 4.4rem;
+  line-height: 1.1;
+}
+
+.sectionNote {
+  font-family: var(--IBMPlex);
+  font-size: 1.2rem;
+  color: var(--text);
+  margin-top: 0.6rem;
+}
+
+.frame {
+  margin-bottom: 3rem;
+}
+
+/* The label on top of each component. */
+.label {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.6rem;
+  padding: 1.2rem 30px;
+  background-color: var(--black);
+  color: var(--white);
+  font-family: var(--IBMPlex);
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.name {
+  font-size: 1.6rem;
+  color: var(--accent3);
+}
+
+.file {
+  font-family: var(--IBMPlexReg);
+  color: var(--textDarkiii);
+  margin-left: auto;
+  overflow-wrap: anywhere;
+}
+
+.used {
+  color: var(--accent1);
+}
+
+.used summary {
+  cursor: pointer;
+}
+
+.places {
+  display: block;
+  max-width: 90rem;
+  margin-top: 0.6rem;
+  color: var(--textDarkiii);
+  overflow-wrap: anywhere;
+}
+
+.unused,
+.sample {
+  padding: 0.3rem 0.8rem;
+  border-radius: 0.4rem;
+  color: var(--black);
+}
+
+.unused {
+  background-color: #ff8f7a;
+}
+
+.sample {
+  background-color: var(--accent4);
+}
+
+/* Where the component is drawn. Clipped sideways so a wide one can't push
+   the page out; not a scroll box, so pinned sections still pin. */
+.stage {
+  position: relative;
+  overflow-x: clip;
+}
+
+.pad {
+  padding: 4rem 30px;
+  background-color: var(--white);
+}
+
+.onDark {
+  background-color: var(--black);
+  color: var(--white);
+}
+
+.reason,
+.missing {
+  font-family: var(--IBMPlex);
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.reason {
+  padding: 1.6rem 30px;
+  background-color: var(--light);
+}
+
+.missing {
+  padding: 2rem 0;
+}
+
+/* Small pieces side by side, each with its own name. */
+.row,
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+  align-items: flex-start;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(32rem, 1fr));
+}
+
+.piece,
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2rem;
+  margin: 0;
+}
+
+.tile {
+  align-items: stretch;
+  min-width: 0;
+}
+
+.piece.onDark {
+  padding: 2rem;
+  border-radius: 1.2rem;
+}
+
+.tileName {
+  font-family: var(--IBMPlex);
+  font-size: 1.2rem;
+  color: var(--text);
+}
+
+.narrow {
+  max-width: 44rem;
+}
+
+/* The icon grid. */
+.icons {
+  list-style: none;
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 0 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+}
+
+.icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2.4rem 1rem 1.6rem;
+  border-radius: 1.2rem;
+  background-color: var(--white);
+  text-align: center;
+}
+
+.icon .used {
+  color: var(--text);
+}
+
+.iconArt {
+  width: 3.6rem;
+  height: 3.6rem;
+  color: var(--black);
+}
+
+.iconName {
+  font-family: var(--IBMPlex);
+  font-size: 1.2rem;
+  overflow-wrap: anywhere;
+}
+
+.icon .used,
+.icon .unused {
+  font-family: var(--IBMPlex);
+  font-size: 1.1rem;
+}
+
+@media screen and (max-width: 568px) {
+  .intro,
+  .sectionHead,
+  .label,
+  .pad,
+  .reason,
+  .icons {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .title {
+    font-size: 4.4rem;
+  }
+
+  .file {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+
+  .tiles {
+    grid-template-columns: 1fr;
+  }
+}

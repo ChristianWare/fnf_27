@@ -1,0 +1,4221 @@
+{
+  "components": [
+    {
+      "file": "src/components/AboutPage/AboutHero/AboutHero.tsx",
+      "folder": "AboutPage",
+      "name": "AboutHero",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/about"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/AboutPage/AboutHero/AboutHeroVideo.tsx",
+      "folder": "AboutPage",
+      "name": "AboutHeroVideo",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/about"
+      ],
+      "inside": [
+        "AboutHero"
+      ]
+    },
+    {
+      "file": "src/components/AboutPage/AboutStory/AboutStory.tsx",
+      "folder": "AboutPage",
+      "name": "AboutStory",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/about"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/AboutPage/AuthorBio/AuthorBio.tsx",
+      "folder": "AboutPage",
+      "name": "AuthorBio",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/about/chris-ware"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/AboutPage/HowIWork/HowIWork.tsx",
+      "folder": "AboutPage",
+      "name": "HowIWork",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/about"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/AboutPage/Principles/Principles.tsx",
+      "folder": "AboutPage",
+      "name": "Principles",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/about"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/AboutPage/Process/Process.tsx",
+      "folder": "AboutPage",
+      "name": "Process",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/about",
+        "/services/booking-software"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/AboutPage/WhyOneIndustry/WhyOneIndustry.tsx",
+      "folder": "AboutPage",
+      "name": "WhyOneIndustry",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/about"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Admin/Agreement/AgreementEditor.tsx",
+      "folder": "Admin",
+      "name": "AgreementEditor",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/clients/[id]"
+      ],
+      "inside": [
+        "Approve",
+        "Files"
+      ]
+    },
+    {
+      "file": "src/components/Admin/Audits/AuditAdmin.tsx",
+      "folder": "Admin",
+      "name": "AuditAdmin",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/audits/[id]"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Admin/Audits/AuditsTable.tsx",
+      "folder": "Admin",
+      "name": "AuditsTable",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/audits"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Admin/Audits/CompareUpload.tsx",
+      "folder": "Admin",
+      "name": "CompareUpload",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/audits/[id]"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Admin/Audits/RunAudit.tsx",
+      "folder": "Admin",
+      "name": "RunAudit",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/audits"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Admin/Audits/SemrushUpload.tsx",
+      "folder": "Admin",
+      "name": "SemrushUpload",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/audits/[id]"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Admin/Billing/CardLink.tsx",
+      "folder": "Admin",
+      "name": "CardLink",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/billing"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Admin/Billing/Invoices.tsx",
+      "folder": "Admin",
+      "name": "Invoices",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/billing"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Admin/Client/Approve.tsx",
+      "folder": "Admin",
+      "name": "Approve",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/clients/[id]"
+      ],
+      "inside": [
+        "Overview"
+      ]
+    },
+    {
+      "file": "src/components/Admin/Client/BlueprintEditor.tsx",
+      "folder": "Admin",
+      "name": "BlueprintEditor",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/clients/[id]"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Admin/Client/BlueprintFile.tsx",
+      "folder": "Admin",
+      "name": "BlueprintFile",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/clients/[id]"
+      ],
+      "inside": [
+        "BlueprintEditor"
+      ]
+    },
+    {
+      "file": "src/components/Admin/Client/ClientBilling.tsx",
+      "folder": "Admin",
+      "name": "ClientBilling",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/clients/[id]"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Admin/Client/CustomQuestions.tsx",
+      "folder": "Admin",
+      "name": "CustomQuestions",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/clients/[id]"
+      ],
+      "inside": [
+        "Files"
+      ]
+    },
+    {
+      "file": "src/components/Admin/Client/Details.tsx",
+      "folder": "Admin",
+      "name": "Details",
+      "parts": [
+        "Notes",
+        "SiteLinks",
+        "Archive"
+      ],
+      "client": true,
+      "usedOn": [
+        "/admin/clients/[id]"
+      ],
+      "inside": [
+        "Overview"
+      ]
+    },
+    {
+      "file": "src/components/Admin/Client/Files.tsx",
+      "folder": "Admin",
+      "name": "Files",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/clients/[id]"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Admin/Client/GrowthSetup.tsx",
+      "folder": "Admin",
+      "name": "GrowthSetup",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/clients/[id]"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Admin/Client/Header.tsx",
+      "folder": "Admin",
+      "name": "Header",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/admin/clients/[id]"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Admin/Client/Overview.tsx",
+      "folder": "Admin",
+      "name": "Overview",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/admin/clients/[id]"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Admin/Client/SortableDesigns.tsx",
+      "folder": "Admin",
+      "name": "SortableDesigns",
+      "parts": [
+        "SortableDesigns",
+        "SortableDesign"
+      ],
+      "client": true,
+      "usedOn": [
+        "/admin/clients/[id]"
+      ],
+      "inside": [
+        "Files"
+      ]
+    },
+    {
+      "file": "src/components/Admin/Client/Tabs.tsx",
+      "folder": "Admin",
+      "name": "Tabs",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/admin/clients/[id]"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Admin/Client/Tracker.tsx",
+      "folder": "Admin",
+      "name": "Tracker",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/clients/[id]"
+      ],
+      "inside": [
+        "Overview"
+      ]
+    },
+    {
+      "file": "src/components/Admin/Clients/ClientsTable.tsx",
+      "folder": "Admin",
+      "name": "ClientsTable",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/clients"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Admin/LeadsTool/LeadsToolAdmin.tsx",
+      "folder": "Admin",
+      "name": "LeadsToolAdmin",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/leads-tool"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Admin/Mark.tsx",
+      "folder": "Admin",
+      "name": "Mark",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/admin",
+        "/admin/team",
+        "/admin/billing",
+        "/admin/clients",
+        "/admin/messages",
+        "/admin/requests",
+        "/admin/clients/[id]"
+      ],
+      "inside": [
+        "ClientsTable",
+        "Header",
+        "Inbox",
+        "Invoices",
+        "RequestsBoard",
+        "Team",
+        "Today"
+      ]
+    },
+    {
+      "file": "src/components/Admin/Messages/Inbox.tsx",
+      "folder": "Admin",
+      "name": "Inbox",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/messages",
+        "/admin/clients/[id]"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Admin/Nudge.tsx",
+      "folder": "Admin",
+      "name": "Nudge",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin"
+      ],
+      "inside": [
+        "Today"
+      ]
+    },
+    {
+      "file": "src/components/Admin/Previews/PreviewForm.tsx",
+      "folder": "Admin",
+      "name": "PreviewForm",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/prospects/[id]/preview",
+        "/admin/prospects/[id]/preview/edit"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Admin/Previews/PreviewPanel.tsx",
+      "folder": "Admin",
+      "name": "PreviewPanel",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/prospects/[id]"
+      ],
+      "inside": [
+        "ProspectPage"
+      ]
+    },
+    {
+      "file": "src/components/Admin/Previews/Previews.tsx",
+      "folder": "Admin",
+      "name": "Previews",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/demos"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Admin/Proposals/ProposalForm.tsx",
+      "folder": "Admin",
+      "name": "ProposalForm",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/proposals"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Admin/Prospects/ImportProspects.tsx",
+      "folder": "Admin",
+      "name": "ImportProspects",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/prospects"
+      ],
+      "inside": [
+        "Prospects"
+      ]
+    },
+    {
+      "file": "src/components/Admin/Prospects/ProspectBoard.tsx",
+      "folder": "Admin",
+      "name": "ProspectBoard",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/prospects"
+      ],
+      "inside": [
+        "Prospects"
+      ]
+    },
+    {
+      "file": "src/components/Admin/Prospects/ProspectPage.tsx",
+      "folder": "Admin",
+      "name": "ProspectPage",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/prospects/[id]"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Admin/Prospects/Prospects.tsx",
+      "folder": "Admin",
+      "name": "Prospects",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/prospects"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Admin/Requests/RequestsBoard.tsx",
+      "folder": "Admin",
+      "name": "RequestsBoard",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/requests",
+        "/admin/clients/[id]"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Admin/Settings/HowBilling.tsx",
+      "folder": "Admin",
+      "name": "HowBilling",
+      "parts": [
+        "HowBilling",
+        "FinePrint"
+      ],
+      "client": false,
+      "usedOn": [
+        "/admin/settings"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Admin/Settings/Notifications.tsx",
+      "folder": "Admin",
+      "name": "Notifications",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/settings"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Admin/Settings/Prices.tsx",
+      "folder": "Admin",
+      "name": "Prices",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/admin/settings"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Admin/Stats/Stats.tsx",
+      "folder": "Admin",
+      "name": "Stats",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/admin/demos",
+        "/admin/audits",
+        "/admin/billing",
+        "/admin/messages",
+        "/admin/requests",
+        "/admin/prospects"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Admin/Team/Team.tsx",
+      "folder": "Admin",
+      "name": "Team",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/team"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Admin/Today/Today.tsx",
+      "folder": "Admin",
+      "name": "Today",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/admin"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/AuditPage/AuditReport/AuditReport.tsx",
+      "folder": "AuditPage",
+      "name": "AuditReport",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/audit/sample",
+        "/admin/audits/[id]",
+        "/audit/report/[id]"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/AuditPage/AuditReport/CopyLink.tsx",
+      "folder": "AuditPage",
+      "name": "CopyLink",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/audit/sample",
+        "/admin/audits/[id]",
+        "/audit/report/[id]"
+      ],
+      "inside": [
+        "AuditReport"
+      ]
+    },
+    {
+      "file": "src/components/AuditPage/AuditReport/FullReportForm.tsx",
+      "folder": "AuditPage",
+      "name": "FullReportForm",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/audit/sample",
+        "/admin/audits/[id]",
+        "/audit/report/[id]"
+      ],
+      "inside": [
+        "AuditReport"
+      ]
+    },
+    {
+      "file": "src/components/AuditPage/AuditReport/Progress.tsx",
+      "folder": "AuditPage",
+      "name": "Progress",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/audit/sample",
+        "/admin/audits/[id]",
+        "/audit/report/[id]"
+      ],
+      "inside": [
+        "AuditReport"
+      ]
+    },
+    {
+      "file": "src/components/AuditPage/AuditTool/AuditTool.tsx",
+      "folder": "AuditPage",
+      "name": "AuditTool",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/audit"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/AuditPage/SampleReport/SampleReport.tsx",
+      "folder": "AuditPage",
+      "name": "SampleReport",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/audit"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/AuditPage/SemrushDeepDive/SemrushDeepDive.tsx",
+      "folder": "AuditPage",
+      "name": "SemrushDeepDive",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/audit/sample",
+        "/admin/audits/[id]",
+        "/audit/report/[id]"
+      ],
+      "inside": [
+        "AuditReport"
+      ]
+    },
+    {
+      "file": "src/components/AuditPage/SiteCompare/SiteCompare.tsx",
+      "folder": "AuditPage",
+      "name": "SiteCompare",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/audit/sample",
+        "/admin/audits/[id]",
+        "/audit/report/[id]"
+      ],
+      "inside": [
+        "AuditReport"
+      ]
+    },
+    {
+      "file": "src/components/AuditPage/WhatItChecks/WhatItChecks.tsx",
+      "folder": "AuditPage",
+      "name": "WhatItChecks",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/audit"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/BookingPage/BookingHero/BookingHero.tsx",
+      "folder": "BookingPage",
+      "name": "BookingHero",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/services/booking-software"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/BookingPage/FeeCalculator/FeeCalculator.tsx",
+      "folder": "BookingPage",
+      "name": "FeeCalculator",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/services/booking-software",
+        "/tools/booking-fee-calculator"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/BookingPage/HowItCompares/HowItCompares.tsx",
+      "folder": "BookingPage",
+      "name": "HowItCompares",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/services/booking-software"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/BookingPage/Included/Included.tsx",
+      "folder": "BookingPage",
+      "name": "Included",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/services/booking-software"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/BookingPage/PlatformFeatures/PlatformFeatures.tsx",
+      "folder": "BookingPage",
+      "name": "PlatformFeatures",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/services/booking-software"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/BookingPage/PlatformPricing/PlatformPricing.tsx",
+      "folder": "BookingPage",
+      "name": "PlatformPricing",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/services/booking-software"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/BookingPage/PlatformWhy/PlatformWhy.tsx",
+      "folder": "BookingPage",
+      "name": "PlatformWhy",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/services/booking-software"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/BookingPage/PlatformWhy/PlatformWhyVideo.tsx",
+      "folder": "BookingPage",
+      "name": "PlatformWhyVideo",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/services/booking-software"
+      ],
+      "inside": [
+        "PlatformWhy"
+      ]
+    },
+    {
+      "file": "src/components/BookingPage/UserTour/UserTour.tsx",
+      "folder": "BookingPage",
+      "name": "UserTour",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/services/booking-software"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/BookingPage/WhatItDoes/Vignettes.tsx",
+      "folder": "BookingPage",
+      "name": "Vignettes",
+      "parts": [
+        "DirectBookingArt",
+        "MultiRideArt",
+        "DriverPortalArt",
+        "FlightTrackingArt",
+        "PaymentsArt",
+        "RemindersArt",
+        "CorporateArt",
+        "AdminArt"
+      ],
+      "client": false,
+      "usedOn": [
+        "/services/booking-software"
+      ],
+      "inside": [
+        "UserTour",
+        "WhatItDoes"
+      ]
+    },
+    {
+      "file": "src/components/BookingPage/WhatItDoes/WhatItDoes.tsx",
+      "folder": "BookingPage",
+      "name": "WhatItDoes",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/services/booking-software"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/ContactPage/ContactDetails/ContactDetails.tsx",
+      "folder": "ContactPage",
+      "name": "ContactDetails",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/contact"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/ContactPage/ContactHero/ContactHero.tsx",
+      "folder": "ContactPage",
+      "name": "ContactHero",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/contact"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Dashboard/Agreement/AgreementDoc.tsx",
+      "folder": "Dashboard",
+      "name": "AgreementDoc",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/dashboard/website/documents"
+      ],
+      "inside": [
+        "Documents"
+      ]
+    },
+    {
+      "file": "src/components/Dashboard/Assets/Assets.tsx",
+      "folder": "Dashboard",
+      "name": "Assets",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/dashboard/website/assets"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Dashboard/Billing/Billing.tsx",
+      "folder": "Dashboard",
+      "name": "Billing",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/dashboard/billing"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Dashboard/Blueprint/Blueprint.tsx",
+      "folder": "Dashboard",
+      "name": "Blueprint",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/dashboard/website/blueprint"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Dashboard/Changes/Changes.tsx",
+      "folder": "Dashboard",
+      "name": "Changes",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/dashboard/website/changes"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Dashboard/Checkout/Checkout.tsx",
+      "folder": "Dashboard",
+      "name": "Checkout",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/dashboard/checkout"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Dashboard/ConfirmDialog/ConfirmDialog.tsx",
+      "folder": "Dashboard",
+      "name": "ConfirmDialog",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/audits",
+        "/admin/prospects",
+        "/admin/audits/[id]",
+        "/admin/clients/[id]",
+        "/admin/prospects/[id]"
+      ],
+      "inside": [
+        "AuditAdmin",
+        "AuditsTable",
+        "Files",
+        "PreviewPanel",
+        "ProspectPage",
+        "Prospects"
+      ]
+    },
+    {
+      "file": "src/components/Dashboard/Design/Design.tsx",
+      "folder": "Dashboard",
+      "name": "Design",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/dashboard/website/design"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Dashboard/Documents/Documents.tsx",
+      "folder": "Dashboard",
+      "name": "Documents",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/dashboard/website/documents"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Dashboard/Growth/Growth.tsx",
+      "folder": "Dashboard",
+      "name": "Growth",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/dashboard/growth"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Dashboard/Growth/Habits.tsx",
+      "folder": "Dashboard",
+      "name": "Habits",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/dashboard/growth"
+      ],
+      "inside": [
+        "Growth"
+      ]
+    },
+    {
+      "file": "src/components/Dashboard/Growth/RangeCalendar.tsx",
+      "folder": "Dashboard",
+      "name": "RangeCalendar",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/dashboard/growth"
+      ],
+      "inside": [
+        "Growth"
+      ]
+    },
+    {
+      "file": "src/components/Dashboard/Growth/TopSearches.tsx",
+      "folder": "Dashboard",
+      "name": "TopSearches",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/dashboard/growth"
+      ],
+      "inside": [
+        "Growth"
+      ]
+    },
+    {
+      "file": "src/components/Dashboard/Growth/TrafficChart.tsx",
+      "folder": "Dashboard",
+      "name": "TrafficChart",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/dashboard/growth"
+      ],
+      "inside": [
+        "Growth"
+      ]
+    },
+    {
+      "file": "src/components/Dashboard/Growth/VisitDetails.tsx",
+      "folder": "Dashboard",
+      "name": "VisitDetails",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/dashboard/growth"
+      ],
+      "inside": [
+        "Growth"
+      ]
+    },
+    {
+      "file": "src/components/Dashboard/Home/Home.tsx",
+      "folder": "Dashboard",
+      "name": "Home",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/dashboard"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Dashboard/icons.tsx",
+      "folder": "Dashboard",
+      "name": "Icon",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/admin",
+        "/audit",
+        "/contact",
+        "/dashboard",
+        "/admin/team",
+        "/admin/demos",
+        "/admin/leads",
+        "/admin/audits",
+        "/admin/billing",
+        "/admin/clients",
+        "/admin/messages",
+        "/admin/requests",
+        "/admin/settings",
+        "/admin/proposals",
+        "/admin/prospects",
+        "/dashboard/leads",
+        "/projects/[slug]",
+        "/admin/leads-tool",
+        "/admin/leads/[id]",
+        "/admin/leads/find",
+        "/dashboard/growth",
+        "/admin/audits/[id]",
+        "/dashboard/billing",
+        "/dashboard/profile",
+        "/dashboard/support",
+        "/dashboard/website",
+        "/admin/clients/[id]",
+        "/dashboard/checkout",
+        "/admin/leads/pipeline",
+        "/admin/leads/settings",
+        "/admin/prospects/[id]",
+        "/dashboard/leads/[id]",
+        "/dashboard/leads/find",
+        "/dashboard/leads/pipeline",
+        "/dashboard/leads/settings",
+        "/dashboard/website/assets",
+        "/dashboard/website/design",
+        "/dashboard/website/changes",
+        "/dashboard/website/blueprint",
+        "/dashboard/website/documents",
+        "/admin/prospects/[id]/preview",
+        "/dashboard/website/questionnaire",
+        "/admin/prospects/[id]/preview/edit",
+        "/admin/* (layout)",
+        "/dashboard/* (layout)",
+        "/admin/leads/* (layout)",
+        "/dashboard/leads/* (layout)"
+      ],
+      "inside": [
+        "AgreementEditor",
+        "Approve",
+        "AreaPicker",
+        "Assets",
+        "AuditsTable",
+        "Billing",
+        "Blueprint",
+        "BlueprintEditor",
+        "BlueprintFile",
+        "CardLink",
+        "Changes",
+        "Checkout",
+        "ClientBilling",
+        "ClientsTable",
+        "CompareUpload",
+        "ConfirmDialog",
+        "CustomQuestions",
+        "Design",
+        "Details",
+        "Documents",
+        "Files",
+        "Find",
+        "Growth",
+        "GrowthSetup",
+        "Habits",
+        "Header",
+        "Home",
+        "HowBilling",
+        "ImportProspects",
+        "Inbox",
+        "Invoices",
+        "Lead",
+        "LeadsTool",
+        "LeadsToolAdmin",
+        "Lightbox",
+        "NextStep",
+        "NotReady",
+        "Nudge",
+        "Overview",
+        "Pipeline",
+        "PreviewForm",
+        "PreviewPanel",
+        "Previews",
+        "Profile",
+        "ProjectDetails",
+        "ProjectGallery",
+        "ProjectStatus",
+        "ProspectBoard",
+        "ProspectPage",
+        "Prospects",
+        "Questionnaire",
+        "RangeCalendar",
+        "RequestsBoard",
+        "SemrushUpload",
+        "Settings",
+        "Setup",
+        "Shell",
+        "Support",
+        "Tabs",
+        "Team",
+        "Toast",
+        "Today",
+        "TopSearches",
+        "TourButton",
+        "Tracker",
+        "ViewAs",
+        "bits",
+        "ui"
+      ]
+    },
+    {
+      "file": "src/components/Dashboard/Leads/AreaPicker.tsx",
+      "folder": "Dashboard",
+      "name": "AreaPicker",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/dashboard/leads",
+        "/admin/leads/settings",
+        "/dashboard/leads/settings"
+      ],
+      "inside": [
+        "Settings",
+        "Setup"
+      ]
+    },
+    {
+      "file": "src/components/Dashboard/Leads/bits.tsx",
+      "folder": "Dashboard",
+      "name": "bits",
+      "parts": [
+        "Img",
+        "Photo",
+        "NoImage",
+        "Tile",
+        "Thumb",
+        "ScoreBadge",
+        "DateBlock",
+        "Reasons",
+        "StagePill",
+        "SaveButton",
+        "WinDialog"
+      ],
+      "client": true,
+      "usedOn": [
+        "/admin/leads",
+        "/dashboard/leads",
+        "/admin/leads/[id]",
+        "/admin/leads/find",
+        "/admin/leads/pipeline",
+        "/dashboard/leads/[id]",
+        "/dashboard/leads/find",
+        "/dashboard/leads/pipeline"
+      ],
+      "inside": [
+        "Find",
+        "Lead",
+        "Lightbox",
+        "Pipeline",
+        "Today"
+      ]
+    },
+    {
+      "file": "src/components/Dashboard/Leads/Find.tsx",
+      "folder": "Dashboard",
+      "name": "Find",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/leads/find",
+        "/dashboard/leads/find"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Dashboard/Leads/Lead.tsx",
+      "folder": "Dashboard",
+      "name": "Lead",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/leads/[id]",
+        "/dashboard/leads/[id]"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Dashboard/Leads/Lightbox.tsx",
+      "folder": "Dashboard",
+      "name": "Lightbox",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/leads/[id]",
+        "/dashboard/leads/[id]"
+      ],
+      "inside": [
+        "Lead"
+      ]
+    },
+    {
+      "file": "src/components/Dashboard/Leads/NotReady.tsx",
+      "folder": "Dashboard",
+      "name": "NotReady",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/admin/leads",
+        "/dashboard/leads",
+        "/admin/leads/find",
+        "/dashboard/leads/find"
+      ],
+      "inside": [
+        "Find"
+      ]
+    },
+    {
+      "file": "src/components/Dashboard/Leads/Pipeline.tsx",
+      "folder": "Dashboard",
+      "name": "Pipeline",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/leads/pipeline",
+        "/dashboard/leads/pipeline"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Dashboard/Leads/Refresh.tsx",
+      "folder": "Dashboard",
+      "name": "Refresh",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/leads",
+        "/dashboard/leads",
+        "/admin/leads/find",
+        "/dashboard/leads/find"
+      ],
+      "inside": [
+        "NotReady"
+      ]
+    },
+    {
+      "file": "src/components/Dashboard/Leads/Settings.tsx",
+      "folder": "Dashboard",
+      "name": "Settings",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/leads/settings",
+        "/dashboard/leads/settings"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Dashboard/Leads/Setup.tsx",
+      "folder": "Dashboard",
+      "name": "Setup",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/dashboard/leads"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Dashboard/Leads/Store.tsx",
+      "folder": "Dashboard",
+      "name": "Store",
+      "parts": [
+        "LeadsProvider"
+      ],
+      "client": true,
+      "usedOn": [
+        "/admin/leads",
+        "/dashboard/leads",
+        "/admin/leads/[id]",
+        "/admin/leads/find",
+        "/admin/leads/pipeline",
+        "/admin/leads/settings",
+        "/dashboard/leads/[id]",
+        "/dashboard/leads/find",
+        "/dashboard/leads/pipeline",
+        "/dashboard/leads/settings",
+        "/admin/leads/* (layout)",
+        "/dashboard/leads/* (layout)"
+      ],
+      "inside": [
+        "Find",
+        "Lead",
+        "Pipeline",
+        "Settings",
+        "Today",
+        "bits"
+      ]
+    },
+    {
+      "file": "src/components/Dashboard/Leads/Today.tsx",
+      "folder": "Dashboard",
+      "name": "Today",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/leads",
+        "/dashboard/leads"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Dashboard/LeadsTool/LeadsTool.tsx",
+      "folder": "Dashboard",
+      "name": "LeadsTool",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/dashboard/leads"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Dashboard/NextStep/NextStep.tsx",
+      "folder": "Dashboard",
+      "name": "NextStep",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/dashboard/billing",
+        "/dashboard/website/documents"
+      ],
+      "inside": [
+        "Documents",
+        "NextStepOnLoad"
+      ]
+    },
+    {
+      "file": "src/components/Dashboard/NextStep/NextStepOnLoad.tsx",
+      "folder": "Dashboard",
+      "name": "NextStepOnLoad",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/dashboard/billing"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Dashboard/Profile/Profile.tsx",
+      "folder": "Dashboard",
+      "name": "Profile",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/dashboard/profile"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Dashboard/ProjectStatus/ProjectStatus.tsx",
+      "folder": "Dashboard",
+      "name": "ProjectStatus",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/dashboard/website"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Dashboard/Questionnaire/Questionnaire.tsx",
+      "folder": "Dashboard",
+      "name": "Questionnaire",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/dashboard/website/questionnaire"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Dashboard/Shell/Shell.tsx",
+      "folder": "Dashboard",
+      "name": "Shell",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/admin/* (layout)",
+        "/dashboard/* (layout)"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Dashboard/Support/Support.tsx",
+      "folder": "Dashboard",
+      "name": "Support",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/dashboard/support"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/Dashboard/Toast/Toast.tsx",
+      "folder": "Dashboard",
+      "name": "Toast",
+      "parts": [
+        "ToastProvider"
+      ],
+      "client": true,
+      "usedOn": [
+        "/admin",
+        "/audit",
+        "/contact",
+        "/admin/team",
+        "/admin/demos",
+        "/admin/leads",
+        "/admin/audits",
+        "/admin/billing",
+        "/admin/messages",
+        "/admin/requests",
+        "/admin/settings",
+        "/admin/proposals",
+        "/admin/prospects",
+        "/dashboard/leads",
+        "/admin/leads-tool",
+        "/admin/leads/[id]",
+        "/admin/leads/find",
+        "/dashboard/growth",
+        "/admin/audits/[id]",
+        "/dashboard/billing",
+        "/dashboard/profile",
+        "/dashboard/support",
+        "/admin/clients/[id]",
+        "/admin/leads/pipeline",
+        "/admin/leads/settings",
+        "/admin/prospects/[id]",
+        "/dashboard/leads/[id]",
+        "/dashboard/leads/find",
+        "/dashboard/leads/pipeline",
+        "/dashboard/leads/settings",
+        "/dashboard/website/assets",
+        "/dashboard/website/design",
+        "/dashboard/website/changes",
+        "/dashboard/website/blueprint",
+        "/dashboard/website/documents",
+        "/admin/prospects/[id]/preview",
+        "/dashboard/website/questionnaire",
+        "/admin/prospects/[id]/preview/edit",
+        "/admin/* (layout)",
+        "/dashboard/* (layout)",
+        "/admin/leads/* (layout)",
+        "/dashboard/leads/* (layout)"
+      ],
+      "inside": [
+        "AgreementEditor",
+        "AreaPicker",
+        "Assets",
+        "AuditTool",
+        "BlueprintFile",
+        "ClientBilling",
+        "CompareUpload",
+        "ContactHero",
+        "CustomQuestions",
+        "Files",
+        "Invoices",
+        "Lead",
+        "Pipeline",
+        "PreviewForm",
+        "PreviewPanel",
+        "Previews",
+        "ProposalForm",
+        "RunAudit",
+        "SemrushUpload",
+        "Settings",
+        "Shell",
+        "Store",
+        "Team",
+        "bits"
+      ]
+    },
+    {
+      "file": "src/components/Dashboard/Tour/Tour.tsx",
+      "folder": "Dashboard",
+      "name": "Tour",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/dashboard",
+        "/dashboard/support",
+        "/dashboard/* (layout)"
+      ],
+      "inside": [
+        "TourButton"
+      ]
+    },
+    {
+      "file": "src/components/Dashboard/Tour/TourButton.tsx",
+      "folder": "Dashboard",
+      "name": "TourButton",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/dashboard",
+        "/dashboard/support"
+      ],
+      "inside": [
+        "Home"
+      ]
+    },
+    {
+      "file": "src/components/Dashboard/ui/ui.tsx",
+      "folder": "Dashboard",
+      "name": "ui",
+      "parts": [
+        "PageHead",
+        "Panel",
+        "Pill",
+        "Progress",
+        "Empty",
+        "ButtonLink",
+        "NoWebsite",
+        "Notice"
+      ],
+      "client": false,
+      "usedOn": [
+        "/admin",
+        "/dashboard",
+        "/admin/team",
+        "/admin/demos",
+        "/admin/leads",
+        "/admin/audits",
+        "/admin/billing",
+        "/admin/clients",
+        "/admin/messages",
+        "/admin/requests",
+        "/admin/settings",
+        "/admin/proposals",
+        "/admin/prospects",
+        "/dashboard/leads",
+        "/admin/leads-tool",
+        "/admin/leads/[id]",
+        "/admin/leads/find",
+        "/dashboard/growth",
+        "/admin/audits/[id]",
+        "/dashboard/billing",
+        "/dashboard/profile",
+        "/dashboard/support",
+        "/dashboard/website",
+        "/admin/clients/[id]",
+        "/dashboard/checkout",
+        "/admin/leads/pipeline",
+        "/admin/leads/settings",
+        "/admin/prospects/[id]",
+        "/dashboard/leads/[id]",
+        "/dashboard/leads/find",
+        "/dashboard/leads/pipeline",
+        "/dashboard/leads/settings",
+        "/dashboard/website/assets",
+        "/dashboard/website/design",
+        "/dashboard/website/changes",
+        "/dashboard/website/blueprint",
+        "/dashboard/website/documents",
+        "/admin/prospects/[id]/preview",
+        "/dashboard/website/questionnaire",
+        "/admin/prospects/[id]/preview/edit",
+        "/dashboard/* (layout)"
+      ],
+      "inside": [
+        "AgreementEditor",
+        "Approve",
+        "AreaPicker",
+        "Assets",
+        "AuditAdmin",
+        "AuditsTable",
+        "Billing",
+        "Blueprint",
+        "BlueprintEditor",
+        "BlueprintFile",
+        "CardLink",
+        "Changes",
+        "Checkout",
+        "ClientBilling",
+        "ClientsTable",
+        "CompareUpload",
+        "ConfirmDialog",
+        "CustomQuestions",
+        "Design",
+        "Details",
+        "Documents",
+        "Files",
+        "Find",
+        "Growth",
+        "GrowthSetup",
+        "Habits",
+        "Header",
+        "Home",
+        "ImportProspects",
+        "Inbox",
+        "Invoices",
+        "Lead",
+        "LeadsTool",
+        "LeadsToolAdmin",
+        "NextStep",
+        "NotReady",
+        "Notifications",
+        "Nudge",
+        "Overview",
+        "Pipeline",
+        "PreviewForm",
+        "PreviewPanel",
+        "Previews",
+        "Profile",
+        "ProjectStatus",
+        "ProposalForm",
+        "ProspectBoard",
+        "ProspectPage",
+        "Prospects",
+        "Questionnaire",
+        "RangeCalendar",
+        "RequestsBoard",
+        "RunAudit",
+        "SemrushUpload",
+        "Settings",
+        "Setup",
+        "Support",
+        "Team",
+        "Today",
+        "Tour",
+        "TourButton",
+        "Tracker",
+        "bits"
+      ]
+    },
+    {
+      "file": "src/components/Dashboard/ViewAs/ViewAs.tsx",
+      "folder": "Dashboard",
+      "name": "ViewAs",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/dashboard/* (layout)"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/HomePage/AboutUsIntro/AboutUsIntro.tsx",
+      "folder": "HomePage",
+      "name": "AboutUsIntro",
+      "parts": [],
+      "client": false,
+      "usedOn": [],
+      "inside": []
+    },
+    {
+      "file": "src/components/HomePage/BookingFeatures/BookingFeatures.tsx",
+      "folder": "HomePage",
+      "name": "BookingFeatures",
+      "parts": [],
+      "client": true,
+      "usedOn": [],
+      "inside": []
+    },
+    {
+      "file": "src/components/HomePage/Faq/Faq.tsx",
+      "folder": "HomePage",
+      "name": "Faq",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/",
+        "/audit",
+        "/contact",
+        "/pricing",
+        "/projects",
+        "/services",
+        "/services/leads",
+        "/services/websites",
+        "/services/booking-software",
+        "/tools/booking-fee-calculator"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/HomePage/FeatureMarquee/FeatureMarquee.tsx",
+      "folder": "HomePage",
+      "name": "FeatureMarquee",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/about",
+        "/audit",
+        "/contact",
+        "/projects",
+        "/services",
+        "/services/leads",
+        "/services/websites",
+        "/services/booking-software"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/HomePage/FinalCta/CtaVideo.tsx",
+      "folder": "HomePage",
+      "name": "CtaVideo",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/about",
+        "/audit",
+        "/journal",
+        "/pricing",
+        "/projects",
+        "/services",
+        "/compare/[slug]",
+        "/journal/[slug]",
+        "/services/leads",
+        "/about/chris-ware",
+        "/services/websites",
+        "/services/booking-software",
+        "/tools/booking-fee-calculator"
+      ],
+      "inside": [
+        "FinalCta"
+      ]
+    },
+    {
+      "file": "src/components/HomePage/FinalCta/FinalCta.tsx",
+      "folder": "HomePage",
+      "name": "FinalCta",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/about",
+        "/audit",
+        "/journal",
+        "/pricing",
+        "/projects",
+        "/services",
+        "/compare/[slug]",
+        "/journal/[slug]",
+        "/services/leads",
+        "/about/chris-ware",
+        "/services/websites",
+        "/services/booking-software",
+        "/tools/booking-fee-calculator"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/HomePage/Hero/Hero.tsx",
+      "folder": "HomePage",
+      "name": "Hero",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/HomePage/HeroCalendar/HeroCalendar.tsx",
+      "folder": "HomePage",
+      "name": "HeroCalendar",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/",
+        "/about",
+        "/audit",
+        "/journal",
+        "/pricing",
+        "/projects",
+        "/services",
+        "/compare/[slug]",
+        "/journal/[slug]",
+        "/services/leads",
+        "/about/chris-ware",
+        "/services/websites",
+        "/services/booking-software",
+        "/tools/booking-fee-calculator"
+      ],
+      "inside": [
+        "FinalCta",
+        "Hero"
+      ]
+    },
+    {
+      "file": "src/components/HomePage/HowItWorks/HowItWorks.tsx",
+      "folder": "HomePage",
+      "name": "HowItWorks",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/services"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/HomePage/JournalPreview/JournalPreview.tsx",
+      "folder": "HomePage",
+      "name": "JournalPreview",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/about",
+        "/projects"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/HomePage/LeadsTool/LeadsTool.tsx",
+      "folder": "HomePage",
+      "name": "LeadsTool",
+      "parts": [],
+      "client": false,
+      "usedOn": [],
+      "inside": []
+    },
+    {
+      "file": "src/components/HomePage/NierCaseStudy/NierCaseStudy.tsx",
+      "folder": "HomePage",
+      "name": "NierCaseStudy",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/HomePage/OnePrice/OnePrice.tsx",
+      "folder": "HomePage",
+      "name": "OnePrice",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/about"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/HomePage/Pricing/Pricing.tsx",
+      "folder": "HomePage",
+      "name": "Pricing",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/pricing",
+        "/services/leads",
+        "/services/websites",
+        "/services/booking-software"
+      ],
+      "inside": [
+        "LeadsPricing",
+        "PlatformPricing",
+        "PricingHero",
+        "WebsitesPricing"
+      ]
+    },
+    {
+      "file": "src/components/HomePage/Problems/Problems.tsx",
+      "folder": "HomePage",
+      "name": "Problems",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/HomePage/ProofStrip/ProofStrip.tsx",
+      "folder": "HomePage",
+      "name": "ProofStrip",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/HomePage/ServicesHeroPreview/ServicesHeroPreview.tsx",
+      "folder": "HomePage",
+      "name": "ServicesHeroPreview",
+      "parts": [],
+      "client": false,
+      "usedOn": [],
+      "inside": []
+    },
+    {
+      "file": "src/components/HomePage/TrafficTimeline/TrafficTimeline.tsx",
+      "folder": "HomePage",
+      "name": "TrafficTimeline",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/HomePage/WhoDoesWhat/WhoDoesWhat.tsx",
+      "folder": "HomePage",
+      "name": "WhoDoesWhat",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/JournalPage/FeaturedPost/FeaturedPost.tsx",
+      "folder": "JournalPage",
+      "name": "FeaturedPost",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/journal",
+        "/journal/[slug]"
+      ],
+      "inside": [
+        "JournalHero"
+      ]
+    },
+    {
+      "file": "src/components/JournalPage/JournalHero/JournalHero.tsx",
+      "folder": "JournalPage",
+      "name": "JournalHero",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/journal",
+        "/journal/[slug]"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/JournalPage/MorePosts/MorePosts.tsx",
+      "folder": "JournalPage",
+      "name": "MorePosts",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/journal",
+        "/compare/[slug]",
+        "/journal/[slug]",
+        "/about/chris-ware"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/JournalPage/PostArticle/mdx-components.tsx",
+      "folder": "JournalPage",
+      "name": "mdx-components",
+      "parts": [
+        "Figure",
+        "Table",
+        "Quote"
+      ],
+      "client": false,
+      "usedOn": [
+        "/compare/[slug]",
+        "/journal/[slug]"
+      ],
+      "inside": [
+        "PostArticle"
+      ]
+    },
+    {
+      "file": "src/components/JournalPage/PostArticle/PostArticle.tsx",
+      "folder": "JournalPage",
+      "name": "PostArticle",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/compare/[slug]",
+        "/journal/[slug]"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/JournalPage/PostArticle/ShareArticle.tsx",
+      "folder": "JournalPage",
+      "name": "ShareArticle",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/compare/[slug]",
+        "/journal/[slug]"
+      ],
+      "inside": [
+        "PostArticle"
+      ]
+    },
+    {
+      "file": "src/components/LeadsPage/EachLead/EachLead.tsx",
+      "folder": "LeadsPage",
+      "name": "EachLead",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/services/leads"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/LeadsPage/EachLead/LeadVignettes.tsx",
+      "folder": "LeadsPage",
+      "name": "LeadVignettes",
+      "parts": [
+        "DecisionMakerArt",
+        "ScriptArt",
+        "BriefArt",
+        "NextStepArt"
+      ],
+      "client": false,
+      "usedOn": [
+        "/services/leads"
+      ],
+      "inside": [
+        "EachLead"
+      ]
+    },
+    {
+      "file": "src/components/LeadsPage/HowYouWorkIt/HowYouWorkIt.tsx",
+      "folder": "LeadsPage",
+      "name": "HowYouWorkIt",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/services/leads"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/LeadsPage/LeadsHero/LeadsHero.tsx",
+      "folder": "LeadsPage",
+      "name": "LeadsHero",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/services/leads"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/LeadsPage/LeadsInYourCity/LeadsInYourCity.tsx",
+      "folder": "LeadsPage",
+      "name": "LeadsInYourCity",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/services/leads"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/LeadsPage/LeadsPricing/LeadsPricing.tsx",
+      "folder": "LeadsPage",
+      "name": "LeadsPricing",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/services/leads"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/LeadsPage/WhatItFinds/WhatItFinds.tsx",
+      "folder": "LeadsPage",
+      "name": "WhatItFinds",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/",
+        "/services/leads"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/LegalPage/LegalDoc/LegalDoc.tsx",
+      "folder": "LegalPage",
+      "name": "LegalDoc",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/terms",
+        "/privacy"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/LegalPage/LegalDoc/LegalToc.tsx",
+      "folder": "LegalPage",
+      "name": "LegalToc",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/terms",
+        "/privacy"
+      ],
+      "inside": [
+        "LegalDoc"
+      ]
+    },
+    {
+      "file": "src/components/LoginPage/Login/AccountForms.tsx",
+      "folder": "LoginPage",
+      "name": "AccountForms",
+      "parts": [
+        "ForgotForm",
+        "PasswordForm",
+        "ResendForm"
+      ],
+      "client": true,
+      "usedOn": [
+        "/set-password",
+        "/reset-password",
+        "/forgot-password",
+        "/register/check-email"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/LoginPage/Login/Fields.tsx",
+      "folder": "LoginPage",
+      "name": "Fields",
+      "parts": [
+        "Field",
+        "PasswordField",
+        "PhoneField"
+      ],
+      "client": true,
+      "usedOn": [
+        "/login",
+        "/register",
+        "/set-password",
+        "/reset-password",
+        "/forgot-password",
+        "/register/check-email"
+      ],
+      "inside": [
+        "AccountForms",
+        "LoginForm",
+        "RegisterForm"
+      ]
+    },
+    {
+      "file": "src/components/LoginPage/Login/Login.tsx",
+      "folder": "LoginPage",
+      "name": "AuthFrame",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/login",
+        "/register",
+        "/unsubscribe",
+        "/set-password",
+        "/reset-password",
+        "/forgot-password",
+        "/register/check-email"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/LoginPage/Login/LoginForm.tsx",
+      "folder": "LoginPage",
+      "name": "LoginForm",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/login"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/LoginPage/Login/RegisterForm.tsx",
+      "folder": "LoginPage",
+      "name": "RegisterForm",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/register"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/PricingPage/ComparePlans/ComparePlans.tsx",
+      "folder": "PricingPage",
+      "name": "ComparePlans",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/pricing",
+        "/services"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/PricingPage/PlanDetails/PlanDetails.tsx",
+      "folder": "PricingPage",
+      "name": "PlanDetails",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/pricing",
+        "/services"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/PricingPage/PricingHero/PricingHero.tsx",
+      "folder": "PricingPage",
+      "name": "PricingHero",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/pricing"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/ProjectPage/ProjectDetails/ProjectDetails.tsx",
+      "folder": "ProjectPage",
+      "name": "ProjectDetails",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/projects/[slug]"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/ProjectPage/ProjectHero/ProjectGallery.tsx",
+      "folder": "ProjectPage",
+      "name": "ProjectGallery",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/projects/[slug]"
+      ],
+      "inside": [
+        "ProjectHero"
+      ]
+    },
+    {
+      "file": "src/components/ProjectPage/ProjectHero/ProjectHero.tsx",
+      "folder": "ProjectPage",
+      "name": "ProjectHero",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/projects/[slug]"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/ProjectsPage/ProjectGrid/ProjectGrid.tsx",
+      "folder": "ProjectsPage",
+      "name": "ProjectGrid",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/projects"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/ProjectsPage/ProjectsHero/ProjectsHero.tsx",
+      "folder": "ProjectsPage",
+      "name": "ProjectsHero",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/projects"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/ServicesPage/ServicesHero/ServicesHero.tsx",
+      "folder": "ServicesPage",
+      "name": "ServicesHero",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/services"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/ServicesPage/WhatWeDo/WhatWeDo.tsx",
+      "folder": "ServicesPage",
+      "name": "WhatWeDo",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/ServicesPage/WhichOne/WhichOne.tsx",
+      "folder": "ServicesPage",
+      "name": "WhichOne",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/services"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/ServicesPage/WhichOne/WhichOneVideo.tsx",
+      "folder": "ServicesPage",
+      "name": "WhichOneVideo",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/services"
+      ],
+      "inside": [
+        "WhichOne"
+      ]
+    },
+    {
+      "file": "src/components/shared/Analytics/Analytics.tsx",
+      "folder": "shared",
+      "name": "Analytics",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "every page"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/shared/BackgroundVideo/BackgroundVideo.tsx",
+      "folder": "shared",
+      "name": "BackgroundVideo",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/",
+        "/about",
+        "/audit",
+        "/journal",
+        "/pricing",
+        "/projects",
+        "/services",
+        "/compare/[slug]",
+        "/journal/[slug]",
+        "/services/leads",
+        "/about/chris-ware",
+        "/services/websites",
+        "/services/booking-software",
+        "/tools/booking-fee-calculator"
+      ],
+      "inside": [
+        "AboutHeroVideo",
+        "CtaVideo",
+        "PlatformWhyVideo",
+        "ProofStrip",
+        "WhichOneVideo"
+      ]
+    },
+    {
+      "file": "src/components/shared/Button/Button.tsx",
+      "folder": "shared",
+      "name": "Button",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/about",
+        "/audit",
+        "/login",
+        "/terms",
+        "/contact",
+        "/journal",
+        "/pricing",
+        "/privacy",
+        "/projects",
+        "/register",
+        "/services",
+        "/not-found",
+        "/unsubscribe",
+        "/audit/sample",
+        "/set-password",
+        "/compare/[slug]",
+        "/journal/[slug]",
+        "/reset-password",
+        "/services/leads",
+        "/forgot-password",
+        "/projects/[slug]",
+        "/about/chris-ware",
+        "/admin/audits/[id]",
+        "/audit/report/[id]",
+        "/services/websites",
+        "/register/check-email",
+        "/services/booking-software",
+        "/tools/booking-fee-calculator"
+      ],
+      "inside": [
+        "AboutUsIntro",
+        "AuditReport",
+        "AuditTool",
+        "AuthorBio",
+        "BookingHero",
+        "BuildProcess",
+        "ContactHero",
+        "CopyLink",
+        "Faq",
+        "FeaturedPost",
+        "FeeCalculator",
+        "FinalCta",
+        "FullReportForm",
+        "Hero",
+        "HowIWork",
+        "HowItWorks",
+        "JournalPreview",
+        "LeadsHero",
+        "LeadsInYourCity",
+        "LeadsTool",
+        "LimoSeo",
+        "LiveDemos",
+        "Nav",
+        "NierCaseStudy",
+        "OnePrice",
+        "PageMap",
+        "PlanDetails",
+        "PlatformWhy",
+        "Pricing",
+        "Problems",
+        "ProjectDetails",
+        "ProjectGrid",
+        "ProjectHero",
+        "SampleReport",
+        "ServicesHero",
+        "TrafficTimeline",
+        "WebsitesCaseStudy",
+        "WebsitesHero",
+        "WhatItDoes",
+        "WhatItFinds",
+        "WhatWeDo",
+        "WhichOne",
+        "WhyOneIndustry"
+      ]
+    },
+    {
+      "file": "src/components/shared/CityPicker/CityPicker.tsx",
+      "folder": "shared",
+      "name": "CityPicker",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/register",
+        "/dashboard/leads",
+        "/admin/leads/settings",
+        "/dashboard/leads/settings"
+      ],
+      "inside": [
+        "AreaPicker",
+        "RegisterForm"
+      ]
+    },
+    {
+      "file": "src/components/shared/ContentPadding/ContentPadding.tsx",
+      "folder": "shared",
+      "name": "ContentPadding",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/about",
+        "/audit",
+        "/login",
+        "/terms",
+        "/contact",
+        "/journal",
+        "/pricing",
+        "/privacy",
+        "/projects",
+        "/register",
+        "/services",
+        "/not-found",
+        "/unsubscribe",
+        "/audit/sample",
+        "/set-password",
+        "/compare/[slug]",
+        "/journal/[slug]",
+        "/reset-password",
+        "/services/leads",
+        "/forgot-password",
+        "/projects/[slug]",
+        "/about/chris-ware",
+        "/audit/report/[id]",
+        "/services/websites",
+        "/register/check-email",
+        "/services/booking-software",
+        "/tools/booking-fee-calculator"
+      ],
+      "inside": [
+        "LayoutWrapper"
+      ]
+    },
+    {
+      "file": "src/components/shared/EyeBrow/EyeBrow.tsx",
+      "folder": "shared",
+      "name": "EyeBrow",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/about",
+        "/audit",
+        "/terms",
+        "/privacy",
+        "/not-found",
+        "/audit/sample",
+        "/services/leads",
+        "/about/chris-ware",
+        "/admin/audits/[id]",
+        "/audit/report/[id]",
+        "/services/websites",
+        "/services/booking-software",
+        "/tools/booking-fee-calculator"
+      ],
+      "inside": [
+        "AuditReport",
+        "AuthorBio",
+        "BookingFeatures",
+        "EachLead",
+        "FeeCalculator",
+        "HowItCompares",
+        "HowYouWorkIt",
+        "Included",
+        "LeadsInYourCity",
+        "LeadsPricing",
+        "LeadsTool",
+        "LegalDoc",
+        "LimoSeo",
+        "OnePrice",
+        "PlanIncludes",
+        "PlatformFeatures",
+        "PlatformPricing",
+        "PlatformWhy",
+        "SampleReport",
+        "TemplateVsCustom",
+        "TrafficTimeline",
+        "UserTour",
+        "WebsitesCaseStudy",
+        "WebsitesPricing",
+        "WhatItDoes",
+        "WhatItFinds",
+        "WhatWeDont",
+        "WhoDoesWhat"
+      ]
+    },
+    {
+      "file": "src/components/shared/Floating/Floating.tsx",
+      "folder": "shared",
+      "name": "Floating",
+      "parts": [],
+      "client": true,
+      "usedOn": [],
+      "inside": []
+    },
+    {
+      "file": "src/components/shared/Footer/Footer.tsx",
+      "folder": "shared",
+      "name": "Footer",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/about",
+        "/audit",
+        "/terms",
+        "/contact",
+        "/journal",
+        "/pricing",
+        "/privacy",
+        "/projects",
+        "/services",
+        "/not-found",
+        "/audit/sample",
+        "/compare/[slug]",
+        "/journal/[slug]",
+        "/services/leads",
+        "/projects/[slug]",
+        "/about/chris-ware",
+        "/audit/report/[id]",
+        "/services/websites",
+        "/services/booking-software",
+        "/tools/booking-fee-calculator"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/shared/Footer/NewsletterForm.tsx",
+      "folder": "shared",
+      "name": "NewsletterForm",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/",
+        "/about",
+        "/audit",
+        "/terms",
+        "/contact",
+        "/journal",
+        "/pricing",
+        "/privacy",
+        "/projects",
+        "/services",
+        "/not-found",
+        "/audit/sample",
+        "/compare/[slug]",
+        "/journal/[slug]",
+        "/services/leads",
+        "/projects/[slug]",
+        "/about/chris-ware",
+        "/audit/report/[id]",
+        "/services/websites",
+        "/services/booking-software",
+        "/tools/booking-fee-calculator"
+      ],
+      "inside": [
+        "Footer"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/Analytics/Analytics.tsx",
+      "folder": "shared",
+      "name": "Analytics",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/about",
+        "/audit",
+        "/contact",
+        "/projects",
+        "/services",
+        "/audit/sample",
+        "/services/leads",
+        "/admin/audits/[id]",
+        "/audit/report/[id]",
+        "/services/websites",
+        "/services/booking-software"
+      ],
+      "inside": [
+        "FeatureMarquee",
+        "HowYouWorkIt",
+        "WhoDoesWhat"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/Arrow/Arrow.tsx",
+      "folder": "shared",
+      "name": "Arrow",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/about",
+        "/audit",
+        "/login",
+        "/terms",
+        "/contact",
+        "/journal",
+        "/pricing",
+        "/privacy",
+        "/projects",
+        "/register",
+        "/services",
+        "/not-found",
+        "/unsubscribe",
+        "/audit/sample",
+        "/set-password",
+        "/compare/[slug]",
+        "/journal/[slug]",
+        "/reset-password",
+        "/services/leads",
+        "/forgot-password",
+        "/projects/[slug]",
+        "/about/chris-ware",
+        "/admin/audits/[id]",
+        "/audit/report/[id]",
+        "/services/websites",
+        "/register/check-email",
+        "/services/booking-software",
+        "/tools/booking-fee-calculator"
+      ],
+      "inside": [
+        "AboutHero",
+        "AboutUsIntro",
+        "BookingFeatures",
+        "Button",
+        "HowYouWorkIt",
+        "LimoSeo",
+        "NewsletterForm",
+        "PlanIncludes",
+        "PostArticle",
+        "Problems",
+        "Process",
+        "ServicesHero",
+        "WhatItDoes",
+        "WhatWeDo",
+        "WhoDoesWhat"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/AuditIcon/AuditIcon.tsx",
+      "folder": "shared",
+      "name": "AuditIcon",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/about"
+      ],
+      "inside": [
+        "HowIWork"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/AuditTool/AuditTool.tsx",
+      "folder": "shared",
+      "name": "AuditTool",
+      "parts": [],
+      "client": false,
+      "usedOn": [],
+      "inside": []
+    },
+    {
+      "file": "src/components/shared/icons/Bell/Bell.tsx",
+      "folder": "shared",
+      "name": "Bell",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/pricing",
+        "/services"
+      ],
+      "inside": [
+        "PlanDetails"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/Brand/Brand.tsx",
+      "folder": "shared",
+      "name": "Brand",
+      "parts": [],
+      "client": false,
+      "usedOn": [],
+      "inside": []
+    },
+    {
+      "file": "src/components/shared/icons/Business/Business.tsx",
+      "folder": "shared",
+      "name": "Business",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/services/websites"
+      ],
+      "inside": [
+        "PageMap",
+        "WhoDoesWhat"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/Calendar/Calendar.tsx",
+      "folder": "shared",
+      "name": "Calendar",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/contact",
+        "/pricing",
+        "/services/leads",
+        "/services/websites",
+        "/services/booking-software"
+      ],
+      "inside": [
+        "ContactDetails",
+        "Pricing"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/Clock/Clock.tsx",
+      "folder": "shared",
+      "name": "Clock",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/audit",
+        "/contact",
+        "/pricing",
+        "/services"
+      ],
+      "inside": [
+        "AuditTool",
+        "ContactDetails",
+        "PlanDetails"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/Close/Close.tsx",
+      "folder": "shared",
+      "name": "Close",
+      "parts": [],
+      "client": false,
+      "usedOn": [],
+      "inside": []
+    },
+    {
+      "file": "src/components/shared/icons/Cloud/Cloud.tsx",
+      "folder": "shared",
+      "name": "Cloud",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/services/websites"
+      ],
+      "inside": [
+        "PlanIncludes"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/Company/Company.tsx",
+      "folder": "shared",
+      "name": "Company",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/about",
+        "/audit",
+        "/contact",
+        "/projects",
+        "/services",
+        "/services/leads",
+        "/services/websites",
+        "/services/booking-software"
+      ],
+      "inside": [
+        "FeatureMarquee",
+        "WhyOneIndustry"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/Cursor/Cursor.tsx",
+      "folder": "shared",
+      "name": "Cursor",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/audit/sample",
+        "/admin/audits/[id]",
+        "/audit/report/[id]",
+        "/services/websites"
+      ],
+      "inside": [
+        "NierCaseStudy",
+        "WebsitesCaseStudy"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/Customer/Customer.tsx",
+      "folder": "shared",
+      "name": "Customer",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/about",
+        "/audit",
+        "/contact",
+        "/projects",
+        "/services",
+        "/services/leads",
+        "/services/websites",
+        "/services/booking-software"
+      ],
+      "inside": [
+        "FeatureMarquee",
+        "HowIWork"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/Design/Design.tsx",
+      "folder": "shared",
+      "name": "Design",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/pricing",
+        "/services",
+        "/services/leads",
+        "/services/websites",
+        "/services/booking-software"
+      ],
+      "inside": [
+        "PlanIncludes",
+        "Pricing",
+        "WhichOne"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/Driver/Driver.tsx",
+      "folder": "shared",
+      "name": "Driver",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/about",
+        "/audit",
+        "/contact",
+        "/projects",
+        "/services",
+        "/services/leads",
+        "/services/websites",
+        "/services/booking-software"
+      ],
+      "inside": [
+        "AuditTool",
+        "FeatureMarquee",
+        "PlanIncludes"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/Edit/Edit.tsx",
+      "folder": "shared",
+      "name": "Edit",
+      "parts": [],
+      "client": false,
+      "usedOn": [],
+      "inside": []
+    },
+    {
+      "file": "src/components/shared/icons/EyeOff/EyeOff.tsx",
+      "folder": "shared",
+      "name": "EyeOff",
+      "parts": [],
+      "client": false,
+      "usedOn": [],
+      "inside": []
+    },
+    {
+      "file": "src/components/shared/icons/EyeOn/EyeOn.tsx",
+      "folder": "shared",
+      "name": "EyeOn",
+      "parts": [],
+      "client": false,
+      "usedOn": [],
+      "inside": []
+    },
+    {
+      "file": "src/components/shared/icons/Facebook/Facebook.tsx",
+      "folder": "shared",
+      "name": "Facebook",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/about",
+        "/audit",
+        "/terms",
+        "/contact",
+        "/journal",
+        "/pricing",
+        "/privacy",
+        "/projects",
+        "/services",
+        "/not-found",
+        "/audit/sample",
+        "/compare/[slug]",
+        "/journal/[slug]",
+        "/services/leads",
+        "/projects/[slug]",
+        "/about/chris-ware",
+        "/audit/report/[id]",
+        "/services/websites",
+        "/services/booking-software",
+        "/tools/booking-fee-calculator"
+      ],
+      "inside": [
+        "Footer",
+        "ShareArticle"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/FeesIcon/FeesIcon.tsx",
+      "folder": "shared",
+      "name": "FeesIcon",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/services/websites"
+      ],
+      "inside": [
+        "WebsitesCaseStudy"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/Hammer/Hammer.tsx",
+      "folder": "shared",
+      "name": "Hammer",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/"
+      ],
+      "inside": [
+        "WhoDoesWhat"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/Instagram/Instagram.tsx",
+      "folder": "shared",
+      "name": "Instagram",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/about",
+        "/audit",
+        "/terms",
+        "/contact",
+        "/journal",
+        "/pricing",
+        "/privacy",
+        "/projects",
+        "/services",
+        "/not-found",
+        "/audit/sample",
+        "/compare/[slug]",
+        "/journal/[slug]",
+        "/services/leads",
+        "/projects/[slug]",
+        "/about/chris-ware",
+        "/audit/report/[id]",
+        "/services/websites",
+        "/services/booking-software",
+        "/tools/booking-fee-calculator"
+      ],
+      "inside": [
+        "Footer"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/Integration/Integration.tsx",
+      "folder": "shared",
+      "name": "Integration",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/services/websites"
+      ],
+      "inside": [
+        "PlanIncludes"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/Invoice/Invoice.tsx",
+      "folder": "shared",
+      "name": "Invoice",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/about",
+        "/audit",
+        "/contact",
+        "/projects",
+        "/services",
+        "/services/leads",
+        "/services/websites",
+        "/services/booking-software"
+      ],
+      "inside": [
+        "AuditTool",
+        "FeatureMarquee"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/LeadsIcon/LeadsIcon.tsx",
+      "folder": "shared",
+      "name": "LeadsIcon",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/pricing",
+        "/services",
+        "/services/leads",
+        "/services/websites",
+        "/services/booking-software"
+      ],
+      "inside": [
+        "PlanIncludes",
+        "Pricing",
+        "WhichOne"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/LightBulb/LightBulb.tsx",
+      "folder": "shared",
+      "name": "LightBulb",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/about",
+        "/audit/sample",
+        "/admin/audits/[id]",
+        "/audit/report/[id]"
+      ],
+      "inside": [
+        "HowIWork"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/LightBulbii/LightBulbii.tsx",
+      "folder": "shared",
+      "name": "LightBulbii",
+      "parts": [],
+      "client": false,
+      "usedOn": [],
+      "inside": []
+    },
+    {
+      "file": "src/components/shared/icons/LinkedIn/LinkedIn.tsx",
+      "folder": "shared",
+      "name": "LinkedIn",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/about",
+        "/audit",
+        "/terms",
+        "/contact",
+        "/journal",
+        "/pricing",
+        "/privacy",
+        "/projects",
+        "/services",
+        "/not-found",
+        "/audit/sample",
+        "/compare/[slug]",
+        "/journal/[slug]",
+        "/services/leads",
+        "/projects/[slug]",
+        "/about/chris-ware",
+        "/audit/report/[id]",
+        "/services/websites",
+        "/services/booking-software",
+        "/tools/booking-fee-calculator"
+      ],
+      "inside": [
+        "Footer",
+        "ShareArticle"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/LinkIcon/LinkIcon.tsx",
+      "folder": "shared",
+      "name": "LinkIcon",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/compare/[slug]",
+        "/journal/[slug]"
+      ],
+      "inside": [
+        "ShareArticle"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/Location/Location.tsx",
+      "folder": "shared",
+      "name": "Location",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/about",
+        "/audit",
+        "/contact",
+        "/projects",
+        "/services",
+        "/audit/sample",
+        "/services/leads",
+        "/admin/audits/[id]",
+        "/audit/report/[id]",
+        "/services/websites",
+        "/services/booking-software"
+      ],
+      "inside": [
+        "AboutHero",
+        "ContactDetails",
+        "FeatureMarquee",
+        "NierCaseStudy",
+        "PageMap",
+        "WebsitesCaseStudy"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/Lock/Lock.tsx",
+      "folder": "shared",
+      "name": "Lock",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/pricing",
+        "/services"
+      ],
+      "inside": [
+        "PlanDetails"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/Mail/Mail.tsx",
+      "folder": "shared",
+      "name": "Mail",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/contact",
+        "/services/leads"
+      ],
+      "inside": [
+        "ContactDetails",
+        "HowYouWorkIt"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/Money/Money.tsx",
+      "folder": "shared",
+      "name": "Money",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/audit",
+        "/services/websites"
+      ],
+      "inside": [
+        "AuditTool",
+        "PlanIncludes"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/MouseIcon/MouseIcon.tsx",
+      "folder": "shared",
+      "name": "MouseIcon",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/services/websites"
+      ],
+      "inside": [
+        "PageMap"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/Multiple/Multiple.tsx",
+      "folder": "shared",
+      "name": "Multiple",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/audit/sample",
+        "/admin/audits/[id]",
+        "/audit/report/[id]"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/shared/icons/NoControl/NoControl.tsx",
+      "folder": "shared",
+      "name": "NoControl",
+      "parts": [],
+      "client": false,
+      "usedOn": [],
+      "inside": []
+    },
+    {
+      "file": "src/components/shared/icons/NoControlii/NoControlii.tsx",
+      "folder": "shared",
+      "name": "NoControlii",
+      "parts": [],
+      "client": false,
+      "usedOn": [],
+      "inside": []
+    },
+    {
+      "file": "src/components/shared/icons/NoData/NoData.tsx",
+      "folder": "shared",
+      "name": "NoData",
+      "parts": [],
+      "client": false,
+      "usedOn": [],
+      "inside": []
+    },
+    {
+      "file": "src/components/shared/icons/NotBrand/NotBrand.tsx",
+      "folder": "shared",
+      "name": "NotBrand",
+      "parts": [],
+      "client": false,
+      "usedOn": [],
+      "inside": []
+    },
+    {
+      "file": "src/components/shared/icons/Notifications/Notifications.tsx",
+      "folder": "shared",
+      "name": "Notifications",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/about",
+        "/audit",
+        "/contact",
+        "/projects",
+        "/services",
+        "/services/leads",
+        "/services/websites",
+        "/services/booking-software"
+      ],
+      "inside": [
+        "FeatureMarquee",
+        "HowYouWorkIt"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/Payment/Payment.tsx",
+      "folder": "shared",
+      "name": "Payment",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/about",
+        "/audit",
+        "/contact",
+        "/pricing",
+        "/projects",
+        "/services",
+        "/services/leads",
+        "/services/websites",
+        "/services/booking-software"
+      ],
+      "inside": [
+        "BookingFeatures",
+        "FeatureMarquee",
+        "PlanDetails"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/Plane/Plane.tsx",
+      "folder": "shared",
+      "name": "Plane",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/about",
+        "/audit",
+        "/contact",
+        "/projects",
+        "/services",
+        "/services/leads",
+        "/services/websites",
+        "/services/booking-software"
+      ],
+      "inside": [
+        "BookingFeatures",
+        "FeatureMarquee",
+        "NierCaseStudy",
+        "PageMap",
+        "Vignettes",
+        "WebsitesCaseStudy",
+        "WhyOneIndustry"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/Platform/Platform.tsx",
+      "folder": "shared",
+      "name": "Platform",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/about",
+        "/audit",
+        "/contact",
+        "/pricing",
+        "/projects",
+        "/services",
+        "/services/leads",
+        "/services/websites",
+        "/services/booking-software"
+      ],
+      "inside": [
+        "BookingFeatures",
+        "FeatureMarquee",
+        "PlanIncludes",
+        "Pricing",
+        "WhichOne"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/Rule/Rule.tsx",
+      "folder": "shared",
+      "name": "Rule",
+      "parts": [],
+      "client": false,
+      "usedOn": [],
+      "inside": []
+    },
+    {
+      "file": "src/components/shared/icons/ScatteredIcon/ScatteredIcon.tsx",
+      "folder": "shared",
+      "name": "ScatteredIcon",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/services/websites"
+      ],
+      "inside": [
+        "PageMap"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/Speedometer/Speedometer.tsx",
+      "folder": "shared",
+      "name": "Speedometer",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/audit/sample",
+        "/admin/audits/[id]",
+        "/audit/report/[id]",
+        "/services/websites"
+      ],
+      "inside": [
+        "PageMap"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/Stariii/Stariii.tsx",
+      "folder": "shared",
+      "name": "Stariii",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/about"
+      ],
+      "inside": [
+        "WhoDoesWhat",
+        "WhyOneIndustry"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/Target/Target.tsx",
+      "folder": "shared",
+      "name": "Target",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/about",
+        "/services/leads",
+        "/services/websites"
+      ],
+      "inside": [
+        "HowIWork",
+        "HowYouWorkIt",
+        "NierCaseStudy",
+        "PlanIncludes"
+      ]
+    },
+    {
+      "file": "src/components/shared/icons/XIcon/XIcon.tsx",
+      "folder": "shared",
+      "name": "XIcon",
+      "parts": [],
+      "client": false,
+      "usedOn": [],
+      "inside": []
+    },
+    {
+      "file": "src/components/shared/icons/XLogo/XLogo.tsx",
+      "folder": "shared",
+      "name": "XLogo",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/compare/[slug]",
+        "/journal/[slug]"
+      ],
+      "inside": [
+        "ShareArticle"
+      ]
+    },
+    {
+      "file": "src/components/shared/JsonLd/JsonLd.tsx",
+      "folder": "shared",
+      "name": "JsonLd",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "every page",
+        "/services",
+        "/compare/[slug]",
+        "/journal/[slug]",
+        "/services/leads",
+        "/about/chris-ware",
+        "/services/websites",
+        "/services/booking-software",
+        "/tools/booking-fee-calculator"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/shared/LayoutWrapper/index.tsx",
+      "folder": "shared",
+      "name": "LayoutWrapper",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/about",
+        "/audit",
+        "/login",
+        "/terms",
+        "/contact",
+        "/journal",
+        "/pricing",
+        "/privacy",
+        "/projects",
+        "/register",
+        "/services",
+        "/not-found",
+        "/unsubscribe",
+        "/audit/sample",
+        "/set-password",
+        "/compare/[slug]",
+        "/journal/[slug]",
+        "/reset-password",
+        "/services/leads",
+        "/forgot-password",
+        "/projects/[slug]",
+        "/about/chris-ware",
+        "/audit/report/[id]",
+        "/services/websites",
+        "/register/check-email",
+        "/services/booking-software",
+        "/tools/booking-fee-calculator"
+      ],
+      "inside": [
+        "AboutHero",
+        "AboutStory",
+        "AboutUsIntro",
+        "AuthorBio",
+        "BookingFeatures",
+        "BuildProcess",
+        "ComparePlans",
+        "ContactDetails",
+        "EachLead",
+        "Faq",
+        "FeatureMarquee",
+        "FeeCalculator",
+        "Footer",
+        "Hero",
+        "HowIWork",
+        "HowItCompares",
+        "HowItWorks",
+        "Included",
+        "JournalHero",
+        "JournalPreview",
+        "LeadsInYourCity",
+        "LeadsPricing",
+        "LeadsTool",
+        "LegalDoc",
+        "LimoSeo",
+        "LiveDemos",
+        "MorePosts",
+        "Nav",
+        "NierCaseStudy",
+        "OnePrice",
+        "PlanDetails",
+        "PlatformFeatures",
+        "PlatformPricing",
+        "PlatformWhy",
+        "PostArticle",
+        "Pricing",
+        "PricingHero",
+        "Principles",
+        "Problems",
+        "Process",
+        "ProjectGrid",
+        "ProjectsHero",
+        "ProofBand",
+        "ServicesHero",
+        "TemplateVsCustom",
+        "TrafficTimeline",
+        "UserTour",
+        "WebsitesCaseStudy",
+        "WebsitesPricing",
+        "WhatItChecks",
+        "WhatItDoes",
+        "WhatWeDo",
+        "WhatWeDont",
+        "WhichOne",
+        "WhoDoesWhat",
+        "WhyOneIndustry"
+      ]
+    },
+    {
+      "file": "src/components/shared/LiveDemos/LiveDemos.tsx",
+      "folder": "shared",
+      "name": "LiveDemos",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/services/websites",
+        "/services/booking-software"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/shared/Logo/Logo.tsx",
+      "folder": "shared",
+      "name": "Logo",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/about",
+        "/audit",
+        "/login",
+        "/terms",
+        "/contact",
+        "/journal",
+        "/pricing",
+        "/privacy",
+        "/projects",
+        "/register",
+        "/services",
+        "/not-found",
+        "/unsubscribe",
+        "/audit/sample",
+        "/set-password",
+        "/compare/[slug]",
+        "/journal/[slug]",
+        "/reset-password",
+        "/services/leads",
+        "/forgot-password",
+        "/projects/[slug]",
+        "/about/chris-ware",
+        "/audit/report/[id]",
+        "/services/websites",
+        "/register/check-email",
+        "/services/booking-software",
+        "/tools/booking-fee-calculator",
+        "/admin/* (layout)",
+        "/dashboard/* (layout)"
+      ],
+      "inside": [
+        "BuildProcess",
+        "Footer",
+        "Nav",
+        "Pricing",
+        "Shell"
+      ]
+    },
+    {
+      "file": "src/components/shared/Modal/Modal.tsx",
+      "folder": "shared",
+      "name": "Modal",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/admin/team",
+        "/admin/demos",
+        "/admin/leads",
+        "/admin/audits",
+        "/audit/sample",
+        "/admin/requests",
+        "/admin/prospects",
+        "/dashboard/leads",
+        "/admin/leads/[id]",
+        "/admin/leads/find",
+        "/dashboard/growth",
+        "/admin/audits/[id]",
+        "/audit/report/[id]",
+        "/dashboard/billing",
+        "/services/websites",
+        "/admin/clients/[id]",
+        "/admin/leads/pipeline",
+        "/admin/prospects/[id]",
+        "/dashboard/leads/[id]",
+        "/dashboard/leads/find",
+        "/dashboard/leads/pipeline",
+        "/dashboard/website/changes",
+        "/dashboard/website/documents"
+      ],
+      "inside": [
+        "Approve",
+        "Billing",
+        "BlueprintFile",
+        "Changes",
+        "ConfirmDialog",
+        "CustomQuestions",
+        "Details",
+        "Documents",
+        "Files",
+        "Lightbox",
+        "NextStep",
+        "NierCaseStudy",
+        "Previews",
+        "RangeCalendar",
+        "RequestsBoard",
+        "SiteCompare",
+        "Team",
+        "Tracker",
+        "WebsitesCaseStudy",
+        "bits"
+      ]
+    },
+    {
+      "file": "src/components/shared/Nav/Nav.tsx",
+      "folder": "shared",
+      "name": "Nav",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/",
+        "/about",
+        "/audit",
+        "/login",
+        "/terms",
+        "/contact",
+        "/journal",
+        "/pricing",
+        "/privacy",
+        "/projects",
+        "/register",
+        "/services",
+        "/not-found",
+        "/unsubscribe",
+        "/audit/sample",
+        "/set-password",
+        "/compare/[slug]",
+        "/journal/[slug]",
+        "/reset-password",
+        "/services/leads",
+        "/forgot-password",
+        "/projects/[slug]",
+        "/about/chris-ware",
+        "/audit/report/[id]",
+        "/services/websites",
+        "/register/check-email",
+        "/services/booking-software",
+        "/tools/booking-fee-calculator"
+      ],
+      "inside": [
+        "AuthFrame"
+      ]
+    },
+    {
+      "file": "src/components/shared/NavProgress/NavProgress.tsx",
+      "folder": "shared",
+      "name": "NavProgress",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "every page"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/shared/PageTransitions/PageTransitions.tsx",
+      "folder": "shared",
+      "name": "PageTransitions",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "every page"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/shared/ProofBand/ProofBand.tsx",
+      "folder": "shared",
+      "name": "ProofBand",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/services/websites",
+        "/services/booking-software"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/shared/PulseEyeBrow/PulseEyeBrow.tsx",
+      "folder": "shared",
+      "name": "PulseEyeBrow",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/about",
+        "/audit",
+        "/contact",
+        "/journal",
+        "/pricing",
+        "/projects",
+        "/services",
+        "/compare/[slug]",
+        "/journal/[slug]",
+        "/services/leads",
+        "/about/chris-ware",
+        "/services/websites",
+        "/services/booking-software",
+        "/tools/booking-fee-calculator"
+      ],
+      "inside": [
+        "AboutHero",
+        "AboutUsIntro",
+        "AuditTool",
+        "BookingHero",
+        "BuildProcess",
+        "ComparePlans",
+        "ContactHero",
+        "Faq",
+        "FinalCta",
+        "Hero",
+        "HowIWork",
+        "HowItWorks",
+        "JournalHero",
+        "JournalPreview",
+        "LeadsHero",
+        "LiveDemos",
+        "MorePosts",
+        "NierCaseStudy",
+        "OnePrice",
+        "PageMap",
+        "PlanDetails",
+        "Pricing",
+        "PricingHero",
+        "Principles",
+        "Problems",
+        "Process",
+        "ProjectsHero",
+        "ProofStrip",
+        "ServicesHero",
+        "WebsitesHero",
+        "WhatItChecks",
+        "WhatWeDo",
+        "WhichOne",
+        "WhyOneIndustry"
+      ]
+    },
+    {
+      "file": "src/components/shared/Reveal/Reveal.tsx",
+      "folder": "shared",
+      "name": "Reveal",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/",
+        "/about",
+        "/audit",
+        "/terms",
+        "/contact",
+        "/journal",
+        "/pricing",
+        "/privacy",
+        "/projects",
+        "/services",
+        "/not-found",
+        "/audit/sample",
+        "/compare/[slug]",
+        "/journal/[slug]",
+        "/services/leads",
+        "/projects/[slug]",
+        "/about/chris-ware",
+        "/audit/report/[id]",
+        "/services/websites",
+        "/services/booking-software",
+        "/tools/booking-fee-calculator"
+      ],
+      "inside": [
+        "AboutHero",
+        "AboutStory",
+        "AboutUsIntro",
+        "AuditTool",
+        "AuthorBio",
+        "BookingFeatures",
+        "BookingHero",
+        "BuildProcess",
+        "ComparePlans",
+        "ContactDetails",
+        "ContactHero",
+        "EachLead",
+        "FeeCalculator",
+        "Footer",
+        "Hero",
+        "HowIWork",
+        "HowItCompares",
+        "HowItWorks",
+        "HowYouWorkIt",
+        "Included",
+        "JournalHero",
+        "JournalPreview",
+        "LeadsHero",
+        "LeadsInYourCity",
+        "LeadsPricing",
+        "LeadsTool",
+        "LegalDoc",
+        "LimoSeo",
+        "LiveDemos",
+        "MorePosts",
+        "NierCaseStudy",
+        "OnePrice",
+        "PageMap",
+        "PlanDetails",
+        "PlanIncludes",
+        "PlatformFeatures",
+        "PlatformPricing",
+        "PlatformWhy",
+        "PostArticle",
+        "Pricing",
+        "PricingHero",
+        "Principles",
+        "Problems",
+        "Process",
+        "ProjectDetails",
+        "ProjectGrid",
+        "ProjectHero",
+        "ProjectsHero",
+        "ProofBand",
+        "ProofStrip",
+        "ServicesHero",
+        "TemplateVsCustom",
+        "TrafficTimeline",
+        "UserTour",
+        "WebsitesCaseStudy",
+        "WebsitesHero",
+        "WebsitesPricing",
+        "WhatItChecks",
+        "WhatItDoes",
+        "WhatWeDo",
+        "WhatWeDont",
+        "WhichOne",
+        "WhoDoesWhat",
+        "WhyOneIndustry"
+      ]
+    },
+    {
+      "file": "src/components/shared/SlideInImage/SlideInImage.tsx",
+      "folder": "shared",
+      "name": "SlideInImage",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/",
+        "/services/websites"
+      ],
+      "inside": [
+        "LimoSeo",
+        "Problems"
+      ]
+    },
+    {
+      "file": "src/components/shared/SmoothScroll/SmoothScroll.tsx",
+      "folder": "shared",
+      "name": "SmoothScroll",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "every page"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/shared/Turnstile/Turnstile.tsx",
+      "folder": "shared",
+      "name": "Turnstile",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/audit",
+        "/contact",
+        "/register"
+      ],
+      "inside": [
+        "AuditTool",
+        "ContactHero",
+        "RegisterForm"
+      ]
+    },
+    {
+      "file": "src/components/WebsitesPage/BuildProcess/BuildProcess.tsx",
+      "folder": "WebsitesPage",
+      "name": "BuildProcess",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/services/websites"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/WebsitesPage/LimoSeo/LimoSeo.tsx",
+      "folder": "WebsitesPage",
+      "name": "LimoSeo",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/services/websites"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/WebsitesPage/PageMap/PageMap.tsx",
+      "folder": "WebsitesPage",
+      "name": "PageMap",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/",
+        "/services/websites"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/WebsitesPage/PlanIncludes/PlanIncludes.tsx",
+      "folder": "WebsitesPage",
+      "name": "PlanIncludes",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/services/websites"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/WebsitesPage/TemplateVsCustom/TemplateVsCustom.tsx",
+      "folder": "WebsitesPage",
+      "name": "TemplateVsCustom",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/services/websites"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/WebsitesPage/WebsitesCaseStudy/WebsitesCaseStudy.tsx",
+      "folder": "WebsitesPage",
+      "name": "WebsitesCaseStudy",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/services/websites"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/WebsitesPage/WebsitesHero/WebsitesHero.tsx",
+      "folder": "WebsitesPage",
+      "name": "WebsitesHero",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/services/websites"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/WebsitesPage/WebsitesPricing/WebsitesPricing.tsx",
+      "folder": "WebsitesPage",
+      "name": "WebsitesPricing",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/services/websites"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/WebsitesPage/WhatWeDont/WhatWeDont.tsx",
+      "folder": "WebsitesPage",
+      "name": "WhatWeDont",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/services/websites"
+      ],
+      "inside": []
+    }
+  ]
+}

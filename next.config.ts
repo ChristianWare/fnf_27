@@ -57,7 +57,6 @@ const nextConfig: NextConfig = {
       },
       { source: "/blog", destination: "/journal", permanent: true },
       { source: "/blog/:slug*", destination: "/journal", permanent: true },
-      { source: "/components", destination: "/", permanent: true },
 
       // The old dashboard's pages, linked from emails clients still have
       // (the morning leads emails, billing, the website steps).
