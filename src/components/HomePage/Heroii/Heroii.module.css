@@ -147,4 +147,15 @@
     grid-template-columns: repeat(1, 1fr);
     gap: 2rem;
   }
+
+  @media screen and (max-width: 380px) {
+    .heading,
+    .copy {
+      text-align: left;
+    }
+    .content {
+      align-items: flex-start;
+      margin-top: -4rem;
+    }
+  }
 }

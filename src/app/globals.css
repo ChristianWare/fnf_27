@@ -377,7 +377,7 @@ textarea:focus {
     font-family: var(--CreatoDisplayExtraBold);
     text-transform: uppercase;
   }
-  
+
   h2,
   .h2 {
     text-transform: uppercase;
@@ -386,7 +386,7 @@ textarea:focus {
     letter-spacing: -0.4px;
     font-family: var(--CreatoDisplayExtraBold);
   }
-  
+
   h3,
   .h3 {
     text-transform: uppercase;
@@ -395,7 +395,7 @@ textarea:focus {
     line-height: 1.1;
     letter-spacing: -0.6px;
   }
-  
+
   h4,
   .h4 {
     font-size: 28px;
@@ -416,6 +416,27 @@ textarea:focus {
     line-height: 1.2;
     letter-spacing: 0;
     font-family: var(--CreatoDisplayExtraBold);
+  }
+}
+
+@media screen and (max-width: 380px) {
+  h1,
+  .h1 {
+    font-size: 3rem;
+  }
+
+  h2,
+  .h2 {
+    font-size: 28px;
+  }
+
+  h3,
+  .h3 {
+    font-size: 24px;
+  } 
+
+  p {
+    font-size: 1.5rem;
   }
 }
 
