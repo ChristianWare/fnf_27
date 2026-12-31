@@ -36,7 +36,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: rgb(13 13 14 / 55%);
+  background: rgb(13 13 14 / 50%);
   pointer-events: none;
 }
 
@@ -57,13 +57,13 @@
 }
 
 .heading {
-  max-width: 1100px;
+  max-width: 900px;
   color: var(--white);
   text-align: center;
 }
 
 .copy {
-  max-width: 700px;
+  max-width: 600px;
   color: var(--white);
   opacity: 0.9;
   text-align: center;

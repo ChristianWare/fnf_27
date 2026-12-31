@@ -42,14 +42,14 @@ export default function Heroii() {
               <Button
                 href={CALENDAR}
                 target='_blank'
-                btnType='white'
-                text='Book a call'
+                btnType='green'
+                text='Start free trail'
                 arrow
               />
               <Button
                 href='/contact'
                 btnType='grayNav'
-                text='Contact us'
+                text='See demo'
                 arrow
               />
             </div>

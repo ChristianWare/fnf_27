@@ -43,7 +43,7 @@ export default function Home() {
       <Nav />
       {/* <Hero /> */}
       <Heroii />
-      <ProofStrip />
+      {/* <ProofStrip /> */}
       <WhatWeDo />
       {/* <OnePrice /> */}
       {/* <AboutUsIntro /> */}
