@@ -36,6 +36,7 @@ import HomePage_AboutUsIntro from "@/components/HomePage/AboutUsIntro/AboutUsInt
 import HomePage_BookingFeatures from "@/components/HomePage/BookingFeatures/BookingFeatures";
 import HomePage_FeatureMarquee from "@/components/HomePage/FeatureMarquee/FeatureMarquee";
 import HomePage_FinalCta from "@/components/HomePage/FinalCta/FinalCta";
+import HomePage_CostingRides from "@/components/HomePage/CostingRides/CostingRides";
 import HomePage_Hero from "@/components/HomePage/Hero/Hero";
 import HomePage_Heroii from "@/components/HomePage/Heroii/Heroii";
 import HomePage_HowItWorks from "@/components/HomePage/HowItWorks/HowItWorks";
@@ -229,6 +230,9 @@ export const demos: Record<string, Demo> = {
     draw: () => <HomePage_FeatureMarquee />,
   },
   "HomePage/FinalCta/FinalCta.tsx": { draw: () => <HomePage_FinalCta /> },
+  "HomePage/CostingRides/CostingRides.tsx": {
+    draw: () => <HomePage_CostingRides />,
+  },
   "HomePage/Hero/Hero.tsx": { draw: () => <HomePage_Hero /> },
   "HomePage/Heroii/Heroii.tsx": { draw: () => <HomePage_Heroii /> },
   "HomePage/HowItWorks/HowItWorks.tsx": { draw: () => <HomePage_HowItWorks /> },

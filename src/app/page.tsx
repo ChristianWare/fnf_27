@@ -26,6 +26,7 @@ import WhatWeDo from "@/components/ServicesPage/WhatWeDo/WhatWeDo";
 import ComparePlans from "@/components/PricingPage/ComparePlans/ComparePlans";
 import BuildProcess from "@/components/WebsitesPage/BuildProcess/BuildProcess";
 import PageMap from "@/components/WebsitesPage/PageMap/PageMap";
+import CostingRides from "@/components/HomePage/CostingRides/CostingRides";
 
 export const metadata: Metadata = {
   title: {
@@ -43,7 +44,8 @@ export default function Home() {
       <Nav />
       {/* <Hero /> */}
       <Heroii />
-      {/* <ProofStrip /> */}
+      <CostingRides />
+      <ProofStrip />
       <WhatWeDo />
       {/* <OnePrice /> */}
       {/* <AboutUsIntro /> */}

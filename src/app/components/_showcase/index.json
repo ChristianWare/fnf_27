@@ -1756,6 +1756,17 @@
       "inside": []
     },
     {
+      "file": "src/components/HomePage/CostingRides/CostingRides.tsx",
+      "folder": "HomePage",
+      "name": "CostingRides",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/"
+      ],
+      "inside": []
+    },
+    {
       "file": "src/components/HomePage/Faq/Faq.tsx",
       "folder": "HomePage",
       "name": "Faq",
@@ -1983,7 +1994,9 @@
       "name": "ProofStrip",
       "parts": [],
       "client": false,
-      "usedOn": [],
+      "usedOn": [
+        "/"
+      ],
       "inside": []
     },
     {
@@ -2640,6 +2653,7 @@
         "AuditReport",
         "AuthorBio",
         "BookingFeatures",
+        "CostingRides",
         "EachLead",
         "FeeCalculator",
         "HowItCompares",

@@ -1,0 +1,217 @@
+/* A plain white card with dark text. The component sets its height while
+   the section is pinned. */
+.container {
+  position: relative;
+  isolation: isolate;
+  margin: 0 0.5rem;
+  border-radius: 3rem;
+  background-color: var(--white);
+  color: var(--black);
+}
+
+/* ── The normal layout: the heading, then the cards in a grid. Used at
+   968px and below, and with motion turned off. ── */
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 10rem 3rem 0;
+  text-align: center;
+}
+
+.heading {
+  max-width: 900px;
+  color: var(--black);
+  text-wrap: balance;
+}
+
+.stage {
+  --card-w: min(46rem, calc(100vw - 4rem));
+  --gap: 0.8rem;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6rem 3rem 10rem;
+}
+
+.cards {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  width: 100%;
+  max-width: calc(var(--card-w) * 3 + var(--gap) * 2);
+}
+
+/* One cost: a light gray card, solid so it hides the one under it while
+   they're stacked. The number sits at the top, the words at the bottom.
+   The width comes from --card-w on the stage, so the slide distance in
+   the pinned layout always matches it. */
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6rem;
+  width: 100%;
+  min-height: 440px;
+  padding: 3rem;
+  overflow: hidden;
+  border: 1px solid var(--light2);
+  border-radius: 1.6rem;
+  background-color: var(--light);
+}
+
+.number {
+  padding: 12px 14px;
+  border-radius: 50px;
+  background-color: var(--black);
+  font-family: var(--IBMPlex);
+  font-size: 14px;
+  line-height: 1;
+  color: var(--white);
+}
+
+.cardText {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.title {
+  color: var(--black);
+}
+
+.desc {
+  color: var(--text);
+  font-size: 1.8rem;
+}
+
+/* ── The pinned layout. The component turns it on (data-pinned) on wide
+   screens and sets these each frame:
+     --y1 --y2 --y3   1 while the card is below the screen, 0 in place
+     --o1 --o2        0 while the card is covered by the next one
+     --spread         0 while the cards are stacked, 1 in a row ── */
+.container[data-pinned="true"] .stage {
+  /* 460px cards, or narrower so three still fit across the screen. */
+  --card-w: min(46rem, calc((100vw - 6rem) / 3));
+  /* How far the outer cards slide: one card plus the gap. */
+  --shift: calc(var(--card-w) + var(--gap));
+
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  padding: 0 3rem;
+  overflow: hidden;
+  border-radius: 3rem;
+}
+
+/* The stack sits in the middle of the screen. */
+.container[data-pinned="true"] .cards {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: var(--card-w);
+  max-width: none;
+  height: 0;
+  transform: translate(-50%, 0);
+}
+
+/* Each card starts below the screen, rises into the same spot, and then
+   slides sideways by its share of --spread. Later cards sit on top. */
+.container[data-pinned="true"] .card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: var(--o, 1);
+  transform: translate3d(
+    calc(var(--dx, 0px) * var(--spread, 0)),
+    calc(-50% + var(--y, 1) * 110vh),
+    0
+  );
+  will-change: transform, opacity;
+}
+
+.container[data-pinned="true"] .card:nth-child(1) {
+  --y: var(--y1, 1);
+  --o: var(--o1, 1);
+  --dx: calc(-1 * var(--shift));
+  z-index: 1;
+}
+
+.container[data-pinned="true"] .card:nth-child(2) {
+  --y: var(--y2, 1);
+  --o: var(--o2, 1);
+  --dx: 0px;
+  z-index: 2;
+}
+
+.container[data-pinned="true"] .card:nth-child(3) {
+  --y: var(--y3, 1);
+  --dx: var(--shift);
+  z-index: 3;
+}
+
+/* Two cards side by side, with the third across the full width. */
+@media screen and (max-width: 968px) {
+  .top {
+    padding: 7rem 3rem 0;
+  }
+
+  .stage {
+    padding: 5rem 3rem 7rem;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
+  }
+
+  .card {
+    min-height: 340px;
+  }
+
+  .card:nth-child(3) {
+    grid-column: 1 / -1;
+    min-height: 0;
+  }
+}
+
+/* One column. */
+@media screen and (max-width: 768px) {
+  .container {
+    border-radius: 2rem;
+  }
+
+  .top {
+    padding: 6rem 1.5rem 0;
+  }
+
+  .stage {
+    padding: 4rem 1.5rem 6rem;
+  }
+
+  .cards {
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+  .card {
+    min-height: 0;
+    gap: 4rem;
+    padding: 2.4rem;
+  }
+}
+
+@media screen and (max-width: 568px) {
+  .top {
+    padding: 5rem 1.5rem 0;
+  }
+
+  .stage {
+    padding: 4rem 1.5rem 5rem;
+  }
+}
