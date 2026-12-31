@@ -18,6 +18,7 @@ export default function Heroii() {
       <BackgroundVideo
         video='proof'
         priority
+        phones
         classes={{
           media: styles.media,
           video: styles.video,

@@ -63,14 +63,20 @@ export const VIDEOS: Record<VideoKey, SiteVideo> = {
 
 const base = `https://res.cloudinary.com/${CLOUDINARY_CLOUD}/video/upload`;
 
-/** Where the browser gets the video: Cloudinary's two formats, or the file. */
-export function videoSources(v: SiteVideo) {
+/** How wide the video sent to phones is, for the sections that play there. */
+export const PHONE_VIDEO_WIDTH = 960;
+
+/**
+ * Where the browser gets the video: Cloudinary's two formats, or the file.
+ * `width` is the widest it's sent at; phones get a narrower, lighter one.
+ */
+export function videoSources(v: SiteVideo, width = 1920) {
   if (!v.cloudinary) return [{ src: v.local, type: "video/mp4" }];
-  // No sound, at most 1920 wide, trimmed to the start, the quality chosen
-  // for the picture. The file extension picks the format.
+  // No sound, at most `width` wide, trimmed to the start, the quality
+  // chosen for the picture. The file extension picks the format.
   const t = [
     "ac_none",
-    "c_limit,w_1920",
+    `c_limit,w_${width}`,
     ...(v.start > 0 ? [`so_${v.start}`] : []),
     "q_auto",
   ].join(",");

@@ -18,4 +18,20 @@ video.video {
   button.toggle {
     display: none;
   }
+
+  /* A section that plays on phones too: the video sits over the still,
+     unseen until it plays, then fades in. The button stays. */
+  video.video.phones {
+    display: block;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+
+  video.video.phones.started {
+    opacity: 1;
+  }
+
+  button.toggle.phones {
+    display: inline-flex;
+  }
 }

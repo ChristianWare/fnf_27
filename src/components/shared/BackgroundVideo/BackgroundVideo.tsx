@@ -7,22 +7,42 @@
 // while it's visible and pauses when it isn't. People who turn off motion
 // see the still until they press play.
 //
+// A section can ask for the video on phones too (`phones`, the home hero):
+// the still shows first and the video fades in over it once it plays, from
+// a narrower, lighter file. Phones set to save data keep the still, and so
+// does an iPhone in Low Power Mode, which won't play video by itself; the
+// button is there to start it.
+//
 // The section keeps its own look: pass its class names for the media
 // wrapper, the video and the button.
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { VIDEOS, skipTo, videoSources, type VideoKey } from "@/lib/videos";
+import {
+  PHONE_VIDEO_WIDTH,
+  VIDEOS,
+  skipTo,
+  videoSources,
+  type VideoKey,
+} from "@/lib/videos";
 import styles from "./BackgroundVideo.module.css";
 
-// Phones: the still image only. Matches the CSS below.
+// Phones: the still image only, unless the section asks for the video.
+// Matches the CSS below.
 const PHONE = "(max-width: 768px)";
+const NOT_PHONE = "(min-width: 769px)";
+
+// The phone is set to use less data (Chrome on Android tells us).
+const savesData = () =>
+  (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+    ?.saveData === true;
 
 export default function BackgroundVideo({
   video: key,
   classes = {},
   toggleInside = false,
   priority = false,
+  phones = false,
 }: {
   video: VideoKey;
   classes?: { media?: string; video?: string; toggle?: string };
@@ -30,15 +50,26 @@ export default function BackgroundVideo({
   toggleInside?: boolean;
   /** At the top of the page: load the phone image straight away. */
   priority?: boolean;
+  /** Play on phones too, over the still, from a lighter file. */
+  phones?: boolean;
 }) {
   const v = VIDEOS[key];
   const start = skipTo(v);
+  // The narrower file for phones, when the section plays there and the
+  // video is on Cloudinary (a local file is sent as it is).
+  const phoneSources =
+    phones && v.cloudinary ? videoSources(v, PHONE_VIDEO_WIDTH) : [];
   const mediaRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   // Whether it should play when it's on screen. The button flips this.
   const wantsPlay = useRef(true);
+  // They pressed play themselves: that beats the phone's data-saving setting.
+  const askedFor = useRef(false);
   // Whether it's playing right now, from the video's own events.
   const [playing, setPlaying] = useState(false);
+  // Whether it has played at all: on phones it stays hidden over the still
+  // until then.
+  const [started, setStarted] = useState(false);
 
   useEffect(() => {
     const media = mediaRef.current;
@@ -51,7 +82,10 @@ export default function BackgroundVideo({
     let onScreen = false;
 
     const sync = () => {
-      if (onScreen && wantsPlay.current && !phone.matches) {
+      const here = phone.matches
+        ? phones && (askedFor.current || !savesData())
+        : true;
+      if (onScreen && wantsPlay.current && here) {
         // Browsers only autoplay muted video; React doesn't always set it.
         el.muted = true;
         el.play().catch(() => {});
@@ -90,13 +124,14 @@ export default function BackgroundVideo({
       el.removeEventListener("loadedmetadata", toStart);
       el.pause();
     };
-  }, [start]);
+  }, [start, phones]);
 
   const toggle = () => {
     const el = videoRef.current;
     if (!el) return;
     if (el.paused) {
       wantsPlay.current = true;
+      askedFor.current = true;
       el.muted = true;
       el.play().catch(() => {});
     } else {
@@ -108,7 +143,9 @@ export default function BackgroundVideo({
   const button = (
     <button
       type='button'
-      className={`${classes.toggle ?? ""} ${styles.toggle}`}
+      className={`${classes.toggle ?? ""} ${styles.toggle} ${
+        phones ? styles.phones : ""
+      }`}
       onClick={toggle}
       aria-label={playing ? "Pause background video" : "Play background video"}
     >
@@ -138,7 +175,9 @@ export default function BackgroundVideo({
         />
         <video
           ref={videoRef}
-          className={`${classes.video ?? ""} ${styles.video}`}
+          className={`${classes.video ?? ""} ${styles.video} ${
+            phones ? styles.phones : ""
+          } ${started ? styles.started : ""}`}
           poster={v.poster}
           muted
           loop
@@ -148,6 +187,7 @@ export default function BackgroundVideo({
           aria-hidden='true'
           tabIndex={-1}
           onPlay={() => setPlaying(true)}
+          onPlaying={() => setStarted(true)}
           onPause={() => setPlaying(false)}
           onTimeUpdate={
             start
@@ -160,7 +200,16 @@ export default function BackgroundVideo({
               : undefined
           }
         >
+          {/* Bigger screens first, then the lighter file phones fall to. */}
           {videoSources(v).map((s) => (
+            <source
+              key={s.src}
+              src={s.src}
+              type={s.type}
+              media={phoneSources.length > 0 ? NOT_PHONE : undefined}
+            />
+          ))}
+          {phoneSources.map((s) => (
             <source key={s.src} src={s.src} type={s.type} />
           ))}
         </video>
