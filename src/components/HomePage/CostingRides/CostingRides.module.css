@@ -267,3 +267,53 @@
     padding: 4rem 1.5rem 5rem;
   }
 }
+
+/* ── Phones: a deck. There's no room for three cards in a row, so the
+   stacking carries on in the phone's own scrolling: each card comes up
+   from below and stops a little lower than the one before, covering it
+   and leaving its top edge showing. The empty row under the last card
+   holds the finished deck for a moment before the page moves on.
+
+   A card taller than the screen stops with its bottom edge on screen, so
+   its list is never cut off (the component tells each card its height,
+   --h). Left off for people who turn motion off. ── */
+@media screen and (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .stage {
+    padding-bottom: 2rem;
+  }
+
+  /* Three rows of one height, so no card pokes out under the one on top,
+     then the empty row. */
+  .cards {
+    grid-template-rows: repeat(3, 1fr) 10rem;
+    gap: 2rem;
+  }
+
+  .cards::after {
+    content: "";
+  }
+
+  .card {
+    --stop: calc(1.6rem + var(--n, 0) * 1.2rem);
+
+    position: sticky;
+    top: var(--stop);
+    top: min(var(--stop), calc(100svh - var(--h, 0px) - 1.2rem));
+  }
+
+  .card:nth-child(2) {
+    --n: 1;
+  }
+
+  .card:nth-child(3) {
+    --n: 2;
+  }
+
+  /* A light line along the top and a soft shadow up onto the card
+     underneath, so the edges of the deck read. */
+  .card:nth-child(n + 2) {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 22%),
+      0 -0.6rem 1.6rem rgb(0 0 0 / 30%);
+  }
+}

@@ -152,7 +152,17 @@ export default function CostingRides() {
     );
     visible.observe(wrap);
 
+    // Phones: tell each card its own height. The stylesheet uses it to stop
+    // a card that's taller than the screen with its bottom edge showing.
+    const cards = Array.from(wrap.querySelectorAll<HTMLElement>("ol > li"));
+    const sizes = new ResizeObserver(() => {
+      for (const card of cards)
+        card.style.setProperty("--h", `${card.offsetHeight}px`);
+    });
+    cards.forEach((card) => sizes.observe(card));
+
     return () => {
+      sizes.disconnect();
       visible.disconnect();
       window.removeEventListener("resize", onResize);
       wide.removeEventListener("change", measure);
