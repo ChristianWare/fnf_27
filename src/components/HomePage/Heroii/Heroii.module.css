@@ -1,0 +1,146 @@
+/* The card: inset from the edges like the first Hero, with the video
+   filling it. */
+.container {
+  position: relative;
+  margin: 0 0.5rem;
+  min-height: 760px;
+  padding: 10rem 0rem;
+  border-radius: 3rem;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--black);
+}
+
+/* The video (or the still, on phones) fills the card. */
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* A dark wash over the video, so the white text reads clearly. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgb(13 13 14 / 55%);
+  pointer-events: none;
+}
+
+/* Everything in front of the video. */
+.inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  text-align: center;
+}
+
+.heading {
+  max-width: 1100px;
+  color: var(--white);
+  text-align: center;
+}
+
+.copy {
+  max-width: 700px;
+  color: var(--white);
+  opacity: 0.9;
+  text-align: center;
+  hyphens: none;
+}
+
+.btnContainer {
+  margin-top: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 3rem;
+}
+
+/* The play/pause button, bottom right. Same as the one in ProofStrip. */
+.toggle {
+  position: absolute;
+  right: 1.4rem;
+  bottom: 1.4rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 1rem;
+  background-color: rgb(255 255 255 / 25%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--white);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.toggle:hover {
+  background-color: rgb(255 255 255 / 40%);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+
+.toggle svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+@media screen and (max-width: 968px) {
+  .container {
+    min-height: 640px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .container {
+    min-height: 580px;
+    padding: 7rem 0rem;
+  }
+}
+
+@media screen and (max-width: 568px) {
+  .container {
+    min-height: 520px;
+    padding: 6rem 0rem;
+    border-radius: 2rem;
+  }
+
+  .content {
+    gap: 1.5rem;
+  }
+
+  .btnContainer {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 2rem;
+  }
+}

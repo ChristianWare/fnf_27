@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Nav from "@/components/shared/Nav/Nav";
 import styles from "./page.module.css";
 import Hero from "@/components/HomePage/Hero/Hero";
+import Heroii from "@/components/HomePage/Heroii/Heroii";
 import ProofStrip from "@/components/HomePage/ProofStrip/ProofStrip";
 import OnePrice from "@/components/HomePage/OnePrice/OnePrice";
 import LiveDemos from "@/components/shared/LiveDemos/LiveDemos";
@@ -40,7 +41,8 @@ export default function Home() {
   return (
     <main className={styles.container}>
       <Nav />
-      <Hero />
+      {/* <Hero /> */}
+      <Heroii />
       <ProofStrip />
       <WhatWeDo />
       {/* <OnePrice /> */}

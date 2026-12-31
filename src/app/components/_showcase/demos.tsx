@@ -37,6 +37,7 @@ import HomePage_BookingFeatures from "@/components/HomePage/BookingFeatures/Book
 import HomePage_FeatureMarquee from "@/components/HomePage/FeatureMarquee/FeatureMarquee";
 import HomePage_FinalCta from "@/components/HomePage/FinalCta/FinalCta";
 import HomePage_Hero from "@/components/HomePage/Hero/Hero";
+import HomePage_Heroii from "@/components/HomePage/Heroii/Heroii";
 import HomePage_HowItWorks from "@/components/HomePage/HowItWorks/HowItWorks";
 import HomePage_JournalPreview from "@/components/HomePage/JournalPreview/JournalPreview";
 import HomePage_LeadsTool from "@/components/HomePage/LeadsTool/LeadsTool";
@@ -229,6 +230,7 @@ export const demos: Record<string, Demo> = {
   },
   "HomePage/FinalCta/FinalCta.tsx": { draw: () => <HomePage_FinalCta /> },
   "HomePage/Hero/Hero.tsx": { draw: () => <HomePage_Hero /> },
+  "HomePage/Heroii/Heroii.tsx": { draw: () => <HomePage_Heroii /> },
   "HomePage/HowItWorks/HowItWorks.tsx": { draw: () => <HomePage_HowItWorks /> },
   "HomePage/JournalPreview/JournalPreview.tsx": {
     draw: () => <HomePage_JournalPreview />,

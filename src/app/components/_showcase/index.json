@@ -1850,9 +1850,7 @@
       "name": "Hero",
       "parts": [],
       "client": false,
-      "usedOn": [
-        "/"
-      ],
+      "usedOn": [],
       "inside": []
     },
     {
@@ -1881,6 +1879,17 @@
         "FinalCta",
         "Hero"
       ]
+    },
+    {
+      "file": "src/components/HomePage/Heroii/Heroii.tsx",
+      "folder": "HomePage",
+      "name": "Heroii",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/"
+      ],
+      "inside": []
     },
     {
       "file": "src/components/HomePage/HowItWorks/HowItWorks.tsx",
@@ -2460,6 +2469,7 @@
       "inside": [
         "AboutHeroVideo",
         "CtaVideo",
+        "Heroii",
         "PlatformWhyVideo",
         "ProofStrip",
         "WhichOneVideo"
@@ -2517,6 +2527,7 @@
         "FinalCta",
         "FullReportForm",
         "Hero",
+        "Heroii",
         "HowIWork",
         "HowItWorks",
         "JournalPreview",
@@ -3686,6 +3697,7 @@
         "FeeCalculator",
         "Footer",
         "Hero",
+        "Heroii",
         "HowIWork",
         "HowItCompares",
         "HowItWorks",
@@ -3951,6 +3963,7 @@
         "Faq",
         "FinalCta",
         "Hero",
+        "Heroii",
         "HowIWork",
         "HowItWorks",
         "JournalHero",
@@ -4022,6 +4035,7 @@
         "FeeCalculator",
         "Footer",
         "Hero",
+        "Heroii",
         "HowIWork",
         "HowItCompares",
         "HowItWorks",
