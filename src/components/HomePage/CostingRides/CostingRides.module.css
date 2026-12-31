@@ -84,8 +84,9 @@
 }
 
 .title {
-  color: var(--white);
+  color: var(--accent3);
   margin-bottom: 9rem;
+  width: 90%;
 }
 
 .tag {

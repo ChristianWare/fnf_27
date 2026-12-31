@@ -1,33 +1,14 @@
 "use client";
 
-// The problem, under the home hero: what taking bookings by call and DM
-// costs an owner who drives, as three cards on a plain white card. The
-// cards are laid out like the ones in WhatItFinds, in solid dark gray
-// where those are frosted glass over a picture.
-//
-// It moves the way WhatItFinds does on the home page. On wide screens the
-// heading scrolls away, then the section pins for a few screens of
-// scrolling: each card rises from the bottom and stops in the middle,
-// stacking on the one before it. Once all three are stacked, they slide
-// apart into a row, and then the page carries on.
-//
-// At 968px and below, or with motion turned off, the cards sit under the
-// heading with no pinning.
-
 import { useEffect, useRef } from "react";
 import styles from "./CostingRides.module.css";
 import EyeBrow from "@/components/shared/EyeBrow/EyeBrow";
 
-// How the pinned section plays out, in screen heights of scrolling.
 const ENTER = 0.55; // each card rising into place
 const SPREAD = 0.6; // the stack sliding apart into a row
 const HOLD = 0.25; // a short pause with the row in place
-// The first card starts rising while the heading is still scrolling away,
-// half a screen before the stage pins, so there's no empty screen between.
 const LEAD = 0.5;
 
-// Each card: the title and the two sentences are the page copy. The tag
-// and the short list along the bottom restate those sentences.
 const costs = [
   {
     id: 1,

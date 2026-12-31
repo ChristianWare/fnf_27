@@ -102,35 +102,35 @@ h1,
 
 h2,
 .h2 {
-  font-size: 6rem;
+  font-size: 5rem;
   line-height: 1.1;
   letter-spacing: -1.2px;
 }
 
 h3,
 .h3 {
-  font-size: 4rem;
+  font-size: 3.5rem;
   line-height: 1.1;
   letter-spacing: -0.8px;
 }
 
 h4,
 .h4 {
-  font-size: 3.4rem;
+  font-size: 3rem;
   line-height: 1.1;
   letter-spacing: -0.3px;
 }
 
 h5,
 .h5 {
-  font-size: 2.6rem;
+  font-size: 2.5rem;
   line-height: 1.2;
   letter-spacing: -0.5px;
 }
 
 h6,
 .h6 {
-  font-size: 2.2rem;
+  font-size: 2rem;
   line-height: 1.2;
   letter-spacing: 0;
   font-family: var(--CreatoDisplayExtraBold);
@@ -248,28 +248,28 @@ textarea:focus {
 
   h3,
   .h3 {
-    font-size: 3.6rem;
+    font-size: 3.2rem;
     line-height: 1.1;
     letter-spacing: -0.6px;
   }
 
   h4,
   .h4 {
-    font-size: 3rem;
+    font-size: 2.8rem;
     line-height: 1.1;
     letter-spacing: -0.2px;
   }
 
   h5,
   .h5 {
-    font-size: 2.4rem;
+    font-size: 2rem;
     line-height: 1.2;
     letter-spacing: -0.5px;
   }
 
   h6,
   .h6 {
-    font-size: 2.2rem;
+    font-size: 1.8rem;
     line-height: 1.2;
     letter-spacing: 0;
   }
@@ -298,28 +298,28 @@ textarea:focus {
 
   h3,
   .h3 {
-    font-size: 3.4rem;
+    font-size: 3rem;
     line-height: 1.1;
     letter-spacing: -0.3px;
   }
 
   h4,
   .h4 {
-    font-size: 3rem;
+    font-size: 2.8rem;
     line-height: 1.1;
-    letter-spacing: -0.3px;
+    letter-spacing: -0.2px;
   }
 
   h5,
   .h5 {
-    font-size: 2.4rem;
+    font-size: 2rem;
     line-height: 1.2;
-    letter-spacing: -0.2px;
+    letter-spacing: -0.5px;
   }
 
   h6,
   .h6 {
-    font-size: 2.2rem;
+    font-size: 1.8rem;
     line-height: 1.2;
     letter-spacing: 0;
   }
@@ -339,28 +339,28 @@ textarea:focus {
 
   h3,
   .h3 {
-    font-size: 32px;
+    font-size: 29px;
     line-height: 1.1;
     letter-spacing: -0.3px;
   }
 
   h4,
   .h4 {
-    font-size: 28px;
+    font-size: 27px;
     line-height: 1.1;
     letter-spacing: -0.3px;
   }
 
   h5,
   .h5 {
-    font-size: 24px;
+    font-size: 19px;
     line-height: 1.2;
     letter-spacing: -0.2px;
   }
 
   h6,
   .h6 {
-    font-size: 22px;
+    font-size: 17px;
     line-height: 1.2;
     letter-spacing: 0;
   }
@@ -376,6 +376,7 @@ textarea:focus {
   h1 {
     font-family: var(--CreatoDisplayExtraBold);
     text-transform: uppercase;
+    font-size: 3.7rem;
   }
 
   h2,
@@ -391,28 +392,28 @@ textarea:focus {
   .h3 {
     text-transform: uppercase;
     font-family: var(--CreatoDisplayExtraBold);
-    font-size: 30px;
+    font-size: 28px;
     line-height: 1.1;
     letter-spacing: -0.6px;
   }
 
   h4,
   .h4 {
-    font-size: 28px;
+    font-size: 26px;
     line-height: 1.1;
     letter-spacing: -0.3px;
   }
 
   h5,
   .h5 {
-    font-size: 24px;
+    font-size: 18px;
     line-height: 1.2;
     letter-spacing: -0.2px;
   }
 
   h6,
   .h6 {
-    font-size: 20px;
+    font-size: 16px;
     line-height: 1.2;
     letter-spacing: 0;
     font-family: var(--CreatoDisplayExtraBold);
