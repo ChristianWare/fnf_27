@@ -45,48 +45,87 @@
   max-width: calc(var(--card-w) * 3 + var(--gap) * 2);
 }
 
-/* One cost: a light gray card, solid so it hides the one under it while
-   they're stacked. The number sits at the top, the words at the bottom.
-   The width comes from --card-w on the stage, so the slide distance in
-   the pinned layout always matches it. */
+/* One cost, laid out like a WhatItFinds card: the number and title at
+   the top, the tag and the words lower down, and the list in a lighter
+   band along the bottom. Those cards are frosted glass over a picture;
+   here there's no picture, so the same tint sits on solid black, which
+   also hides the card under it while they're stacked. The width comes
+   from --card-w on the stage, so the slide distance in the pinned layout
+   always matches it. */
 .card {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
   justify-content: space-between;
   gap: 6rem;
   width: 100%;
-  min-height: 440px;
-  padding: 3rem;
+  min-height: 580px;
   overflow: hidden;
-  border: 1px solid var(--light2);
   border-radius: 1.6rem;
-  background-color: var(--light);
+  background: linear-gradient(#ffffff26, #ffffff26) var(--black);
+  color: var(--white);
+}
+
+.cardTop {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.6rem;
+  padding: 3rem;
 }
 
 .number {
   padding: 12px 14px;
   border-radius: 50px;
-  background-color: var(--black);
+  background-color: rgb(255 255 255 / 18%);
   font-family: var(--IBMPlex);
   font-size: 14px;
   line-height: 1;
   color: var(--white);
 }
 
-.cardText {
-  display: flex;
-  flex-direction: column;
-  gap: 1.6rem;
+.title {
+  color: var(--white);
+  margin-bottom: 9rem;
 }
 
-.title {
-  color: var(--black);
+.tag {
+  font-family: var(--IBMPlex);
+  font-size: 14px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--white);
 }
 
 .desc {
-  color: var(--text);
+  margin-top: 1rem;
+  color: rgb(255 255 255 / 80%);
   font-size: 1.8rem;
+}
+
+/* The list, two to a row, in the lighter band. */
+.items {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem 1.6rem;
+  padding: 1.8rem 2.2rem;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--white);
+}
+
+/* The plus sign in place of the dot. */
+.item::before {
+  content: "+";
+  flex: none;
+  color: rgb(255 255 255 / 60%);
 }
 
 /* ── The pinned layout. The component turns it on (data-pinned) on wide
@@ -171,13 +210,16 @@
     max-width: none;
   }
 
-  .card {
-    min-height: 340px;
-  }
-
   .card:nth-child(3) {
     grid-column: 1 / -1;
-    min-height: 0;
+  }
+
+  .items {
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+  .title {
+    margin-bottom: 5rem;
   }
 }
 
@@ -200,9 +242,7 @@
   }
 
   .card {
-    min-height: 0;
-    gap: 4rem;
-    padding: 2.4rem;
+    min-height: 400px;
   }
 }
 

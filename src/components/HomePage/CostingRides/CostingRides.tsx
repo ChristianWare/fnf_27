@@ -1,7 +1,9 @@
 "use client";
 
 // The problem, under the home hero: what taking bookings by call and DM
-// costs an owner who drives, as three cards on a plain white card.
+// costs an owner who drives, as three cards on a plain white card. The
+// cards are laid out like the ones in WhatItFinds, in solid dark gray
+// where those are frosted glass over a picture.
 //
 // It moves the way WhatItFinds does on the home page. On wide screens the
 // heading scrolls away, then the section pins for a few screens of
@@ -24,21 +26,39 @@ const HOLD = 0.25; // a short pause with the row in place
 // half a screen before the stage pins, so there's no empty screen between.
 const LEAD = 0.5;
 
+// Each card: the title and the two sentences are the page copy. The tag
+// and the short list along the bottom restate those sentences.
 const costs = [
   {
     id: 1,
     title: "You miss calls while you drive.",
+    tag: "While you drive",
     desc: "You can't pick up with a client in the back seat. The rider who can't reach you books someone else.",
+    items: [
+      "A client in the back seat",
+      "The phone rings out",
+      "The rider can't reach you",
+      "They book someone else",
+    ],
   },
   {
     id: 2,
     title: "Every quote is a conversation.",
+    tag: "Ten messages for one ride",
     desc: "“How much to the airport?” at 11pm. Then the pickup time, the vehicle and how to pay. That's ten messages for one ride.",
+    items: ["The price", "The pickup time", "The vehicle", "How to pay"],
   },
   {
     id: 3,
     title: "No deposit, no commitment.",
+    tag: "Held by a text",
     desc: "A ride held by a text is easy to skip. When it isn't skipped, you're still chasing the payment afterward.",
+    items: [
+      "No deposit down",
+      "Easy to skip",
+      "No-shows",
+      "Chasing the payment after",
+    ],
   },
 ];
 
@@ -179,13 +199,21 @@ export default function CostingRides() {
         <ol className={styles.cards}>
           {costs.map((cost) => (
             <li className={styles.card} key={cost.id}>
-              <span className={styles.number} aria-hidden='true'>
-                0{cost.id}
-              </span>
-              <div className={styles.cardText}>
+              <div className={styles.cardTop}>
+                <span className={styles.number} aria-hidden='true'>
+                  0{cost.id}
+                </span>
                 <h3 className={`${styles.title} h5`}>{cost.title}</h3>
+                <span className={styles.tag}>{cost.tag}</span>
                 <p className={styles.desc}>{cost.desc}</p>
               </div>
+              <ul className={styles.items}>
+                {cost.items.map((item) => (
+                  <li className={styles.item} key={item}>
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </li>
           ))}
         </ol>
