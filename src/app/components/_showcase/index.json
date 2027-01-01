@@ -2039,7 +2039,7 @@
       "folder": "HomePage",
       "name": "ThreeSteps",
       "parts": [],
-      "client": true,
+      "client": false,
       "usedOn": [
         "/"
       ],
@@ -2869,7 +2869,6 @@
         "Problems",
         "Process",
         "ServicesHero",
-        "ThreeSteps",
         "WhatItDoes",
         "WhatWeDo",
         "WhoDoesWhat"
@@ -3352,7 +3351,8 @@
       "inside": [
         "OneLink",
         "ProfileMock",
-        "ShareArticle"
+        "ShareArticle",
+        "ThreeSteps"
       ]
     },
     {
@@ -3444,7 +3444,8 @@
         "/services/websites"
       ],
       "inside": [
-        "PageMap"
+        "PageMap",
+        "ThreeSteps"
       ]
     },
     {
@@ -3540,7 +3541,8 @@
         "BookingFeatures",
         "FeatureMarquee",
         "OneLink",
-        "PlanDetails"
+        "PlanDetails",
+        "ThreeSteps"
       ]
     },
     {
@@ -3633,7 +3635,8 @@
         "/services/websites"
       ],
       "inside": [
-        "PageMap"
+        "PageMap",
+        "ThreeSteps"
       ]
     },
     {
@@ -3796,7 +3799,6 @@
         "ProofBand",
         "ServicesHero",
         "TemplateVsCustom",
-        "ThreeSteps",
         "TrafficTimeline",
         "UserTour",
         "WebsitesCaseStudy",
@@ -4171,8 +4173,7 @@
       ],
       "inside": [
         "LimoSeo",
-        "Problems",
-        "ThreeSteps"
+        "Problems"
       ]
     },
     {

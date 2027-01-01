@@ -1,161 +1,153 @@
-"use client";
+// How it works, in three steps, laid out like PageMap: the eyebrow, a big
+// number and the intro on the left; the heading on the right, over the
+// steps drawn as a line running down from a pill, with a branch to each
+// one. The dark row at the end is what the steps add up to.
 
-// How it works, in three steps. Built like Problems (the services
-// section): the heading and a list of the steps stay on the left while the
-// cards scroll by on the right, and the list marks the card that's in
-// view. Clicking a step in the list scrolls to its card.
-//
-// The photos are stand-ins from public/images until there are screenshots
-// of the real steps.
-
-import { useEffect, useRef, useState } from "react";
-import LayoutWrapper from "@/components/shared/LayoutWrapper";
+import type { ComponentType, SVGProps } from "react";
 import styles from "./ThreeSteps.module.css";
 import Button from "@/components/shared/Button/Button";
-import Arrow from "@/components/shared/icons/Arrow/Arrow";
-import SlideInImage from "@/components/shared/SlideInImage/SlideInImage";
-import Reveal from "@/components/shared/Reveal/Reveal";
 import PulseEyeBrow from "@/components/shared/PulseEyeBrow/PulseEyeBrow";
+import Reveal from "@/components/shared/Reveal/Reveal";
+import LinkIcon from "@/components/shared/icons/LinkIcon/LinkIcon";
+import MouseIcon from "@/components/shared/icons/MouseIcon/MouseIcon";
+import Payment from "@/components/shared/icons/Payment/Payment";
+import Speedometer from "@/components/shared/icons/Speedometer/Speedometer";
 import { CALENDAR } from "@/lib/dashboard/plans";
-import ImgVehicles from "../../../../public/images/benz.jpg";
-import ImgPayments from "../../../../public/images/takePayments.jpg";
-import ImgLink from "../../../../public/images/website.jpg";
 
-const data = [
+type Step = {
+  id: number;
+  name: string;
+  desc: string;
+  Icon: ComponentType<SVGProps<SVGSVGElement>>;
+};
+
+const steps: Step[] = [
   {
     id: 1,
-    title: "Add your vehicles and rates",
-    label: "Step 1",
-    bullets: [
-      "Enter what you drive and what you charge",
-      "Riders see your price before they book",
-    ],
-    src: ImgVehicles,
+    name: "Add your vehicles and rates",
+    desc: "Enter what you drive and what you charge. Riders see your price before they book.",
+    Icon: Speedometer,
   },
   {
     id: 2,
-    title: "Connect Stripe",
-    label: "Step 2",
-    bullets: [
-      "Log in to Stripe, or open an account if you don't have one",
-      "Card payments go straight to you",
-    ],
-    src: ImgPayments,
+    name: "Connect Stripe",
+    desc: "Log in to Stripe, or open an account if you don't have one. Card payments go straight to you.",
+    Icon: Payment,
   },
   {
     id: 3,
-    title: "Share your link",
-    label: "Step 3",
-    bullets: [
-      "Put it in your Instagram bio, on your Facebook page and on your Google profile",
-      "Have a website already? Paste one line of code and riders book right on your site",
-    ],
-    src: ImgLink,
+    name: "Share your link",
+    desc: "Put it in your Instagram bio, on your Facebook page and on your Google profile.",
+    Icon: LinkIcon,
   },
 ];
 
 export default function ThreeSteps() {
-  const listRef = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(data[0].id);
-
-  // The card crossing the middle of the screen is the active one.
-  useEffect(() => {
-    const list = listRef.current;
-    if (!list) return;
-    const cards = Array.from(list.querySelectorAll<HTMLElement>("[data-id]"));
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          setActive(Number((entry.target as HTMLElement).dataset.id));
-        });
-      },
-      // A thin band just above the middle of the screen.
-      { rootMargin: "-40% 0px -55% 0px" },
-    );
-    cards.forEach((card) => observer.observe(card));
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section className={styles.container}>
+    <section
+      id='three-steps'
+      className={styles.container}
+      aria-labelledby='three-steps-heading'
+    >
       <Reveal />
-      <LayoutWrapper>
-        <div className={styles.content}>
-          {/* Stays put while the cards scroll past it. */}
-          <div className={styles.left}>
-            <div className={styles.intro}>
-              <PulseEyeBrow text='How it works' />
-              <h2
-                className={styles.heading}
-                data-reveal
-                data-reveal-style='fade'
-              >
-                Three Steps, and You Do Them Yourself
-              </h2>
-            </div>
+      <div className={styles.content}>
+        <div className={styles.eyebrow}>
+          <PulseEyeBrow text='How it works' />
+        </div>
 
-            <nav className={styles.nav} aria-label='Steps' data-reveal>
-              <ul className={styles.navList}>
-                {data.map((x) => (
-                  <li key={x.id}>
-                    <a
-                      href={`#step-${x.id}`}
-                      className={`${styles.navLink} ${
-                        x.id === active ? styles.navLinkActive : ""
-                      }`}
-                      aria-current={x.id === active ? "true" : undefined}
-                    >
-                      {x.title}
-                      <Arrow className={styles.navArrow} aria-hidden='true' />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
+        <h2
+          id='three-steps-heading'
+          className={styles.heading}
+          data-reveal
+          data-reveal-style='fade'
+        >
+          Three Steps, and You Do Them Yourself
+        </h2>
 
-          <div ref={listRef} className={styles.cards}>
-            {data.map((x) => (
-              <article
-                className={styles.row}
-                key={x.id}
-                id={`step-${x.id}`}
-                data-id={x.id}
-                data-reveal
-              >
-                <div className={styles.card}>
-                  <div className={styles.cardTop}>
-                    <h3 className={styles.title}>{x.title}</h3>
-                    <p className={styles.price}>{x.label}</p>
-                  </div>
-                  <ul className={styles.bullets}>
-                    {x.bullets.map((bullet) => (
-                      <li key={bullet}>{bullet}</li>
-                    ))}
-                  </ul>
-                  <div className={styles.btnContainer}>
-                    <Button
-                      href={CALENDAR}
-                      target='_blank'
-                      btnType='blackUnderline'
-                      text='Start free trial'
-                      arrow
-                    />
-                  </div>
-                </div>
-                <SlideInImage
-                  src={x.src}
-                  className={styles.imgContainer}
-                  sizes='(max-width: 768px) 100vw, (max-width: 1268px) 50vw, 32vw'
-                />
-              </article>
-            ))}
+        <div className={styles.stat} data-reveal>
+          <span className={styles.statNumber}>{steps.length}</span>
+          <span className={styles.statLabel}>
+            Steps from sign-up
+            <br />
+            to your booking link
+          </span>
+        </div>
+
+        <div className={styles.intro}>
+          <p className={styles.copy} data-reveal>
+            Add what you drive and what you charge, connect Stripe, and share
+            your link. No website needed.
+          </p>
+          <div data-reveal>
+            <Button
+              href={CALENDAR}
+              target='_blank'
+              btnType='black'
+              text='Start free trial'
+              arrow
+            />
           </div>
         </div>
-      </LayoutWrapper>
+
+        {/* The steps as a line down from the start, with a branch to each
+            one and the result in the dark row at the end. */}
+        <div className={styles.mapWrap}>
+          <div className={styles.map}>
+            <div className={styles.root} data-reveal>
+              <span className={styles.rootDot} aria-hidden='true' />
+              Start your free trial
+              <span className={styles.rootNote}>30 days free</span>
+            </div>
+
+            <ol className={styles.list}>
+              {steps.map(({ Icon, ...step }) => (
+                <li
+                  className={styles.row}
+                  key={step.id}
+                  id={`step-${step.id}`}
+                  data-reveal
+                >
+                  <span className={styles.joint} aria-hidden='true' />
+                  <span className={styles.iconTile} aria-hidden='true'>
+                    <Icon className={styles.icon} />
+                  </span>
+                  <span className={styles.rowText}>
+                    <span className={`${styles.rowName} h6`}>{step.name}</span>
+                    <span className={styles.rowDesc}>{step.desc}</span>
+                  </span>
+                  <span className={styles.count}>
+                    <span className={styles.countNumber}>0{step.id}</span>
+                    <span className={styles.countLabel}>Step</span>
+                  </span>
+                </li>
+              ))}
+
+              {/* Not a step: what the three of them add up to. */}
+              <li className={`${styles.row} ${styles.rowResult}`} data-reveal>
+                <span className={styles.joint} aria-hidden='true' />
+                <span className={styles.iconTile} aria-hidden='true'>
+                  <MouseIcon className={styles.icon} />
+                </span>
+                <span className={styles.rowText}>
+                  <span className={styles.rowName}>Riders book and pay</span>
+                  <span className={styles.rowDesc}>
+                    They open your link, see your price and pay by card
+                  </span>
+                </span>
+                <span className={styles.count}>
+                  <span className={styles.countNumber}>Live</span>
+                  <span className={styles.countLabel}>You&apos;re set</span>
+                </span>
+              </li>
+            </ol>
+          </div>
+
+          <p className={styles.note} data-reveal>
+            Have a website already? Paste one line of code and riders book right
+            on your site.
+          </p>
+        </div>
+      </div>
     </section>
   );
 }

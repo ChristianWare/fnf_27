@@ -90,7 +90,7 @@ export default function OneLink() {
                     arrow
                   />
                   <Button
-                    href='#step-1'
+                    href='#three-steps'
                     btnType='gray'
                     text='See the three steps'
                     arrow
