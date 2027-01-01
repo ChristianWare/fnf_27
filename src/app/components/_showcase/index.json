@@ -2178,6 +2178,17 @@
       "inside": []
     },
     {
+      "file": "src/components/HomePage/WebsitesStrip/WebsitesStrip.tsx",
+      "folder": "HomePage",
+      "name": "WebsitesStrip",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/"
+      ],
+      "inside": []
+    },
+    {
       "file": "src/components/HomePage/WhoDoesWhat/WhoDoesWhat.tsx",
       "folder": "HomePage",
       "name": "WhoDoesWhat",
@@ -2735,6 +2746,7 @@
         "TrafficTimeline",
         "WebsitesCaseStudy",
         "WebsitesHero",
+        "WebsitesStrip",
         "WhatItDoes",
         "WhatItFinds",
         "WhatWeDo",
@@ -2848,6 +2860,7 @@
         "UserTour",
         "WebsitesCaseStudy",
         "WebsitesPricing",
+        "WebsitesStrip",
         "WhatItDoes",
         "WhatItFinds",
         "WhatWeDont",
@@ -3942,6 +3955,7 @@
         "UserTour",
         "WebsitesCaseStudy",
         "WebsitesPricing",
+        "WebsitesStrip",
         "WhatItChecks",
         "WhatItDoes",
         "WhatWeDo",
@@ -4295,6 +4309,7 @@
         "WebsitesCaseStudy",
         "WebsitesHero",
         "WebsitesPricing",
+        "WebsitesStrip",
         "WhatItChecks",
         "WhatItDoes",
         "WhatWeDo",

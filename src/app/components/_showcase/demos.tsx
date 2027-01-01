@@ -39,6 +39,7 @@ import HomePage_FeatureMarquee from "@/components/HomePage/FeatureMarquee/Featur
 import HomePage_FinalCta from "@/components/HomePage/FinalCta/FinalCta";
 import HomePage_BookingPricing from "@/components/HomePage/BookingPricing/BookingPricing";
 import HomePage_CostingRides from "@/components/HomePage/CostingRides/CostingRides";
+import HomePage_WebsitesStrip from "@/components/HomePage/WebsitesStrip/WebsitesStrip";
 import HomePage_WhoItsFor from "@/components/HomePage/WhoItsFor/WhoItsFor";
 import HomePage_Hero from "@/components/HomePage/Hero/Hero";
 import HomePage_Heroii from "@/components/HomePage/Heroii/Heroii";
@@ -247,6 +248,9 @@ export const demos: Record<string, Demo> = {
   "HomePage/FinalCta/FinalCta.tsx": { draw: () => <HomePage_FinalCta /> },
   "HomePage/BookingPricing/BookingPricing.tsx": {
     draw: () => <HomePage_BookingPricing />,
+  },
+  "HomePage/WebsitesStrip/WebsitesStrip.tsx": {
+    draw: () => <HomePage_WebsitesStrip />,
   },
   "HomePage/WhoItsFor/WhoItsFor.tsx": { draw: () => <HomePage_WhoItsFor /> },
   "HomePage/CostingRides/CostingRides.tsx": {
