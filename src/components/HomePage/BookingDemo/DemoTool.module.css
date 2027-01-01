@@ -130,10 +130,45 @@
 }
 
 /* One step's worth of fields. */
+/* The box the steps sit in. While one step hands over to the next, the
+   component holds it at a set height and this eases it to the new one, so
+   whatever is under the tool slides instead of jumping. The padding and
+   matching negative margin leave room for focus rings at the edges. */
+.stage {
+  box-sizing: content-box;
+  margin: -0.8rem;
+  padding: 0.8rem;
+  overflow: hidden;
+  transition: height 0.5s cubic-bezier(0.22, 0.8, 0.26, 1);
+}
+
+/* The step on show, fading out before the next one comes in. */
+.stageInner.leaving {
+  opacity: 0;
+  transform: translateY(-0.8rem);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+  pointer-events: none;
+}
+
 .pane {
   display: flex;
   flex-direction: column;
   gap: 2.2rem;
+  animation: paneIn 0.5s cubic-bezier(0.22, 0.8, 0.26, 1) both;
+}
+
+@keyframes paneIn {
+  from {
+    opacity: 0;
+    transform: translateY(1.4rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .paneHead {
@@ -632,8 +667,13 @@ select.input {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .owner {
+  .owner,
+  .pane {
     animation: none;
+  }
+
+  .stage {
+    transition: none;
   }
 }
 

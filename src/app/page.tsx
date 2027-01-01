@@ -47,10 +47,10 @@ export default function Home() {
       <Nav />
       {/* <Hero /> */}
       <Heroii />
-      <CostingRides   />
       <OneLink />
       <ThreeSteps />
       <BookingDemo />
+      <CostingRides />
       <ProofStrip />
       <WhatWeDo />
       {/* <OnePrice /> */}

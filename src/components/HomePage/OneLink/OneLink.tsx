@@ -4,8 +4,6 @@ import OneLinkPin from "./OneLinkPin";
 import FeatureMarquee, {
   type MarqueeItem,
 } from "@/components/HomePage/FeatureMarquee/FeatureMarquee";
-import Button from "@/components/shared/Button/Button";
-import PulseEyeBrow from "@/components/shared/PulseEyeBrow/PulseEyeBrow";
 import Reveal from "@/components/shared/Reveal/Reveal";
 import Clock from "@/components/shared/icons/Clock/Clock";
 import Cursor from "@/components/shared/icons/Cursor/Cursor";
@@ -16,7 +14,6 @@ import Location from "@/components/shared/icons/Location/Location";
 import Mail from "@/components/shared/icons/Mail/Mail";
 import Money from "@/components/shared/icons/Money/Money";
 import Payment from "@/components/shared/icons/Payment/Payment";
-import { CALENDAR } from "@/lib/dashboard/plans";
 
 // Where the link can go.
 const places: MarqueeItem[] = [
@@ -64,7 +61,6 @@ export default function OneLink() {
           <OneLinkPin>
             <div className={styles.left}>
               <div className={styles.leftTop}>
-                <PulseEyeBrow text='The fix' />
                 <h2
                   className={styles.heading}
                   data-reveal
@@ -81,21 +77,6 @@ export default function OneLink() {
                 <p className={styles.next} data-reveal>
                   Setting it up takes three steps.
                 </p>
-                <div className={styles.btnContainer} data-reveal>
-                  <Button
-                    href={CALENDAR}
-                    target='_blank'
-                    btnType='blackUnderline'
-                    text='Start free trial'
-                    arrow
-                  />
-                  <Button
-                    href='#three-steps'
-                    btnType='gray'
-                    text='See the three steps'
-                    arrow
-                  />
-                </div>
               </div>
 
               <ul className={styles.facts} data-reveal>

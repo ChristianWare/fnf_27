@@ -68,15 +68,6 @@
   color: var(--black);
 }
 
-.btnContainer {
-  margin-top: 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  flex-wrap: wrap;
-  gap: 3rem;
-}
-
 .facts {
   list-style: none;
   width: 100%;
@@ -138,24 +129,6 @@
   .left {
     gap: 3rem;
     padding: 0;
-  }
-
-  /* The two buttons side by side: the underlined one takes what it needs
-     up to a limit, the gray one keeps its own width. */
-  .btnContainer {
-    flex-wrap: nowrap;
-    gap: 2rem;
-    margin-top: 0.5rem;
-  }
-
-  .btnContainer > a {
-    flex: none;
-    width: auto;
-  }
-
-  .btnContainer > a:first-child {
-    flex: 0 1 26rem;
-    min-width: 18rem;
   }
 
   .fact {

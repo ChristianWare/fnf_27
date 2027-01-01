@@ -9,36 +9,39 @@ const SPREAD = 0.6; // the stack sliding apart into a row
 const HOLD = 0.25; // a short pause with the row in place
 const LEAD = 0.5;
 
-const costs = [
+// What changes once the booking link is doing the answering. (This section
+// used to list the three problems; it now comes after the demo and lists
+// what the owner no longer has to deal with.)
+const wins = [
   {
     id: 1,
-    title: "You miss calls while you drive.",
-    tag: "While you drive",
-    desc: "You can't pick up with a client in the back seat. The rider who can't reach you books someone else.",
+    title: "No more missed calls while you drive.",
+    tag: "It answers for you",
+    desc: "Your booking link takes the ride while a client is in the back seat. Nobody has to reach you first.",
     items: [
       "A client in the back seat",
-      "The phone rings out",
-      "The rider can't reach you",
-      "They book someone else",
+      "A rider finds you",
+      "They book on your link",
+      "You keep driving",
     ],
   },
   {
     id: 2,
-    title: "Every quote is a conversation.",
-    tag: "Ten messages for one ride",
-    desc: "“How much to the airport?” at 11pm. Then the pickup time, the vehicle and how to pay. That's ten messages for one ride.",
+    title: "No more long conversations for a quote.",
+    tag: "The price is on the page",
+    desc: "Riders enter the trip and see your rate. “How much to the airport?” at 11pm gets answered without you.",
     items: ["The price", "The pickup time", "The vehicle", "How to pay"],
   },
   {
     id: 3,
-    title: "No deposit, no commitment.",
-    tag: "Held by a text",
-    desc: "A ride held by a text is easy to skip. When it isn't skipped, you're still chasing the payment afterward.",
+    title: "No more ghosted rides.",
+    tag: "A deposit at booking",
+    desc: "Riders put a deposit down when they book. A ride with money down is a lot harder to skip.",
     items: [
-      "No deposit down",
-      "Easy to skip",
-      "No-shows",
-      "Chasing the payment after",
+      "A deposit down",
+      "Paid to your own account",
+      "Harder to skip",
+      "No chasing the deposit",
     ],
   },
 ];
@@ -77,25 +80,25 @@ export default function CostingRides() {
       if (!pinned) return;
       const scrolled =
         -wrap.getBoundingClientRect().top - intro + screen * LEAD;
-      costs.forEach((cost, index) => {
+      wins.forEach((win, index) => {
         const start = screen * ENTER * index;
         const p = clamp((scrolled - start) / (screen * ENTER));
         // 1 is fully below the screen, 0 is in place.
-        setVar(`--y${cost.id}`, (1 - easeOut(p)).toFixed(4));
+        setVar(`--y${win.id}`, (1 - easeOut(p)).toFixed(4));
       });
-      const spreadStart = screen * ENTER * costs.length;
+      const spreadStart = screen * ENTER * wins.length;
       const spread = clamp((scrolled - spreadStart) / (screen * SPREAD));
       setVar("--spread", easeInOut(spread).toFixed(4));
 
       // A card fades out as the next one lands on it, so the stack reads as
       // one card, and comes back as the row slides apart.
-      costs.slice(0, -1).forEach((cost, index) => {
+      wins.slice(0, -1).forEach((win, index) => {
         const nextStart = screen * ENTER * (index + 1);
         const next = clamp((scrolled - nextStart) / (screen * ENTER));
         const remaining = 1 - easeOut(next); // the next card's --y
         const covered = clamp(remaining / 0.4);
         const back = clamp(spread * 3);
-        setVar(`--o${cost.id}`, Math.max(covered, back).toFixed(4));
+        setVar(`--o${win.id}`, Math.max(covered, back).toFixed(4));
       });
     };
 
@@ -111,7 +114,7 @@ export default function CostingRides() {
       screen = window.innerHeight;
       intro = introRef.current?.offsetHeight ?? 0;
       wrap.style.height = `${Math.round(
-        intro + screen * (1 - LEAD + ENTER * costs.length + SPREAD + HOLD),
+        intro + screen * (1 - LEAD + ENTER * wins.length + SPREAD + HOLD),
       )}px`;
       last.clear();
       update();
@@ -180,26 +183,26 @@ export default function CostingRides() {
       {/* The heading block comes first and scrolls away before the cards
           come up. */}
       <div ref={introRef} className={styles.top}>
-        <EyeBrow text='The problem' color='black' />
+        <EyeBrow text='Peace of mind' color='black' />
         <h2 id='costing-rides' className={styles.heading}>
-          &ldquo;Call or DM to Book&rdquo; Is Costing You Rides
+          Now You Can Just Focus on the Rides
         </h2>
       </div>
 
       <div className={styles.stage}>
         <ol className={styles.cards}>
-          {costs.map((cost) => (
-            <li className={styles.card} key={cost.id}>
+          {wins.map((win) => (
+            <li className={styles.card} key={win.id}>
               <div className={styles.cardTop}>
                 <span className={styles.number} aria-hidden='true'>
-                  0{cost.id}
+                  0{win.id}
                 </span>
-                <h3 className={`${styles.title} h5`}>{cost.title}</h3>
-                <span className={styles.tag}>{cost.tag}</span>
-                <p className={styles.desc}>{cost.desc}</p>
+                <h3 className={`${styles.title} h5`}>{win.title}</h3>
+                <span className={styles.tag}>{win.tag}</span>
+                <p className={styles.desc}>{win.desc}</p>
               </div>
               <ul className={styles.items}>
-                {cost.items.map((item) => (
+                {win.items.map((item) => (
                   <li className={styles.item} key={item}>
                     {item}
                   </li>
