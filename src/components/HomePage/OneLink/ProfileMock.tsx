@@ -13,7 +13,7 @@ import styles from "./ProfileMock.module.css";
 import { BookingLink, Logo } from "./MockBits";
 import Instagram from "@/components/shared/icons/Instagram/Instagram";
 
-const USER = "yourbusiness";
+const USER = "Your IG business Profile";
 const NAME = "Your Instagram Profile";
 const BIO = [
   "Private car service",
