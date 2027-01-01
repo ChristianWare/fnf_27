@@ -1758,6 +1758,19 @@
       "inside": []
     },
     {
+      "file": "src/components/HomePage/BookingDemo/DatePicker.tsx",
+      "folder": "HomePage",
+      "name": "DatePicker",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/"
+      ],
+      "inside": [
+        "DemoTool"
+      ]
+    },
+    {
       "file": "src/components/HomePage/BookingDemo/DemoTool.tsx",
       "folder": "HomePage",
       "name": "DemoTool",
@@ -3046,6 +3059,7 @@
       ],
       "inside": [
         "ContactDetails",
+        "DatePicker",
         "Pricing"
       ]
     },

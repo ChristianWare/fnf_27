@@ -233,6 +233,9 @@ export const demos: Record<string, Demo> = {
   "HomePage/BookingDemo/DemoTool.tsx": {
     note: "The booking demo inside BookingDemo. See it there.",
   },
+  "HomePage/BookingDemo/DatePicker.tsx": {
+    note: "The date field and calendar inside BookingDemo. See it there.",
+  },
   "HomePage/BookingFeatures/BookingFeatures.tsx": {
     draw: () => <HomePage_BookingFeatures />,
   },

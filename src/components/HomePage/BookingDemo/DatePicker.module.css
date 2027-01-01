@@ -1,0 +1,268 @@
+/* The date field and its calendar. The field itself sits inside one of the
+   demo tool's light boxes (.field), so the button is see-through and only
+   carries the words and the icon. */
+.picker {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  width: 100%;
+  min-width: 0;
+  padding: 1.6rem 1.8rem;
+  border-radius: 1.2rem;
+  background: transparent;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.3;
+  text-align: left;
+  color: var(--black);
+  cursor: pointer;
+}
+
+.trigger:focus {
+  outline: none;
+}
+
+.value {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.icon {
+  flex: none;
+  width: 1.8rem;
+  height: 1.8rem;
+  color: var(--text);
+  transition: color 0.2s ease;
+}
+
+.trigger:hover .icon,
+.trigger[aria-expanded="true"] .icon {
+  color: var(--black);
+}
+
+/* The calendar. It hangs under the row the date field is in (that row is
+   the positioned one, in DemoTool.module.css), so on a phone it can be as
+   wide as the form instead of as narrow as the date field. */
+.pop {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 0.8rem);
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  width: min(36rem, 100%);
+  padding: 1.8rem;
+  border: 1px solid var(--light2);
+  border-radius: 2rem;
+  background-color: var(--white);
+  box-shadow: 0 2.4rem 6rem -2.4rem rgb(13 13 14 / 35%);
+  transform-origin: top left;
+  /* The gap it keeps from the screen edge when it's scrolled into view. */
+  scroll-margin: 2rem;
+  animation: popIn 0.22s cubic-bezier(0.22, 0.8, 0.26, 1) both;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(-0.6rem) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding-left: 0.6rem;
+}
+
+.month {
+  font-family: var(--CreatoDisplayExtraBold);
+  font-size: 1.8rem;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.nav {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.navBtn {
+  display: grid;
+  place-items: center;
+  width: 3.8rem;
+  height: 3.8rem;
+  border-radius: 50%;
+  background-color: var(--light);
+  font-size: 1.6rem;
+  color: var(--black);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.navBtn:hover:not(:disabled) {
+  background-color: var(--light2);
+}
+
+.navBtn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.weekdays,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.2rem;
+}
+
+.weekdays {
+  font-family: var(--IBMPlex);
+  font-size: 12px;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.grid {
+  animation: monthIn 0.28s ease both;
+}
+
+@keyframes monthIn {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* One day. The blanks before the 1st and after the last day are empty
+   spans of the same size, so the rows line up. */
+.day,
+.grid > span {
+  aspect-ratio: 1;
+}
+
+.day {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: transparent;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--black);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.day:hover:not(:disabled):not(.dayOn) {
+  background-color: var(--light);
+}
+
+.day:disabled {
+  color: var(--light2);
+  cursor: default;
+}
+
+/* Today: the site's green. */
+.dayToday:not(:disabled) {
+  background-color: var(--accent3);
+}
+
+.dayToday:hover:not(:disabled):not(.dayOn) {
+  background-color: var(--accent3);
+}
+
+/* The chosen day. */
+.dayOn:not(:disabled) {
+  background-color: var(--black);
+  color: var(--white);
+}
+
+.day:focus {
+  outline: none;
+}
+
+.day:focus-visible,
+.navBtn:focus-visible,
+.quickBtn:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 2px;
+}
+
+.quick {
+  display: flex;
+  gap: 0.6rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--light2);
+}
+
+.quickBtn {
+  padding: 1rem 1.4rem;
+  border-radius: 99rem;
+  background-color: var(--light);
+  font-family: var(--IBMPlex);
+  font-size: 13px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--black);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.quickBtn:hover {
+  background-color: var(--light2);
+}
+
+.quickOn,
+.quickOn:hover {
+  background-color: var(--black);
+  color: var(--white);
+}
+
+@media screen and (max-width: 568px) {
+  .pop {
+    width: 100%;
+    padding: 1.4rem;
+  }
+
+  .trigger {
+    padding: 1.6rem 1.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop,
+  .grid {
+    animation: none;
+  }
+}

@@ -139,8 +139,13 @@
   box-sizing: content-box;
   margin: -0.8rem;
   padding: 0.8rem;
-  overflow: hidden;
   transition: height 0.5s cubic-bezier(0.22, 0.8, 0.26, 1);
+}
+
+/* It only clips while it's changing height. The rest of the time things
+   like the date field's calendar can hang out of it. */
+.stage[data-moving="true"] {
+  overflow: hidden;
 }
 
 /* The step on show, fading out before the next one comes in. */
@@ -197,6 +202,12 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.8rem;
+}
+
+/* The date and time row. The date field's calendar is placed against this
+   row, so it can be wider than the date field itself. */
+.when {
+  position: relative;
 }
 
 .label {

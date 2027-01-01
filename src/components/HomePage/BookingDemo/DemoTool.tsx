@@ -20,6 +20,7 @@ import {
 import styles from "./DemoTool.module.css";
 import Button from "@/components/shared/Button/Button";
 import { celebrate } from "@/lib/celebrate";
+import DatePicker from "./DatePicker";
 import {
   ADDONS,
   AIRPORTS,
@@ -127,6 +128,12 @@ function Counter({
   );
 }
 
+// Let the steps' box size itself again once a step change has finished.
+function release(stage: HTMLElement) {
+  stage.style.height = "";
+  delete stage.dataset.moving;
+}
+
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className={styles.row}>
@@ -194,7 +201,7 @@ export default function DemoTool() {
     window.clearTimeout(leaveTimer.current);
     window.clearTimeout(settleTimer.current);
     if (!stage || !inner || calm) {
-      if (stage) stage.style.height = "";
+      if (stage) release(stage);
       setLeaving(false);
       apply();
       backToTop();
@@ -202,6 +209,7 @@ export default function DemoTool() {
       return;
     }
     stage.style.height = `${inner.offsetHeight}px`;
+    stage.dataset.moving = "true";
     setLeaving(true);
     leaveTimer.current = window.setTimeout(() => {
       apply();
@@ -209,9 +217,7 @@ export default function DemoTool() {
       backToTop();
       after?.();
       // A backstop: the layout effect below normally takes this over.
-      settleTimer.current = window.setTimeout(() => {
-        stage.style.height = "";
-      }, SETTLE_MS);
+      settleTimer.current = window.setTimeout(() => release(stage), SETTLE_MS);
     }, LEAVE_MS);
   };
 
@@ -390,9 +396,7 @@ export default function DemoTool() {
     if (!stage || !inner || !stage.style.height) return;
     stage.style.height = `${inner.offsetHeight}px`;
     window.clearTimeout(settleTimer.current);
-    settleTimer.current = window.setTimeout(() => {
-      stage.style.height = "";
-    }, SETTLE_MS);
+    settleTimer.current = window.setTimeout(() => release(stage), SETTLE_MS);
   }, [onShow]);
 
   if (!mounted) {
@@ -503,15 +507,17 @@ export default function DemoTool() {
                   <span className={styles.label} id={`${ids}-when`}>
                     Pickup date &amp; time
                   </span>
-                  <div className={styles.pair} aria-labelledby={`${ids}-when`}>
+                  <div
+                    className={`${styles.pair} ${styles.when}`}
+                    aria-labelledby={`${ids}-when`}
+                  >
                     <div className={styles.field}>
-                      <input
-                        type='date'
-                        className={styles.input}
-                        aria-label='Pickup date'
+                      <DatePicker
+                        label='Pickup date'
                         value={date}
                         min={isoDay(0)}
-                        onChange={(e) => setDate(e.target.value)}
+                        max={isoDay(365)}
+                        onChange={setDate}
                       />
                     </div>
                     <div className={styles.field}>
