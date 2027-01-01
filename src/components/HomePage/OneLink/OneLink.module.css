@@ -1,0 +1,165 @@
+/* The same card and two columns as NierCaseStudy, copied here so each can
+   be adjusted without changing the other. */
+.container {
+  padding: 10rem 0rem;
+  background-color: var(--white);
+  margin: 0 0.5rem;
+  border-radius: 3rem;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 8rem;
+  width: 100%;
+}
+
+/* Left: the words at the top, the three answers pinned to the bottom. */
+.left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6rem;
+  padding: 3rem 0;
+}
+
+.leftTop {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 2rem;
+}
+
+.copy {
+  max-width: 560px;
+}
+
+/* The line that leads into the three steps, where Nier has its quote. */
+.next {
+  max-width: 560px;
+  padding-left: 2rem;
+  border-left: 2px solid var(--black);
+  font-size: 1.8rem;
+  line-height: 1.4;
+  color: var(--black);
+}
+
+.btnContainer {
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 3rem;
+}
+
+.facts {
+  list-style: none;
+  width: 100%;
+  border-bottom: 1px solid var(--light2);
+}
+
+/* Nier's facts are one line each. These carry a sentence under the line. */
+.fact {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  padding: 1.7rem 0;
+  border-top: 1px solid var(--light2);
+}
+
+.factIcon {
+  width: 2.2rem;
+  height: 2.2rem;
+  margin-top: 0.1rem;
+  flex: none;
+  color: var(--black);
+}
+
+.factWords {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.factTitle {
+  font-size: 2rem;
+  line-height: 1.2;
+  color: var(--black);
+}
+
+.factText {
+  font-size: 1.6rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+/* Right: the frame Nier's screenshot sits in, holding the profile. */
+.right {
+  width: 100%;
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 62rem;
+  border-radius: 2.5rem;
+  overflow: hidden;
+  background-color: var(--black);
+}
+
+@media screen and (max-width: 1268px) {
+  .content {
+    gap: 4rem;
+  }
+}
+
+@media screen and (max-width: 968px) {
+  .content {
+    grid-template-columns: repeat(1, 1fr);
+    gap: 5rem;
+  }
+
+  .left {
+    gap: 4rem;
+    padding: 0;
+  }
+
+  .facts {
+    max-width: 100%;
+  }
+
+  .panel {
+    min-height: 52rem;
+  }
+}
+
+/* Phones: the frame turns light and holds the profile as a phone screen. */
+@media screen and (max-width: 768px) {
+  .container {
+    padding: 7rem 0rem;
+  }
+
+  .panel {
+    min-height: 0;
+    justify-content: center;
+    padding: 3rem 2rem 0;
+    background-color: var(--light);
+  }
+}
+
+@media screen and (max-width: 568px) {
+  .container {
+    padding: 5rem 0rem;
+    border-radius: 2rem;
+  }
+
+  .panel {
+    padding: 2rem 1.2rem 0;
+    border-radius: 2rem;
+  }
+}

@@ -1803,7 +1803,9 @@
         "/services/websites",
         "/services/booking-software"
       ],
-      "inside": []
+      "inside": [
+        "OneLink"
+      ]
     },
     {
       "file": "src/components/HomePage/FinalCta/CtaVideo.tsx",
@@ -1945,6 +1947,30 @@
         "/"
       ],
       "inside": []
+    },
+    {
+      "file": "src/components/HomePage/OneLink/OneLink.tsx",
+      "folder": "HomePage",
+      "name": "OneLink",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/HomePage/OneLink/ProfileMock.tsx",
+      "folder": "HomePage",
+      "name": "ProfileMock",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/"
+      ],
+      "inside": [
+        "OneLink"
+      ]
     },
     {
       "file": "src/components/HomePage/OnePrice/OnePrice.tsx",
@@ -2560,6 +2586,7 @@
         "LiveDemos",
         "Nav",
         "NierCaseStudy",
+        "OneLink",
         "OnePrice",
         "PageMap",
         "PlanDetails",
@@ -2934,6 +2961,7 @@
       "parts": [],
       "client": false,
       "usedOn": [
+        "/",
         "/audit",
         "/contact",
         "/pricing",
@@ -2942,6 +2970,7 @@
       "inside": [
         "AuditTool",
         "ContactDetails",
+        "OneLink",
         "PlanDetails"
       ]
     },
@@ -3004,6 +3033,7 @@
       ],
       "inside": [
         "NierCaseStudy",
+        "OneLink",
         "WebsitesCaseStudy"
       ]
     },
@@ -3130,6 +3160,7 @@
       ],
       "inside": [
         "Footer",
+        "OneLink",
         "ShareArticle"
       ]
     },
@@ -3189,7 +3220,8 @@
         "/tools/booking-fee-calculator"
       ],
       "inside": [
-        "Footer"
+        "Footer",
+        "OneLink"
       ]
     },
     {
@@ -3313,10 +3345,13 @@
       "parts": [],
       "client": false,
       "usedOn": [
+        "/",
         "/compare/[slug]",
         "/journal/[slug]"
       ],
       "inside": [
+        "OneLink",
+        "ProfileMock",
         "ShareArticle"
       ]
     },
@@ -3345,6 +3380,7 @@
         "ContactDetails",
         "FeatureMarquee",
         "NierCaseStudy",
+        "OneLink",
         "PageMap",
         "WebsitesCaseStudy"
       ]
@@ -3370,12 +3406,14 @@
       "parts": [],
       "client": false,
       "usedOn": [
+        "/",
         "/contact",
         "/services/leads"
       ],
       "inside": [
         "ContactDetails",
-        "HowYouWorkIt"
+        "HowYouWorkIt",
+        "OneLink"
       ]
     },
     {
@@ -3385,11 +3423,13 @@
       "parts": [],
       "client": false,
       "usedOn": [
+        "/",
         "/audit",
         "/services/websites"
       ],
       "inside": [
         "AuditTool",
+        "OneLink",
         "PlanIncludes"
       ]
     },
@@ -3499,6 +3539,7 @@
       "inside": [
         "BookingFeatures",
         "FeatureMarquee",
+        "OneLink",
         "PlanDetails"
       ]
     },
@@ -3738,6 +3779,7 @@
         "MorePosts",
         "Nav",
         "NierCaseStudy",
+        "OneLink",
         "OnePrice",
         "PlanDetails",
         "PlatformFeatures",
@@ -3998,6 +4040,7 @@
         "LiveDemos",
         "MorePosts",
         "NierCaseStudy",
+        "OneLink",
         "OnePrice",
         "PageMap",
         "PlanDetails",
@@ -4079,6 +4122,7 @@
         "LiveDemos",
         "MorePosts",
         "NierCaseStudy",
+        "OneLink",
         "OnePrice",
         "PageMap",
         "PlanDetails",

@@ -22,6 +22,7 @@ import Faq from "@/components/HomePage/Faq/Faq";
 import FinalCta from "@/components/HomePage/FinalCta/FinalCta";
 import Footer from "@/components/shared/Footer/Footer";
 import Process from "@/components/AboutPage/Process/Process";
+import OneLink from "@/components/HomePage/OneLink/OneLink";
 import ThreeSteps from "@/components/HomePage/ThreeSteps/ThreeSteps";
 import WhatWeDo from "@/components/ServicesPage/WhatWeDo/WhatWeDo";
 import ComparePlans from "@/components/PricingPage/ComparePlans/ComparePlans";
@@ -46,6 +47,7 @@ export default function Home() {
       {/* <Hero /> */}
       <Heroii />
       <CostingRides   />
+      <OneLink />
       <ThreeSteps />
       <ProofStrip />
       <WhatWeDo />

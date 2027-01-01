@@ -43,6 +43,7 @@ import HomePage_HowItWorks from "@/components/HomePage/HowItWorks/HowItWorks";
 import HomePage_JournalPreview from "@/components/HomePage/JournalPreview/JournalPreview";
 import HomePage_LeadsTool from "@/components/HomePage/LeadsTool/LeadsTool";
 import HomePage_NierCaseStudy from "@/components/HomePage/NierCaseStudy/NierCaseStudy";
+import HomePage_OneLink from "@/components/HomePage/OneLink/OneLink";
 import HomePage_OnePrice from "@/components/HomePage/OnePrice/OnePrice";
 import HomePage_Pricing from "@/components/HomePage/Pricing/Pricing";
 import HomePage_Problems from "@/components/HomePage/Problems/Problems";
@@ -243,6 +244,10 @@ export const demos: Record<string, Demo> = {
   "HomePage/LeadsTool/LeadsTool.tsx": { draw: () => <HomePage_LeadsTool /> },
   "HomePage/NierCaseStudy/NierCaseStudy.tsx": {
     draw: () => <HomePage_NierCaseStudy />,
+  },
+  "HomePage/OneLink/OneLink.tsx": { draw: () => <HomePage_OneLink /> },
+  "HomePage/OneLink/ProfileMock.tsx": {
+    note: "The sample social profile inside OneLink. See it there.",
   },
   "HomePage/OnePrice/OnePrice.tsx": { draw: () => <HomePage_OnePrice /> },
   "HomePage/Pricing/Pricing.tsx": { draw: () => <HomePage_Pricing /> },
