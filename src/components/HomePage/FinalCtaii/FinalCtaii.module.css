@@ -1,0 +1,208 @@
+/* The same card as the hero (Heroii): inset from the edges, black, with
+   the video filling it. --open comes from Opening: 0 is the small window,
+   1 is the video filling the card. It's 1 until Opening says otherwise. */
+.container {
+  --open: 1;
+
+  position: relative;
+  margin: 0 0.5rem;
+  min-height: 760px;
+  padding: 12rem 0rem;
+  border-radius: 3rem;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--black);
+}
+
+/* The video (or the still, before it plays) fills the card, and is cut
+   down to a rounded window in the middle that opens out as --open goes
+   to 1. Only the cut-out moves; the video itself stays where it is. */
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  clip-path: inset(
+    calc((1 - var(--open)) * 24%) calc((1 - var(--open)) * 30%) round 3rem
+  );
+  will-change: clip-path;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* A dark wash so the white text reads clearly. It covers the whole card,
+   so the text is just as readable over the black around the window. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgb(13 13 14 / 52%);
+  pointer-events: none;
+}
+
+/* Everything in front of the video. */
+.inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  text-align: center;
+}
+
+.heading {
+  max-width: 1000px;
+  color: var(--white);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.copy {
+  max-width: 600px;
+  font-size: 2rem;
+  color: var(--white);
+  opacity: 0.9;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.btnContainer {
+  margin-top: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 3rem;
+}
+
+/* Three short reassurances under the buttons, as frosted pills. */
+.points {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 3rem;
+}
+
+.points li {
+  padding: 1rem 1.6rem;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 50px;
+  background-color: rgb(255 255 255 / 14%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--IBMPlex);
+  font-size: 14px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+/* The play/pause button, bottom right. Same as the hero's. */
+.toggle {
+  position: absolute;
+  right: 1.4rem;
+  bottom: 1.4rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 1rem;
+  background-color: rgb(255 255 255 / 25%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--white);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.toggle:hover {
+  background-color: rgb(255 255 255 / 40%);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+
+.toggle svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+@media screen and (max-width: 968px) {
+  .container {
+    min-height: 640px;
+    padding: 10rem 0rem;
+  }
+
+  .heading {
+    max-width: 640px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .container {
+    min-height: 580px;
+    padding: 8rem 0rem;
+  }
+
+  /* A narrower screen: the window starts wider, so it still reads as a
+     window. */
+  .media {
+    clip-path: inset(
+      calc((1 - var(--open)) * 26%) calc((1 - var(--open)) * 16%) round 2.4rem
+    );
+  }
+}
+
+@media screen and (max-width: 568px) {
+  .container {
+    min-height: 80vh;
+    padding: 7rem 0rem;
+    border-radius: 2rem;
+  }
+
+  .content {
+    gap: 1.5rem;
+  }
+
+  .copy {
+    font-size: 1.8rem;
+  }
+
+  .btnContainer {
+    display: grid;
+    width: 90%;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 2rem;
+  }
+
+  .points {
+    margin-top: 2rem;
+  }
+
+  .points li {
+    font-size: 12px;
+  }
+}

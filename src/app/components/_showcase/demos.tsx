@@ -37,6 +37,7 @@ import HomePage_BookingDemo from "@/components/HomePage/BookingDemo/BookingDemo"
 import HomePage_BookingFeatures from "@/components/HomePage/BookingFeatures/BookingFeatures";
 import HomePage_FeatureMarquee from "@/components/HomePage/FeatureMarquee/FeatureMarquee";
 import HomePage_FinalCta from "@/components/HomePage/FinalCta/FinalCta";
+import HomePage_FinalCtaii from "@/components/HomePage/FinalCtaii/FinalCtaii";
 import HomePage_BookingPricing from "@/components/HomePage/BookingPricing/BookingPricing";
 import HomePage_CostingRides from "@/components/HomePage/CostingRides/CostingRides";
 import HomePage_WebsitesStrip from "@/components/HomePage/WebsitesStrip/WebsitesStrip";
@@ -246,6 +247,12 @@ export const demos: Record<string, Demo> = {
     draw: () => <HomePage_FeatureMarquee />,
   },
   "HomePage/FinalCta/FinalCta.tsx": { draw: () => <HomePage_FinalCta /> },
+  "HomePage/FinalCtaii/FinalCtaii.tsx": {
+    draw: () => <HomePage_FinalCtaii />,
+  },
+  "HomePage/FinalCtaii/Opening.tsx": {
+    note: "Opens the video's window as FinalCtaii scrolls in. See it there.",
+  },
   "HomePage/BookingPricing/BookingPricing.tsx": {
     draw: () => <HomePage_BookingPricing />,
   },

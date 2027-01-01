@@ -1863,7 +1863,6 @@
       "parts": [],
       "client": false,
       "usedOn": [
-        "/",
         "/about",
         "/audit",
         "/journal",
@@ -1889,7 +1888,6 @@
       "parts": [],
       "client": false,
       "usedOn": [
-        "/",
         "/about",
         "/audit",
         "/journal",
@@ -1907,6 +1905,30 @@
       "inside": []
     },
     {
+      "file": "src/components/HomePage/FinalCtaii/FinalCtaii.tsx",
+      "folder": "HomePage",
+      "name": "FinalCtaii",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/HomePage/FinalCtaii/Opening.tsx",
+      "folder": "HomePage",
+      "name": "Opening",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/"
+      ],
+      "inside": [
+        "FinalCtaii"
+      ]
+    },
+    {
       "file": "src/components/HomePage/Hero/Hero.tsx",
       "folder": "HomePage",
       "name": "Hero",
@@ -1922,7 +1944,6 @@
       "parts": [],
       "client": true,
       "usedOn": [
-        "/",
         "/about",
         "/audit",
         "/journal",
@@ -1992,9 +2013,7 @@
       "name": "NierCaseStudy",
       "parts": [],
       "client": true,
-      "usedOn": [
-        "/"
-      ],
+      "usedOn": [],
       "inside": []
     },
     {
@@ -2111,7 +2130,6 @@
       "parts": [],
       "client": false,
       "usedOn": [
-        "/",
         "/pricing",
         "/services/leads",
         "/services/websites",
@@ -2130,9 +2148,7 @@
       "name": "Problems",
       "parts": [],
       "client": true,
-      "usedOn": [
-        "/"
-      ],
+      "usedOn": [],
       "inside": []
     },
     {
@@ -2141,9 +2157,7 @@
       "name": "ProofStrip",
       "parts": [],
       "client": false,
-      "usedOn": [
-        "/"
-      ],
+      "usedOn": [],
       "inside": []
     },
     {
@@ -2172,9 +2186,7 @@
       "name": "TrafficTimeline",
       "parts": [],
       "client": false,
-      "usedOn": [
-        "/"
-      ],
+      "usedOn": [],
       "inside": []
     },
     {
@@ -2194,9 +2206,7 @@
       "name": "WhoDoesWhat",
       "parts": [],
       "client": true,
-      "usedOn": [
-        "/"
-      ],
+      "usedOn": [],
       "inside": []
     },
     {
@@ -2374,7 +2384,6 @@
       "parts": [],
       "client": true,
       "usedOn": [
-        "/",
         "/services/leads"
       ],
       "inside": []
@@ -2595,9 +2604,7 @@
       "name": "WhatWeDo",
       "parts": [],
       "client": true,
-      "usedOn": [
-        "/"
-      ],
+      "usedOn": [],
       "inside": []
     },
     {
@@ -2660,6 +2667,7 @@
       "inside": [
         "AboutHeroVideo",
         "CtaVideo",
+        "FinalCtaii",
         "Heroii",
         "PlatformWhyVideo",
         "ProofStrip",
@@ -2718,6 +2726,7 @@
         "FeaturedPost",
         "FeeCalculator",
         "FinalCta",
+        "FinalCtaii",
         "FullReportForm",
         "Hero",
         "Heroii",
@@ -3074,7 +3083,6 @@
       "parts": [],
       "client": false,
       "usedOn": [
-        "/",
         "/services/websites"
       ],
       "inside": [
@@ -3215,7 +3223,6 @@
       "parts": [],
       "client": false,
       "usedOn": [
-        "/",
         "/pricing",
         "/services",
         "/services/leads",
@@ -3332,9 +3339,7 @@
       "name": "Hammer",
       "parts": [],
       "client": false,
-      "usedOn": [
-        "/"
-      ],
+      "usedOn": [],
       "inside": [
         "WhoDoesWhat"
       ]
@@ -3415,7 +3420,6 @@
       "parts": [],
       "client": false,
       "usedOn": [
-        "/",
         "/pricing",
         "/services",
         "/services/leads",
@@ -3764,7 +3768,6 @@
       "parts": [],
       "client": false,
       "usedOn": [
-        "/",
         "/services/websites"
       ],
       "inside": [
@@ -3796,7 +3799,6 @@
       "parts": [],
       "client": false,
       "usedOn": [
-        "/",
         "/about"
       ],
       "inside": [
@@ -3811,7 +3813,6 @@
       "parts": [],
       "client": false,
       "usedOn": [
-        "/",
         "/about",
         "/services/leads",
         "/services/websites"
@@ -3916,6 +3917,7 @@
         "Faq",
         "FeatureMarquee",
         "FeeCalculator",
+        "FinalCtaii",
         "Footer",
         "Hero",
         "Heroii",
@@ -4031,7 +4033,6 @@
       "parts": [],
       "client": false,
       "usedOn": [
-        "/",
         "/admin/team",
         "/admin/demos",
         "/admin/leads",
@@ -4188,6 +4189,7 @@
         "ContactHero",
         "Faq",
         "FinalCta",
+        "FinalCtaii",
         "Hero",
         "Heroii",
         "HowIWork",
@@ -4262,6 +4264,7 @@
         "ContactHero",
         "EachLead",
         "FeeCalculator",
+        "FinalCtaii",
         "Footer",
         "Hero",
         "Heroii",
@@ -4327,7 +4330,6 @@
       "parts": [],
       "client": true,
       "usedOn": [
-        "/",
         "/services/websites"
       ],
       "inside": [
@@ -4370,7 +4372,6 @@
       "parts": [],
       "client": false,
       "usedOn": [
-        "/",
         "/services/websites"
       ],
       "inside": []
@@ -4393,7 +4394,6 @@
       "parts": [],
       "client": false,
       "usedOn": [
-        "/",
         "/services/websites"
       ],
       "inside": []

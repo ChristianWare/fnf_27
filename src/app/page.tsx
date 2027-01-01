@@ -13,6 +13,7 @@ import BookingPricing from "@/components/HomePage/BookingPricing/BookingPricing"
 import WhoItsFor from "@/components/HomePage/WhoItsFor/WhoItsFor";
 import AuthorBio from "@/components/AboutPage/AuthorBio/AuthorBio";
 import WebsitesStrip from "@/components/HomePage/WebsitesStrip/WebsitesStrip";
+import FinalCtaii from "@/components/HomePage/FinalCtaii/FinalCtaii";
 
 export const metadata: Metadata = {
   title: {
@@ -40,6 +41,7 @@ export default function Home() {
       <JournalPreview />
       <Faq />
       {/* <FinalCta /> */}
+      <FinalCtaii />
       <Footer />
     </main>
   );
