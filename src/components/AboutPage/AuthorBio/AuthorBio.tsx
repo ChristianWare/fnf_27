@@ -1,6 +1,10 @@
 // Chris's author page: who writes the Journal and builds the platform.
 // The photo on the left, the bio, the facts and the ways to reach him on
 // the right. Posts link here from their byline.
+//
+// The home page shows it too (<AuthorBio home />), partway down the page:
+// there the name is a section heading instead of the page's main heading,
+// it fades in when it's scrolled to, and it has a section's usual spacing.
 
 import Image from "next/image";
 import LayoutWrapper from "@/components/shared/LayoutWrapper";
@@ -22,10 +26,12 @@ const facts = [
   },
 ];
 
-export default function AuthorBio() {
+export default function AuthorBio({ home = false }: { home?: boolean }) {
+  const Heading = home ? "h2" : "h1";
+
   return (
-    <section className={styles.container}>
-      <Reveal onLoad step={150} />
+    <section className={`${styles.container} ${home ? styles.home : ""}`}>
+      {home ? <Reveal /> : <Reveal onLoad step={150} />}
       <LayoutWrapper>
         <div className={styles.content}>
           <div className={styles.imgContainer} data-reveal>
@@ -33,21 +39,21 @@ export default function AuthorBio() {
               src={Me}
               alt='Chris Ware, founder of Fonts & Footers'
               fill
-              priority
+              priority={!home}
               sizes='(max-width: 968px) 100vw, 50vw'
               className={styles.img}
             />
           </div>
 
           <div className={styles.right}>
-            <EyeBrow text='Author' />
-            <h1
+            <EyeBrow text={home ? "Who built this" : "Author"} />
+            <Heading
               className={`${styles.heading} heading2`}
               data-reveal
               data-reveal-style='fade'
             >
               Chris Ware
-            </h1>
+            </Heading>
             <p className={styles.copy} data-reveal>
               I&apos;m the developer behind Fonts &amp; Footers, based in
               Phoenix. I build websites, booking and dispatch software and a

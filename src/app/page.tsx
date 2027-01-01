@@ -30,6 +30,9 @@ import BuildProcess from "@/components/WebsitesPage/BuildProcess/BuildProcess";
 import PageMap from "@/components/WebsitesPage/PageMap/PageMap";
 import BookingDemo from "@/components/HomePage/BookingDemo/BookingDemo";
 import CostingRides from "@/components/HomePage/CostingRides/CostingRides";
+import BookingPricing from "@/components/HomePage/BookingPricing/BookingPricing";
+import WhoItsFor from "@/components/HomePage/WhoItsFor/WhoItsFor";
+import AuthorBio from "@/components/AboutPage/AuthorBio/AuthorBio";
 
 export const metadata: Metadata = {
   title: {
@@ -50,6 +53,9 @@ export default function Home() {
       <OneLink />
       <ThreeSteps />
       <BookingDemo />
+      <BookingPricing />
+      <WhoItsFor />
+      <AuthorBio home />
       <CostingRides />
       <ProofStrip />
       <WhatWeDo />

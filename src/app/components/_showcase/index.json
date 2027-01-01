@@ -42,6 +42,7 @@
       "parts": [],
       "client": false,
       "usedOn": [
+        "/",
         "/about/chris-ware"
       ],
       "inside": []
@@ -1793,6 +1794,17 @@
       "inside": []
     },
     {
+      "file": "src/components/HomePage/BookingPricing/BookingPricing.tsx",
+      "folder": "HomePage",
+      "name": "BookingPricing",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/"
+      ],
+      "inside": []
+    },
+    {
       "file": "src/components/HomePage/CostingRides/CostingRides.tsx",
       "folder": "HomePage",
       "name": "CostingRides",
@@ -2171,6 +2183,17 @@
       "name": "WhoDoesWhat",
       "parts": [],
       "client": true,
+      "usedOn": [
+        "/"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/HomePage/WhoItsFor/WhoItsFor.tsx",
+      "folder": "HomePage",
+      "name": "WhoItsFor",
+      "parts": [],
+      "client": false,
       "usedOn": [
         "/"
       ],
@@ -2675,6 +2698,7 @@
         "AuditTool",
         "AuthorBio",
         "BookingHero",
+        "BookingPricing",
         "BuildProcess",
         "ContactHero",
         "CopyLink",
@@ -2715,6 +2739,7 @@
         "WhatItFinds",
         "WhatWeDo",
         "WhichOne",
+        "WhoItsFor",
         "WhyOneIndustry"
       ]
     },
@@ -2826,7 +2851,8 @@
         "WhatItDoes",
         "WhatItFinds",
         "WhatWeDont",
-        "WhoDoesWhat"
+        "WhoDoesWhat",
+        "WhoItsFor"
       ]
     },
     {
@@ -3058,6 +3084,7 @@
         "/services/booking-software"
       ],
       "inside": [
+        "BookingPricing",
         "ContactDetails",
         "DatePicker",
         "Pricing"
@@ -3868,6 +3895,7 @@
         "AuthorBio",
         "BookingDemo",
         "BookingFeatures",
+        "BookingPricing",
         "BuildProcess",
         "ComparePlans",
         "ContactDetails",
@@ -3920,6 +3948,7 @@
         "WhatWeDont",
         "WhichOne",
         "WhoDoesWhat",
+        "WhoItsFor",
         "WhyOneIndustry"
       ]
     },
@@ -4139,6 +4168,7 @@
         "AuditTool",
         "BookingDemo",
         "BookingHero",
+        "BookingPricing",
         "BuildProcess",
         "ComparePlans",
         "ContactHero",
@@ -4211,6 +4241,7 @@
         "BookingDemo",
         "BookingFeatures",
         "BookingHero",
+        "BookingPricing",
         "BuildProcess",
         "ComparePlans",
         "ContactDetails",
@@ -4270,6 +4301,7 @@
         "WhatWeDont",
         "WhichOne",
         "WhoDoesWhat",
+        "WhoItsFor",
         "WhyOneIndustry"
       ]
     },

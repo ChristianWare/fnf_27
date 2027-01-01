@@ -13,9 +13,14 @@
   width: 100%;
 }
 
+/* On the home page it's a section like any other, not the top of a page. */
+.home {
+  padding: 10rem 0rem;
+}
+
 .imgContainer {
   position: relative;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
   border-radius: 2rem;
   overflow: hidden;
   background-color: var(--light);
@@ -89,8 +94,8 @@
     gap: 4rem;
   }
 
-  .imgContainer {
-    aspect-ratio: 4 / 3;
+  .home {
+    padding: 7rem 0rem;
   }
 }
 
@@ -98,6 +103,10 @@
   .container {
     padding: 8rem 0rem 4rem;
     border-radius: 2rem;
+  }
+
+  .home {
+    padding: 5rem 0rem;
   }
 
   .fact {
