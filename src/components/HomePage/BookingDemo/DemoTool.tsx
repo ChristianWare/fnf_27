@@ -20,6 +20,7 @@ import {
 import styles from "./DemoTool.module.css";
 import Button from "@/components/shared/Button/Button";
 import { celebrate } from "@/lib/celebrate";
+import { useToast } from "@/components/Dashboard/Toast/Toast";
 import DatePicker from "./DatePicker";
 import {
   ADDONS,
@@ -145,6 +146,7 @@ function Row({ label, value }: { label: string; value: string }) {
 
 export default function DemoTool() {
   const ids = useId();
+  const toast = useToast();
   // The tool is drawn in the browser only: it opens on tomorrow's date,
   // and the server doesn't know what day it is where the visitor is.
   const mounted = useSyncExternalStore(
@@ -307,7 +309,14 @@ export default function DemoTool() {
     payTimer.current = window.setTimeout(() => {
       change(
         () => setPhase("booked"),
-        () => void celebrate(),
+        () => {
+          void celebrate();
+          // The same toast the dashboard uses, bottom right. It only shows
+          // where a ToastProvider is around the tool (BookingDemo has one).
+          toast("Sample ride booked!", {
+            detail: "This is a demo. Nothing was booked or charged.",
+          });
+        },
       );
     }, 1400);
   };

@@ -1083,6 +1083,7 @@
       "parts": [],
       "client": false,
       "usedOn": [
+        "/",
         "/admin",
         "/audit",
         "/contact",
@@ -1504,6 +1505,7 @@
       ],
       "client": true,
       "usedOn": [
+        "/",
         "/admin",
         "/audit",
         "/contact",
@@ -1553,10 +1555,12 @@
         "Assets",
         "AuditTool",
         "BlueprintFile",
+        "BookingDemo",
         "ClientBilling",
         "CompareUpload",
         "ContactHero",
         "CustomQuestions",
+        "DemoTool",
         "Files",
         "Invoices",
         "Lead",
