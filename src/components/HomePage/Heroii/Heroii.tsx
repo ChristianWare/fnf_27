@@ -31,7 +31,7 @@ export default function Heroii() {
           <div className={styles.content}>
             <PulseEyeBrow text='Black car & limo operators' color='green' />
             <h1 className={styles.heading} data-reveal data-reveal-style='fade'>
-              Turn your Facebook and Instagram into a booking machine.
+              Turn your Instagram and Facebook into a booking machine.
             </h1>
             <p className={styles.copy} data-reveal>
               Put one booking link in your profile. Riders tap it, see your
@@ -47,12 +47,7 @@ export default function Heroii() {
                 text='Start free trial'
                 arrow
               />
-              <Button
-                href='/contact'
-                btnType='grayNav'
-                text='See demo'
-                arrow
-              />
+              <Button href='/contact' btnType='grayNav' text='See demo' arrow />
             </div>
           </div>
         </LayoutWrapper>
