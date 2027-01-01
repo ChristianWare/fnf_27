@@ -115,7 +115,7 @@ export default function PageMock() {
         </div>
         <div className={styles.cover}>
           <span className={styles.coverLogo}>
-            <Logo size={10} />
+            <Logo size={8} />
           </span>
         </div>
         <div className={styles.tallInfo}>

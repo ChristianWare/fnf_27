@@ -246,8 +246,11 @@ export const demos: Record<string, Demo> = {
     draw: () => <HomePage_NierCaseStudy />,
   },
   "HomePage/OneLink/OneLink.tsx": { draw: () => <HomePage_OneLink /> },
+  "HomePage/OneLink/OneLinkPin.tsx": {
+    note: "Pins OneLink while its sample profiles change. See it there.",
+  },
   "HomePage/OneLink/ProfileCarousel.tsx": {
-    note: "The rotating sample profiles inside OneLink. See them there.",
+    note: "The sample profiles inside OneLink. See them there.",
   },
   "HomePage/OneLink/ProfileMock.tsx": {
     note: "The first sample profile inside OneLink. See it there.",

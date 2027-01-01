@@ -1,5 +1,5 @@
-/* Shared by the three sample profiles. Everything is light: white
-   surfaces, black text, gray placeholders. */
+/* Shared by the three sample profiles. The colors are the --m- values set
+   on the frame around them (ProfileCarousel), dark or light. */
 
 /* The booking link: a green pill where the business's link goes, with a
    ring pulsing out from it. */
@@ -28,12 +28,12 @@
 
 @keyframes linkPulse {
   0% {
-    box-shadow: 0 0 0 0 rgb(138 218 33 / 60%);
+    box-shadow: 0 0 0 0 rgb(var(--m-pulse) / 60%);
   }
 
   70%,
   100% {
-    box-shadow: 0 0 0 1.6rem rgb(138 218 33 / 0%);
+    box-shadow: 0 0 0 1.6rem rgb(var(--m-pulse) / 0%);
   }
 }
 
@@ -41,7 +41,7 @@
 @media (prefers-reduced-motion: reduce) {
   .link {
     animation: none;
-    box-shadow: 0 0 0 0.4rem rgb(138 218 33 / 30%);
+    box-shadow: 0 0 0 0.4rem rgb(var(--m-pulse) / 30%);
   }
 }
 
@@ -52,14 +52,14 @@
   width: var(--size);
   height: var(--size);
   border-radius: 50%;
-  border: 1px solid var(--light2);
-  background-color: var(--light);
+  border: 1px solid var(--m-line);
+  background-color: var(--m-fill);
   font-family: var(--IBMPlex);
   font-size: max(0.9rem, calc(var(--size) * 0.095));
   letter-spacing: -0.3px;
   text-transform: uppercase;
   text-align: center;
-  color: var(--text);
+  color: var(--m-muted);
 }
 
 .bar {
@@ -67,14 +67,14 @@
   max-width: 100%;
   height: 1rem;
   border-radius: 99rem;
-  background-color: var(--light2);
+  background-color: var(--m-fill2);
 }
 
 .stars {
   display: inline-flex;
   align-items: center;
   gap: 0.8rem;
-  color: var(--text);
+  color: var(--m-muted);
 }
 
 .starsSmall {
@@ -89,5 +89,5 @@
 
 .starRow {
   letter-spacing: 1px;
-  color: var(--textDarkiii);
+  color: var(--m-faint);
 }

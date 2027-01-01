@@ -1,28 +1,70 @@
-/* The rotating sample profiles: the buttons along the top, then a white
-   window holding whichever profile is showing. The window runs off the
-   bottom of the gray frame, like a screenshot cut short. */
+/* The sample profiles: a rounded frame with the three names along the
+   top, then a window holding whichever profile is showing. The window
+   runs off the bottom of the frame, like a screenshot cut short.
+
+   The colors of the frame, the names and all three profiles come from
+   the values below, so the whole thing turns dark or light in one place.
+   --m- values are used by the profiles, --c- values by the frame. */
 .carousel {
+  --m-bg: var(--black);
+  --m-ink: var(--white);
+  --m-muted: rgb(255 255 255 / 65%);
+  --m-faint: rgb(255 255 255 / 35%);
+  --m-line: rgb(255 255 255 / 12%);
+  --m-fill: rgb(255 255 255 / 9%);
+  --m-fill2: rgb(255 255 255 / 16%);
+  --m-page: #18181a;
+  --m-card: #232325;
+  --m-accent: var(--accent2);
+  --m-pulse: 209 255 147;
+
+  --c-frame: #2b2b2d;
+  --c-tabs: rgb(255 255 255 / 10%);
+  --c-tab: rgb(255 255 255 / 65%);
+  --c-tab-hover: var(--white);
+  --c-on: var(--white);
+  --c-on-ink: var(--black);
+
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 1.6rem;
+  padding: 2rem 2rem 0;
+  border-radius: 2.5rem;
+  overflow: hidden;
+  background-color: var(--c-frame);
 }
 
-.controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+.carousel[data-theme="light"] {
+  --m-bg: var(--white);
+  --m-ink: var(--black);
+  --m-muted: var(--text);
+  --m-faint: var(--textDarkiii);
+  --m-line: var(--light2);
+  --m-fill: var(--light);
+  --m-fill2: var(--light2);
+  --m-page: var(--light);
+  --m-card: var(--white);
+  --m-accent: var(--accent2Dark);
+  --m-pulse: 138 218 33;
+
+  --c-frame: var(--light);
+  --c-tabs: var(--white);
+  --c-tab: var(--text);
+  --c-tab-hover: var(--black);
+  --c-on: var(--black);
+  --c-on-ink: var(--white);
 }
 
-/* The three names in one white pill; the one showing is black. */
+/* The three names in one pill; the one showing stands out. */
 .tabs {
   display: inline-flex;
   gap: 0.4rem;
   padding: 0.4rem;
   border-radius: 99rem;
-  background-color: var(--white);
+  background-color: var(--c-tabs);
 }
 
 .tab {
@@ -35,7 +77,7 @@
   line-height: 1;
   letter-spacing: -0.5px;
   text-transform: uppercase;
-  color: var(--text);
+  color: var(--c-tab);
   cursor: pointer;
   transition:
     background-color 0.3s ease,
@@ -43,82 +85,48 @@
 }
 
 .tabOn {
-  background-color: var(--black);
-  color: var(--white);
+  background-color: var(--c-on);
+  color: var(--c-on-ink);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .tab:not(.tabOn):hover {
-    color: var(--black);
-  }
-
-  .toggle:hover {
-    background-color: var(--light2);
+    color: var(--c-tab-hover);
   }
 }
 
-.tab:focus-visible,
-.toggle:focus-visible {
-  outline: 2px solid var(--black);
+.tab:focus-visible {
+  outline: 2px solid var(--c-on);
   outline-offset: 2px;
 }
 
-/* A green line along the bottom of the black pill, filling up until the
-   next profile comes in. */
+/* A green line along the bottom of the pill that's showing. It fills as
+   the page scrolls through that profile (--fill, set by OneLinkPin). */
 .progress {
   position: absolute;
   left: 0;
   bottom: 0;
   width: 100%;
   height: 3px;
-  background-color: var(--accent3);
+  background-color: var(--accent3Dark);
+  transform: scaleX(var(--fill, 0));
   transform-origin: left;
-  animation: fill var(--every, 5s) linear forwards;
 }
 
-@keyframes fill {
-  from {
-    transform: scaleX(0);
-  }
-
-  to {
-    transform: scaleX(1);
-  }
-}
-
-/* Pause and play. */
-.toggle {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 3.8rem;
-  height: 3.8rem;
-  border-radius: 50%;
-  background-color: var(--white);
-  color: var(--black);
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.toggle svg {
-  width: 1.2rem;
-  height: 1.2rem;
-  fill: currentColor;
-}
-
-/* Bigger screens: the profiles sit on top of each other in the room the
-   frame has, so a tall one is cut off at the bottom and never makes the
-   section taller. */
+/* The profiles sit on top of each other in the room the frame has, so a
+   tall one is cut off at the bottom. */
 .slides {
   position: relative;
   flex: 1;
-  min-height: 48rem;
+  width: 100%;
+  min-height: 40rem;
 }
 
 .slide {
   position: absolute;
   inset: 0;
   display: flex;
+  justify-content: center;
   opacity: 0;
   visibility: hidden;
   transition:
@@ -137,10 +145,10 @@
   min-width: 0;
   display: flex;
   overflow: hidden;
-  border: 1px solid var(--light2);
+  border: 1px solid var(--m-line);
   border-bottom: 0;
   border-radius: 1.6rem 1.6rem 0 0;
-  background-color: var(--white);
+  background-color: var(--m-bg);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -150,50 +158,31 @@
   }
 }
 
-/* One column, with the profiles under the words: the frame has no column
-   beside it to match, so it gets enough room to show each link. */
-@media screen and (max-width: 968px) {
-  .slides {
-    min-height: 60rem;
-  }
-}
-
-/* Phones: the window becomes a phone screen, as tall as the tallest
-   profile, so nothing jumps when they change. */
+/* Phones: the window becomes a phone screen. */
 @media screen and (max-width: 768px) {
   .carousel {
     align-items: center;
+    padding: 2rem 1.6rem 0;
   }
 
-  .controls,
-  .slides {
-    width: 100%;
-    max-width: 40rem;
-  }
-
-  .slides {
-    display: grid;
-    min-height: 0;
-  }
-
-  .slide {
-    position: static;
-    grid-area: 1 / 1;
+  .tabs {
+    align-self: center;
   }
 
   .window {
+    max-width: 40rem;
     border-radius: 2.8rem 2.8rem 0 0;
   }
 }
 
 @media screen and (max-width: 568px) {
-  .tab {
-    padding: 0.9rem 1.1rem;
-    font-size: 12px;
+  .carousel {
+    padding: 1.6rem 1.2rem 0;
+    border-radius: 2rem;
   }
 
-  .toggle {
-    width: 3.4rem;
-    height: 3.4rem;
+  .tab {
+    padding: 0.9rem 1.3rem;
+    font-size: 12px;
   }
 }

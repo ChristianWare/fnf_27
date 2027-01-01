@@ -1993,6 +1993,19 @@
       "inside": []
     },
     {
+      "file": "src/components/HomePage/OneLink/OneLinkPin.tsx",
+      "folder": "HomePage",
+      "name": "OneLinkPin",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/"
+      ],
+      "inside": [
+        "OneLink"
+      ]
+    },
+    {
       "file": "src/components/HomePage/OneLink/PageMock.tsx",
       "folder": "HomePage",
       "name": "PageMock",
@@ -2010,12 +2023,12 @@
       "folder": "HomePage",
       "name": "ProfileCarousel",
       "parts": [],
-      "client": true,
+      "client": false,
       "usedOn": [
         "/"
       ],
       "inside": [
-        "OneLink"
+        "OneLinkPin"
       ]
     },
     {

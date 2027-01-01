@@ -1,6 +1,6 @@
 import LayoutWrapper from "@/components/shared/LayoutWrapper";
 import styles from "./OneLink.module.css";
-import ProfileCarousel from "./ProfileCarousel";
+import OneLinkPin from "./OneLinkPin";
 import FeatureMarquee, {
   type MarqueeItem,
 } from "@/components/HomePage/FeatureMarquee/FeatureMarquee";
@@ -61,7 +61,7 @@ export default function OneLink() {
       <section className={styles.container}>
         <Reveal />
         <LayoutWrapper>
-          <div className={styles.content}>
+          <OneLinkPin>
             <div className={styles.left}>
               <div className={styles.leftTop}>
                 <PulseEyeBrow text='The fix' />
@@ -110,13 +110,7 @@ export default function OneLink() {
                 ))}
               </ul>
             </div>
-
-            <div className={styles.right} data-reveal>
-              <div className={styles.panel}>
-                <ProfileCarousel />
-              </div>
-            </div>
-          </div>
+          </OneLinkPin>
         </LayoutWrapper>
       </section>
     </>

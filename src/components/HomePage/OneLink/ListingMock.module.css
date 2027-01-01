@@ -1,12 +1,12 @@
-/* A made-up search listing, drawn in CSS. Light: white, with black text
-   and gray bars where lines of text would be. */
+/* A made-up search listing, drawn in CSS. Its colors are the --m- values
+   set on the frame around it, dark or light. */
 .mock {
   container-type: inline-size;
   display: flex;
   width: 100%;
   height: 100%;
-  background-color: var(--white);
-  color: var(--black);
+  background-color: var(--m-bg);
+  color: var(--m-ink);
   font-family: var(--cdCopy);
   font-size: 1.4rem;
   line-height: 1.4;
@@ -24,7 +24,7 @@
   gap: 1.2rem;
   height: 4.4rem;
   padding: 0 1.8rem;
-  border: 1px solid var(--light2);
+  border: 1px solid var(--m-line);
   border-radius: 99rem;
   white-space: nowrap;
   box-shadow: 0 1px 6px rgb(13 13 14 / 8%);
@@ -35,11 +35,11 @@
   width: 1.8rem;
   height: 1.8rem;
   border-radius: 50%;
-  background-color: var(--light2);
+  background-color: var(--m-fill2);
 }
 
 .kind {
-  color: var(--text);
+  color: var(--m-muted);
 }
 
 /* ── The business's own panel ── */
@@ -85,7 +85,7 @@
 }
 
 .pills span {
-  background-color: var(--light);
+  background-color: var(--m-fill);
 }
 
 .chip {
@@ -93,8 +93,8 @@
 }
 
 .pills .pillOn {
-  background-color: var(--white);
-  box-shadow: inset 0 0 0 1px var(--black);
+  background-color: var(--m-bg);
+  box-shadow: inset 0 0 0 1px var(--m-ink);
 }
 
 .photos {
@@ -106,11 +106,11 @@
 .photos span {
   height: 13rem;
   border-radius: 0.8rem;
-  background-color: var(--light);
+  background-color: var(--m-fill);
 }
 
 .photos span:last-child {
-  background-color: var(--light2);
+  background-color: var(--m-fill2);
 }
 
 /* The booking link first, where a website button goes, then the rest. */
@@ -123,7 +123,7 @@
 }
 
 .chip {
-  border: 1px solid var(--light2);
+  border: 1px solid var(--m-line);
 }
 
 .row {
@@ -131,7 +131,7 @@
   align-items: center;
   gap: 1.4rem;
   padding-top: 1.4rem;
-  border-top: 1px solid var(--light2);
+  border-top: 1px solid var(--m-line);
 }
 
 .rowIcon {
@@ -139,7 +139,7 @@
   width: 3.4rem;
   height: 3.4rem;
   border-radius: 0.8rem;
-  background-color: var(--light);
+  background-color: var(--m-fill);
 }
 
 /* ── The wide layout ── */
@@ -163,7 +163,7 @@
   width: 8rem;
   height: 2.6rem;
   border-radius: 99rem;
-  background-color: var(--light2);
+  background-color: var(--m-fill2);
 }
 
 .top .search {
@@ -176,15 +176,15 @@
   height: 3.2rem;
   margin-left: auto;
   border-radius: 50%;
-  background-color: var(--light2);
+  background-color: var(--m-fill2);
 }
 
 .filters {
   display: flex;
   gap: 2.4rem;
   padding: 0 2.4rem;
-  border-bottom: 1px solid var(--light2);
-  color: var(--text);
+  border-bottom: 1px solid var(--m-line);
+  color: var(--m-muted);
 }
 
 .filters span {
@@ -193,9 +193,9 @@
 }
 
 .filters .filterOn {
-  border-bottom-color: var(--black);
+  border-bottom-color: var(--m-ink);
   font-family: var(--CreatoDisplayBold);
-  color: var(--black);
+  color: var(--m-ink);
 }
 
 .body {
@@ -215,7 +215,7 @@
   flex-direction: column;
   gap: 0.9rem;
   padding: 1.6rem 1.2rem;
-  border-bottom: 1px solid var(--light2);
+  border-bottom: 1px solid var(--m-line);
   font-size: 1.3rem;
 }
 
@@ -223,7 +223,7 @@
   gap: 0.3rem;
   border-radius: 1rem;
   border-bottom-color: transparent;
-  background-color: var(--light);
+  background-color: var(--m-fill);
 }
 
 .resultName {
@@ -234,7 +234,7 @@
 
 .wide .panel {
   margin: 1rem 0 0 1.2rem;
-  border: 1px solid var(--light2);
+  border: 1px solid var(--m-line);
   border-bottom: 0;
   border-radius: 1.6rem 1.6rem 0 0;
 }
@@ -244,10 +244,10 @@
   position: relative;
   margin: 1rem 0 0 1.2rem;
   border-radius: 1.6rem 0 0 0;
-  background-color: var(--light);
+  background-color: var(--m-fill);
   background-image:
-    linear-gradient(var(--light2) 1px, transparent 1px),
-    linear-gradient(90deg, var(--light2) 1px, transparent 1px);
+    linear-gradient(var(--m-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--m-line) 1px, transparent 1px);
   background-size: 4.8rem 4.8rem;
 }
 
@@ -255,9 +255,9 @@
   position: absolute;
   width: 1.4rem;
   height: 1.4rem;
-  border: 3px solid var(--white);
+  border: 3px solid var(--m-bg);
   border-radius: 50%;
-  background-color: var(--black);
+  background-color: var(--m-ink);
   box-shadow: 0 1px 4px rgb(13 13 14 / 25%);
 }
 
