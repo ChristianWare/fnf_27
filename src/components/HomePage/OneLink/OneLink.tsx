@@ -1,12 +1,3 @@
-// The fix, between the problem and the three steps: what the booking link
-// does, laid out like NierCaseStudy. The words are on the left with the
-// three answers to the three problem cards along the bottom, and on the
-// right, where Nier has its screenshot, a made-up social profile with the
-// booking link pulsing in its bio (ProfileMock).
-//
-// The marquee sits on top of the section and lists the places the link
-// can go.
-
 import LayoutWrapper from "@/components/shared/LayoutWrapper";
 import styles from "./OneLink.module.css";
 import ProfileMock from "./ProfileMock";
@@ -37,7 +28,6 @@ const places: MarqueeItem[] = [
   { id: 6, text: "Your website", Icon: Cursor },
 ];
 
-// One answer for each card in the problem section, in the same order.
 const answers = [
   {
     id: 1,

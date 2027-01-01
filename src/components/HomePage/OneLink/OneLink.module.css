@@ -32,6 +32,10 @@
   gap: 2rem;
 }
 
+.heading {
+  max-width: 700px;
+}
+
 .copy {
   max-width: 560px;
 }
