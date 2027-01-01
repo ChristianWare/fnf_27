@@ -2046,7 +2046,8 @@
       "inside": [
         "ListingMock",
         "PageMock",
-        "ProfileMock"
+        "ProfileMock",
+        "SiteMock"
       ]
     },
     {
@@ -2103,6 +2104,19 @@
       "file": "src/components/HomePage/OneLink/ProfileMock.tsx",
       "folder": "HomePage",
       "name": "ProfileMock",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/"
+      ],
+      "inside": [
+        "ProfileCarousel"
+      ]
+    },
+    {
+      "file": "src/components/HomePage/OneLink/SiteMock.tsx",
+      "folder": "HomePage",
+      "name": "SiteMock",
       "parts": [],
       "client": false,
       "usedOn": [
@@ -2953,6 +2967,17 @@
       "inside": [
         "Footer"
       ]
+    },
+    {
+      "file": "src/components/shared/HashJump/HashJump.tsx",
+      "folder": "shared",
+      "name": "HashJump",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/"
+      ],
+      "inside": []
     },
     {
       "file": "src/components/shared/icons/Analytics/Analytics.tsx",

@@ -41,7 +41,7 @@ const answers = [
   {
     id: 3,
     title: "The ride is paid for before you roll.",
-    text: "Riders put down a deposit or the full fare when they book, so the booking is real.",
+    text: "Take a deposit or the full fare. You choose whether rides book instantly or wait for your OK.",
     Icon: Payment,
   },
 ];
@@ -71,8 +71,8 @@ export default function OneLink() {
                 <p className={styles.copy} data-reveal>
                   The Booking Tool is a booking page with your vehicles and your
                   rates on it. Riders open it from your Instagram, Facebook or
-                  Google profile, see the price and pay by card. You keep
-                  driving.
+                  Google profile, or right on the website you already have. They
+                  see the price and pay by card. You keep driving.
                 </p>
                 <p className={styles.next} data-reveal>
                   Setting it up takes three steps.

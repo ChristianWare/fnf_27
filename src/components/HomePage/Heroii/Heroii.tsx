@@ -39,8 +39,8 @@ export default function Heroii() {
             <p className={styles.copy} data-reveal>
               Put one booking link in your profile. Riders tap it, see your
               rates, book the ride, and pay a deposit, straight into your own
-              Stripe or Square account. No back-and-forth texts. No per-booking
-              fees. Free for 30 days.
+              Stripe account. No back-and-forth texts. No per-booking fees. Free
+              for 30 days.
             </p>
             <div className={styles.btnContainer} data-reveal>
               <Button

@@ -24,7 +24,7 @@ const steps: Step[] = [
   {
     id: 1,
     name: "Add your vehicles and rates",
-    desc: "Enter what you drive and what you charge. Riders see your price before they book.",
+    desc: "Enter what you drive and what you charge, with as many vehicles as you like. Riders see your price before they book.",
     Icon: Speedometer,
   },
   {

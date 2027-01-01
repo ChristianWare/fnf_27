@@ -1,0 +1,247 @@
+/* A made-up website with the booking form in it, drawn in CSS. Its colors
+   are the --m- values set on the frame around it, dark or light. */
+.mock {
+  container-type: inline-size;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  background-color: var(--m-bg);
+  color: var(--m-ink);
+  font-family: var(--cdCopy);
+  font-size: 1.4rem;
+  line-height: 1.4;
+  text-transform: none;
+  letter-spacing: 0;
+  user-select: none;
+}
+
+.wide {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.tall {
+  display: none;
+}
+
+/* ── The site's own top bar ── */
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 2.4rem;
+  padding: 1.8rem 2.4rem;
+  border-bottom: 1px solid var(--m-line);
+}
+
+.name {
+  font-family: var(--CreatoDisplayBold);
+  font-size: 1.8rem;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+}
+
+.navLinks {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2rem;
+}
+
+.navBtn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  height: 3.4rem;
+  padding: 0 1.6rem;
+  border-radius: 99rem;
+  background-color: var(--m-fill2);
+  font-family: var(--CreatoDisplayBold);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ── The top of the page: the site's words, and the booking form ── */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+  align-items: start;
+  gap: 2.4rem;
+  padding: 2.4rem;
+}
+
+.words {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding-top: 1rem;
+}
+
+/* A thick bar, in place of a line of the site's headline. */
+.big {
+  display: block;
+  max-width: 100%;
+  height: 2.6rem;
+  border-radius: 0.8rem;
+  background-color: var(--m-fill2);
+}
+
+.big + .big {
+  margin-bottom: 1rem;
+}
+
+/* The booking form: a card with a green edge, so it reads as the part
+   that was added to the site. */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 1.8rem;
+  border: 1px solid var(--accent3Dark);
+  border-radius: 1.6rem;
+  background-color: var(--m-card);
+}
+
+.formTitle {
+  margin-top: 0.4rem;
+  font-family: var(--CreatoDisplayBold);
+  font-size: 1.8rem;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-width: 0;
+  padding: 1rem 1.2rem 1.2rem;
+  border-radius: 1rem;
+  background-color: var(--m-fill);
+}
+
+.fieldLabel {
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--m-muted);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.button {
+  display: grid;
+  place-items: center;
+  height: 4rem;
+  border-radius: 99rem;
+  background-color: var(--m-ink);
+  font-family: var(--CreatoDisplayBold);
+  line-height: 1;
+  color: var(--m-bg);
+}
+
+/* The rest of the site, as plain gray blocks. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+  padding: 0 2.4rem 2.4rem;
+}
+
+.cards span {
+  height: 12rem;
+  border-radius: 1.2rem;
+  background-color: var(--m-fill);
+}
+
+/* A narrower frame: the menu links go, then the form moves under the
+   site's words. */
+@container (max-width: 640px) {
+  .navLinks {
+    visibility: hidden;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    gap: 1.8rem;
+    padding: 2rem;
+  }
+}
+
+@container (max-width: 520px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Fewer of the site's words, so the form is near the top. */
+  .words {
+    padding-top: 0;
+  }
+
+  .words > :nth-child(n + 4) {
+    display: none;
+  }
+}
+
+/* ── The tall layout: a phone screen. ── */
+@media screen and (max-width: 768px) {
+  .wide {
+    display: none;
+  }
+
+  .tall {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .nav {
+    justify-content: space-between;
+    padding: 1.6rem;
+  }
+
+  /* The phone's menu button: two short lines. */
+  .menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .menu i {
+    display: block;
+    width: 2.4rem;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--m-ink);
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8rem;
+    padding: 1.8rem 1.6rem;
+  }
+
+  .words {
+    padding-top: 0;
+  }
+
+  .words > :nth-child(n + 4) {
+    display: none;
+  }
+
+  .big {
+    height: 2.2rem;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0 1.6rem 1.6rem;
+  }
+}

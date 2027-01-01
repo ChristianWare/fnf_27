@@ -1,4 +1,4 @@
-// Pieces the three sample profiles share: the pulsing booking link, the
+// Pieces the sample profiles share: the pulsing booking link, the
 // profile picture circle, and the gray bars that stand in for lines of
 // text.
 
@@ -6,12 +6,17 @@ import type { ComponentType, CSSProperties, SVGProps } from "react";
 import styles from "./MockBits.module.css";
 import LinkIcon from "@/components/shared/icons/LinkIcon/LinkIcon";
 
-/** The booking link, with a ring pulsing out from it. */
-export function BookingLink() {
+/** The booking link, with a ring pulsing out from it. `text` changes the
+ *  words, for the sample that shows a booking form and not a link. */
+export function BookingLink({
+  text = "Your booking link here",
+}: {
+  text?: string;
+}) {
   return (
     <span className={styles.link}>
       <LinkIcon className={styles.linkIcon} />
-      Your booking link here
+      {text}
     </span>
   );
 }

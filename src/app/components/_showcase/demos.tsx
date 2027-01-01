@@ -289,6 +289,9 @@ export const demos: Record<string, Demo> = {
   "HomePage/OneLink/ListingMock.tsx": {
     note: "The sample search listing inside OneLink. See it there.",
   },
+  "HomePage/OneLink/SiteMock.tsx": {
+    note: "The sample website with the booking form in it, inside OneLink. See it there.",
+  },
   "HomePage/OneLink/MockBits.tsx": {
     note: "Small pieces the sample profiles share. See them inside OneLink.",
   },
@@ -587,6 +590,9 @@ export const demos: Record<string, Demo> = {
   },
   "shared/PageTransitions/PageTransitions.tsx": {
     note: "The fade between pages. It has nothing to show on its own.",
+  },
+  "shared/HashJump/HashJump.tsx": {
+    note: "Makes links like /#demo land on the right section. It has nothing to show.",
   },
   "shared/SmoothScroll/SmoothScroll.tsx": {
     note: "Smooths scrolling on every page. It has nothing to show.",

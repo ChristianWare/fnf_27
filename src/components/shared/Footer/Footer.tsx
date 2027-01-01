@@ -43,19 +43,21 @@ const columns = [
     id: 1,
     groups: [
       {
-        title: "Services",
+        title: "Booking Tool",
         links: [
-          { text: "Websites", href: "/services/websites" },
-          { text: "Booking software", href: "/services/booking-software" },
-          { text: "Leads", href: "/services/leads" },
-          { text: "Pricing", href: "/pricing" },
+          { text: "How it works", href: "/#three-steps" },
+          { text: "Features", href: "/features" },
+          { text: "Try the demo", href: "/#demo" },
+          { text: "Pricing", href: "/#pricing" },
         ],
       },
       {
-        title: "Free tools",
+        title: "Websites",
         links: [
-          { text: "Free leads tool", href: "/services/leads" },
-          { text: "Fee calculator", href: "/tools/booking-fee-calculator" },
+          { text: "Websites", href: "/services/websites" },
+          { text: "Full Platform", href: "/services/booking-software" },
+          { text: "Website pricing", href: "/pricing" },
+          { text: "Projects", href: "/projects" },
         ],
       },
     ],
@@ -86,10 +88,15 @@ const columns = [
       {
         title: "Company",
         links: [
-          { text: "Projects", href: "/projects" },
           { text: "About", href: "/about" },
           { text: "Contact", href: "/contact" },
-          { text: "Client login", href: "/login" },
+          { text: "Log in", href: "/login" },
+        ],
+      },
+      {
+        title: "Free tools",
+        links: [
+          { text: "Fee calculator", href: "/tools/booking-fee-calculator" },
         ],
       },
     ],
@@ -193,10 +200,10 @@ export default function Footer() {
 
           <div className={styles.about} data-reveal>
             <p>
-              Websites, booking software and leads, built only for black car and
-              limo operators. Get found on Google, take bookings directly with
-              no per-booking fees, and fill the slow months with corporate
-              accounts, hotels and events in your market.
+              A booking tool and websites, built only for black car and limo
+              operators. Riders book and pay from one link, with no per-booking
+              fees. Need more than a link? We build websites with the same
+              booking system built in.
             </p>
             <p>
               Fonts &amp; Footers is built in Phoenix alongside a working

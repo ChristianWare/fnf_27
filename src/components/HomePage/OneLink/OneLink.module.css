@@ -21,10 +21,10 @@
   width: 100%;
 }
 
-/* Wide screens: the whole block stops in the middle of the screen for a
-   screen and a half of scrolling, while the profiles change. */
+/* Wide screens: the whole block stops in the middle of the screen for two
+   screens of scrolling, while the profiles change. */
 .track[data-pinned="true"] {
-  height: calc(var(--content-h, 0px) + 150vh);
+  height: calc(var(--content-h, 0px) + 200vh);
 }
 
 .track[data-pinned="true"] .content {
@@ -183,8 +183,8 @@
     --panel-h: min(calc(100vh - 4rem), 72rem);
     --panel-h: min(calc(100svh - 4rem), 72rem);
 
-    height: calc(var(--panel-h) + 150vh);
-    height: calc(var(--panel-h) + 150svh);
+    height: calc(var(--panel-h) + 200vh);
+    height: calc(var(--panel-h) + 200svh);
   }
 
   .panel {

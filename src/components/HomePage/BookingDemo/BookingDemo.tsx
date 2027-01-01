@@ -38,7 +38,9 @@ export default function BookingDemo() {
 
           <p className={styles.fine}>
             This is a demo with sample places and prices. Nothing is booked,
-            nothing is sent and no card is charged.
+            nothing is sent and no card is charged. In the real tool you set the
+            deposit, and you choose whether rides book instantly or wait for
+            your OK.
           </p>
         </div>
       </LayoutWrapper>

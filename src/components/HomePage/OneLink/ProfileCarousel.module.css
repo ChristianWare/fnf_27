@@ -1,4 +1,4 @@
-/* The sample profiles: a rounded frame with the three names along the
+/* The sample profiles: a rounded frame with their names along the
    top, then a window holding whichever profile is showing. The window
    runs off the bottom of the frame, like a screenshot cut short.
 
@@ -58,7 +58,7 @@
   --c-on-ink: var(--white);
 }
 
-/* The three names in one pill; the one showing stands out. */
+/* The names in one pill; the one showing stands out. */
 .tabs {
   display: inline-flex;
   gap: 0.4rem;
@@ -181,8 +181,24 @@
     border-radius: 2rem;
   }
 
+  /* Four names have to fit across a phone. */
+  .tabs {
+    max-width: 100%;
+  }
+
   .tab {
-    padding: 0.9rem 1.3rem;
+    padding: 0.9rem 1rem;
     font-size: 12px;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .tabs {
+    gap: 0.2rem;
+  }
+
+  .tab {
+    padding: 0.9rem 0.7rem;
+    font-size: 11px;
   }
 }

@@ -14,14 +14,14 @@ import WhoItsFor from "@/components/HomePage/WhoItsFor/WhoItsFor";
 import AuthorBio from "@/components/AboutPage/AuthorBio/AuthorBio";
 import WebsitesStrip from "@/components/HomePage/WebsitesStrip/WebsitesStrip";
 import FinalCtaii from "@/components/HomePage/FinalCtaii/FinalCtaii";
+import HashJump from "@/components/shared/HashJump/HashJump";
 
 export const metadata: Metadata = {
   title: {
-    absolute:
-      "Limo Software, Websites & Leads for Black Car Operators | Fonts & Footers",
+    absolute: "Limo Booking Software for Black Car Operators | Fonts & Footers",
   },
   description:
-    "Limo booking and dispatch software, websites and leads built only for black car and limo operators. Get found on Google, take bookings with no per-booking fees, and win accounts.",
+    "A booking link for black car and limo operators. Riders see your price, pick a vehicle and pay by card. 30 days free, then $79 a month. No website needed.",
   alternates: { canonical: "/" },
 };
 
@@ -55,13 +55,13 @@ const homeFaqs: FaqItem[] = [
     id: 5,
     question: "Do I have to accept every booking?",
     answer:
-      "No. Each request waits for your OK, and the rider’s card is charged only when you approve it.",
+      "No. You choose how it works. Rides can wait for your OK, with the rider’s card charged only when you approve, or you can let riders book instantly.",
   },
   {
     id: 6,
     question: "Can I take a deposit?",
     answer:
-      "Yes. You choose whether riders pay a deposit or the full fare when they book.",
+      "Yes. You choose: no deposit, a percentage you set, or the full fare.",
   },
 ];
 
@@ -69,6 +69,7 @@ export default function Home() {
   return (
     <main className={styles.container}>
       <Nav />
+      <HashJump />
       <Heroii />
       <OneLink />
       <ThreeSteps />

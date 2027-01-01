@@ -36,9 +36,15 @@ const usd = (amount: number) =>
 
 const included = [
   "Your own booking link",
+  "A booking form for the website you already have",
   "Prices shown up front, set by you",
-  "Card payments and deposits",
+  "Card payments, with the deposit you choose",
+  "Instant booking, or approve each ride first",
+  "Unlimited vehicles",
   "Extras such as Meet & Greet",
+  "Flight tracking on airport rides",
+  "Discount codes for your promotions",
+  "No account or app needed for riders",
   "Confirmation and reminder emails to riders",
   "An email to you for every booking",
   "Calendar, payments and refunds in one dashboard",

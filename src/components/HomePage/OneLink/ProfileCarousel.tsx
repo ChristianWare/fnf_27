@@ -1,22 +1,24 @@
-// The three sample profiles in the One Link section, one at a time: the
-// places a booking link goes. Which one shows is up to whoever draws this
+// The sample profiles in the One Link section, one at a time: the places
+// the booking tool goes (three profiles, then the owner's own website). Which one shows is up to whoever draws this
 // (OneLinkPin changes it as the page scrolls); they fade from one to the
 // next. The names along the top say which is showing, and pressing one
 // asks for that profile.
 //
 // `theme` is "dark" or "light". It sets the colors of the frame, the
-// names and all three profiles in one go (the --m- and --c- values at the
+// names and all the profiles in one go (the --m- and --c- values at the
 // top of the stylesheet).
 
 import styles from "./ProfileCarousel.module.css";
 import ListingMock from "./ListingMock";
 import PageMock from "./PageMock";
 import ProfileMock from "./ProfileMock";
+import SiteMock from "./SiteMock";
 
 const SLIDES = [
   { id: "instagram", label: "Instagram", Mock: ProfileMock },
   { id: "facebook", label: "Facebook", Mock: PageMock },
   { id: "google", label: "Google", Mock: ListingMock },
+  { id: "website", label: "Website", Mock: SiteMock },
 ];
 
 export const PROFILE_COUNT = SLIDES.length;
@@ -26,7 +28,7 @@ export default function ProfileCarousel({
   onPick,
   theme = "dark",
 }: {
-  /** Which profile is showing: 0, 1 or 2. */
+  /** Which profile is showing, counting from 0. */
   index: number;
   /** A name along the top was pressed. */
   onPick: (index: number) => void;

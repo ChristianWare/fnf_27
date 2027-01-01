@@ -1,10 +1,11 @@
 "use client";
 
-// Pins the One Link section while the three sample profiles change with
-// the scroll: the first, then the business page, then the search listing.
+// Pins the One Link section while the sample profiles change with the
+// scroll: the social profile, the business page, the search listing, then
+// the owner's own website.
 //
 // Wide screens (two columns): the whole block, words and profiles, stops
-// in the middle of the screen and stays there for a screen and a half of
+// in the middle of the screen and stays there for two screens of
 // scrolling. It only pins if the block fits on the screen; on a short
 // window it scrolls by as usual and the profiles still change on the way.
 //
