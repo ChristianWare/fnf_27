@@ -10,9 +10,9 @@
 
 import styles from "./ListingMock.module.css";
 import { Bar, BookingLink, Stars } from "./MockBits";
-// The icon to the left of the search field. To use a different one, point
-// this line at another file in the icons folder.
-import SearchIcon from "@/components/shared/icons/Search/Search";
+// The icon to the left of the search field: the Google icon from the icons
+// folder. To use a different one, point this line at another file there.
+import BrandIcon from "@/components/shared/icons/Google/Google";
 
 const NAME = "Your Google Profile";
 const KIND = "Transportation service";
@@ -32,15 +32,17 @@ function Panel() {
         <span>Reviews</span>
         <span>Photos</span>
       </div>
-      <div className={styles.photos}>
-        <span />
-        <span />
-      </div>
+      {/* The link comes before the photos, so it's never below the bottom
+          edge of a short frame. */}
       <div className={styles.actions}>
         <BookingLink />
         <span className={styles.chip}>Save</span>
         <span className={styles.chip}>Share</span>
         <span className={styles.chip}>Call</span>
+      </div>
+      <div className={styles.photos}>
+        <span />
+        <span />
       </div>
       <div className={styles.row}>
         <span className={styles.rowIcon} />
@@ -68,7 +70,7 @@ export default function ListingMock() {
       {/* Bigger screens: the wide layout. */}
       <div className={styles.wide} aria-hidden='true'>
         <div className={styles.top}>
-          <SearchIcon className={styles.brand} />
+          <BrandIcon className={styles.brand} />
           <span className={styles.search}>
             {QUERY}
             <i />
@@ -109,7 +111,7 @@ export default function ListingMock() {
       {/* Phones: the tall layout, as a phone screen. */}
       <div className={styles.tall} aria-hidden='true'>
         <div className={styles.tallTop}>
-          <SearchIcon className={styles.brand} />
+          <BrandIcon className={styles.brand} />
           <span className={styles.search}>
             {QUERY}
             <i />

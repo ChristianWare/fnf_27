@@ -3341,6 +3341,19 @@
       ]
     },
     {
+      "file": "src/components/shared/icons/Google/Google.tsx",
+      "folder": "shared",
+      "name": "Google",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/"
+      ],
+      "inside": [
+        "ListingMock"
+      ]
+    },
+    {
       "file": "src/components/shared/icons/Hammer/Hammer.tsx",
       "folder": "shared",
       "name": "Hammer",
@@ -3790,12 +3803,8 @@
       "name": "Search",
       "parts": [],
       "client": false,
-      "usedOn": [
-        "/"
-      ],
-      "inside": [
-        "ListingMock"
-      ]
+      "usedOn": [],
+      "inside": []
     },
     {
       "file": "src/components/shared/icons/Speedometer/Speedometer.tsx",

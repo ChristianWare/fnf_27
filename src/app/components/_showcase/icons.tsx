@@ -23,6 +23,7 @@ import EyeOff from "@/components/shared/icons/EyeOff/EyeOff";
 import EyeOn from "@/components/shared/icons/EyeOn/EyeOn";
 import Facebook from "@/components/shared/icons/Facebook/Facebook";
 import FeesIcon from "@/components/shared/icons/FeesIcon/FeesIcon";
+import Google from "@/components/shared/icons/Google/Google";
 import Hammer from "@/components/shared/icons/Hammer/Hammer";
 import Instagram from "@/components/shared/icons/Instagram/Instagram";
 import Integration from "@/components/shared/icons/Integration/Integration";
@@ -77,6 +78,7 @@ export const icons: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
   "shared/icons/EyeOn/EyeOn.tsx": EyeOn,
   "shared/icons/Facebook/Facebook.tsx": Facebook,
   "shared/icons/FeesIcon/FeesIcon.tsx": FeesIcon,
+  "shared/icons/Google/Google.tsx": Google,
   "shared/icons/Hammer/Hammer.tsx": Hammer,
   "shared/icons/Instagram/Instagram.tsx": Instagram,
   "shared/icons/Integration/Integration.tsx": Integration,

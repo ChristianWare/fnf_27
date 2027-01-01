@@ -284,9 +284,14 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .results,
-  .brand {
+  .results {
     display: none;
+  }
+
+  /* The icon stays in a narrow frame, a little smaller. */
+  .brand {
+    width: 2.6rem;
+    height: 2.6rem;
   }
 
   .filters {
