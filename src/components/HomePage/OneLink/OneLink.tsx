@@ -1,6 +1,6 @@
 import LayoutWrapper from "@/components/shared/LayoutWrapper";
 import styles from "./OneLink.module.css";
-import ProfileMock from "./ProfileMock";
+import ProfileCarousel from "./ProfileCarousel";
 import FeatureMarquee, {
   type MarqueeItem,
 } from "@/components/HomePage/FeatureMarquee/FeatureMarquee";
@@ -113,7 +113,7 @@ export default function OneLink() {
 
             <div className={styles.right} data-reveal>
               <div className={styles.panel}>
-                <ProfileMock />
+                <ProfileCarousel />
               </div>
             </div>
           </div>

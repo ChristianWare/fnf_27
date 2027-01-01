@@ -1,0 +1,93 @@
+/* Shared by the three sample profiles. Everything is light: white
+   surfaces, black text, gray placeholders. */
+
+/* The booking link: a green pill where the business's link goes, with a
+   ring pulsing out from it. */
+.link {
+  position: relative;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.9rem 1.6rem;
+  border-radius: 99rem;
+  border: 1px solid var(--accent3Dark);
+  background-color: var(--accent3);
+  font-family: var(--CreatoDisplayBold);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--black);
+  animation: linkPulse 1.8s ease-out infinite;
+}
+
+.linkIcon {
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+@keyframes linkPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(138 218 33 / 60%);
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 1.6rem rgb(138 218 33 / 0%);
+  }
+}
+
+/* No pulse for people who turn off motion: a steady ring in its place. */
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    animation: none;
+    box-shadow: 0 0 0 0.4rem rgb(138 218 33 / 30%);
+  }
+}
+
+.logo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  border: 1px solid var(--light2);
+  background-color: var(--light);
+  font-family: var(--IBMPlex);
+  font-size: max(0.9rem, calc(var(--size) * 0.095));
+  letter-spacing: -0.3px;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--text);
+}
+
+.bar {
+  display: block;
+  max-width: 100%;
+  height: 1rem;
+  border-radius: 99rem;
+  background-color: var(--light2);
+}
+
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--text);
+}
+
+.starsSmall {
+  gap: 0.5rem;
+  font-size: 1.2rem;
+  white-space: nowrap;
+}
+
+.starsSmall .starRow {
+  letter-spacing: 0;
+}
+
+.starRow {
+  letter-spacing: 1px;
+  color: var(--textDarkiii);
+}

@@ -1949,6 +1949,39 @@
       "inside": []
     },
     {
+      "file": "src/components/HomePage/OneLink/ListingMock.tsx",
+      "folder": "HomePage",
+      "name": "ListingMock",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/"
+      ],
+      "inside": [
+        "ProfileCarousel"
+      ]
+    },
+    {
+      "file": "src/components/HomePage/OneLink/MockBits.tsx",
+      "folder": "HomePage",
+      "name": "MockBits",
+      "parts": [
+        "BookingLink",
+        "Logo",
+        "Bar",
+        "Stars"
+      ],
+      "client": false,
+      "usedOn": [
+        "/"
+      ],
+      "inside": [
+        "ListingMock",
+        "PageMock",
+        "ProfileMock"
+      ]
+    },
+    {
       "file": "src/components/HomePage/OneLink/OneLink.tsx",
       "folder": "HomePage",
       "name": "OneLink",
@@ -1960,6 +1993,32 @@
       "inside": []
     },
     {
+      "file": "src/components/HomePage/OneLink/PageMock.tsx",
+      "folder": "HomePage",
+      "name": "PageMock",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/"
+      ],
+      "inside": [
+        "ProfileCarousel"
+      ]
+    },
+    {
+      "file": "src/components/HomePage/OneLink/ProfileCarousel.tsx",
+      "folder": "HomePage",
+      "name": "ProfileCarousel",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/"
+      ],
+      "inside": [
+        "OneLink"
+      ]
+    },
+    {
       "file": "src/components/HomePage/OneLink/ProfileMock.tsx",
       "folder": "HomePage",
       "name": "ProfileMock",
@@ -1969,7 +2028,7 @@
         "/"
       ],
       "inside": [
-        "OneLink"
+        "ProfileCarousel"
       ]
     },
     {
@@ -3349,8 +3408,8 @@
         "/journal/[slug]"
       ],
       "inside": [
+        "MockBits",
         "OneLink",
-        "ProfileMock",
         "ShareArticle",
         "ThreeSteps"
       ]

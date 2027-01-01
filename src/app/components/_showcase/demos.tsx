@@ -246,8 +246,20 @@ export const demos: Record<string, Demo> = {
     draw: () => <HomePage_NierCaseStudy />,
   },
   "HomePage/OneLink/OneLink.tsx": { draw: () => <HomePage_OneLink /> },
+  "HomePage/OneLink/ProfileCarousel.tsx": {
+    note: "The rotating sample profiles inside OneLink. See them there.",
+  },
   "HomePage/OneLink/ProfileMock.tsx": {
-    note: "The sample social profile inside OneLink. See it there.",
+    note: "The first sample profile inside OneLink. See it there.",
+  },
+  "HomePage/OneLink/PageMock.tsx": {
+    note: "The sample business page inside OneLink. See it there.",
+  },
+  "HomePage/OneLink/ListingMock.tsx": {
+    note: "The sample search listing inside OneLink. See it there.",
+  },
+  "HomePage/OneLink/MockBits.tsx": {
+    note: "Small pieces the sample profiles share. See them inside OneLink.",
   },
   "HomePage/OnePrice/OnePrice.tsx": { draw: () => <HomePage_OnePrice /> },
   "HomePage/Pricing/Pricing.tsx": { draw: () => <HomePage_Pricing /> },

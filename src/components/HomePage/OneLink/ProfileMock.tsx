@@ -1,14 +1,15 @@
-// A made-up social profile for "Your Business Here": a logo, a few lines
-// of bio, plain gray squares for posts, and the booking link pulsing where
-// a link in bio goes. It's a drawing, not a real account or a real app:
-// nothing in it can be clicked, and the numbers are placeholders.
+// A made-up social profile for "Your Business Here", the kind with a grid
+// of posts: a logo, a few lines of bio, plain gray squares for the posts,
+// and the booking link pulsing where a link in bio goes. It's a drawing,
+// not a real account or a real app: nothing in it can be clicked, and the
+// numbers are placeholders.
 //
 // Two layouts. Bigger screens get the wide one, the way a profile looks on
 // a computer; phones get the tall one, the way it looks in an app. The
 // stylesheet shows one or the other.
 
 import styles from "./ProfileMock.module.css";
-import LinkIcon from "@/components/shared/icons/LinkIcon/LinkIcon";
+import { BookingLink, Logo } from "./MockBits";
 
 const USER = "yourbusiness";
 const NAME = "Your Business Here";
@@ -22,16 +23,6 @@ const STATS = [
   { count: "1,280", label: "followers" },
   { count: "312", label: "following" },
 ];
-
-// The booking link, with a ring pulsing out from it.
-function BookingLink() {
-  return (
-    <span className={styles.link}>
-      <LinkIcon className={styles.linkIcon} />
-      Your booking link here
-    </span>
-  );
-}
 
 // The row under the buttons: a grid of dots for "posts", two blanks after.
 function Tabs() {
@@ -90,7 +81,12 @@ export default function ProfileMock() {
         </div>
         <div className={styles.main}>
           <div className={styles.head}>
-            <span className={styles.avatar}>Your logo</span>
+            <span className={styles.logoWide}>
+              <Logo size={13} />
+            </span>
+            <span className={styles.logoNarrow}>
+              <Logo size={9} />
+            </span>
             <div className={styles.info}>
               <span className={styles.user}>{USER}</span>
               <span className={styles.name}>{NAME}</span>
@@ -123,7 +119,7 @@ export default function ProfileMock() {
         </div>
         <div className={styles.tallBody}>
           <div className={styles.tallHead}>
-            <span className={styles.avatar}>Your logo</span>
+            <Logo size={8} />
             <div className={styles.tallStats}>
               {STATS.map((stat) => (
                 <span key={stat.label}>
@@ -144,11 +140,6 @@ export default function ProfileMock() {
         </div>
         <Tabs />
         <Posts count={9} />
-        <div className={styles.dock}>
-          {Array.from({ length: 5 }, (_, i) => (
-            <span className={styles.railItem} key={i} />
-          ))}
-        </div>
       </div>
     </div>
   );

@@ -1,0 +1,199 @@
+/* The rotating sample profiles: the buttons along the top, then a white
+   window holding whichever profile is showing. The window runs off the
+   bottom of the gray frame, like a screenshot cut short. */
+.carousel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* The three names in one white pill; the one showing is black. */
+.tabs {
+  display: inline-flex;
+  gap: 0.4rem;
+  padding: 0.4rem;
+  border-radius: 99rem;
+  background-color: var(--white);
+}
+
+.tab {
+  position: relative;
+  overflow: hidden;
+  padding: 1rem 1.6rem;
+  border-radius: 99rem;
+  font-family: var(--IBMPlex);
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.tabOn {
+  background-color: var(--black);
+  color: var(--white);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tab:not(.tabOn):hover {
+    color: var(--black);
+  }
+
+  .toggle:hover {
+    background-color: var(--light2);
+  }
+}
+
+.tab:focus-visible,
+.toggle:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 2px;
+}
+
+/* A green line along the bottom of the black pill, filling up until the
+   next profile comes in. */
+.progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background-color: var(--accent3);
+  transform-origin: left;
+  animation: fill var(--every, 5s) linear forwards;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Pause and play. */
+.toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.8rem;
+  height: 3.8rem;
+  border-radius: 50%;
+  background-color: var(--white);
+  color: var(--black);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.toggle svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: currentColor;
+}
+
+/* Bigger screens: the profiles sit on top of each other in the room the
+   frame has, so a tall one is cut off at the bottom and never makes the
+   section taller. */
+.slides {
+  position: relative;
+  flex: 1;
+  min-height: 48rem;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s ease,
+    visibility 0s linear 0.5s;
+}
+
+.slideOn {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.5s ease;
+}
+
+.window {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--light2);
+  border-bottom: 0;
+  border-radius: 1.6rem 1.6rem 0 0;
+  background-color: var(--white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .slideOn {
+    transition: none;
+  }
+}
+
+/* One column, with the profiles under the words: the frame has no column
+   beside it to match, so it gets enough room to show each link. */
+@media screen and (max-width: 968px) {
+  .slides {
+    min-height: 60rem;
+  }
+}
+
+/* Phones: the window becomes a phone screen, as tall as the tallest
+   profile, so nothing jumps when they change. */
+@media screen and (max-width: 768px) {
+  .carousel {
+    align-items: center;
+  }
+
+  .controls,
+  .slides {
+    width: 100%;
+    max-width: 40rem;
+  }
+
+  .slides {
+    display: grid;
+    min-height: 0;
+  }
+
+  .slide {
+    position: static;
+    grid-area: 1 / 1;
+  }
+
+  .window {
+    border-radius: 2.8rem 2.8rem 0 0;
+  }
+}
+
+@media screen and (max-width: 568px) {
+  .tab {
+    padding: 0.9rem 1.1rem;
+    font-size: 12px;
+  }
+
+  .toggle {
+    width: 3.4rem;
+    height: 3.4rem;
+  }
+}
