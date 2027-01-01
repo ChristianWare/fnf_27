@@ -84,7 +84,7 @@ export default function OneLink() {
                   <li className={styles.fact} key={id}>
                     <Icon className={styles.factIcon} aria-hidden='true' />
                     <div className={styles.factWords}>
-                      <span className={styles.factTitle}>{title}</span>
+                      <span className={`${styles.factTitle} h6`}>{title}</span>
                       <span className={styles.factText}>{text}</span>
                     </div>
                   </li>
