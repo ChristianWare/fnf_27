@@ -1747,6 +1747,30 @@
       "inside": []
     },
     {
+      "file": "src/components/HomePage/BookingDemo/BookingDemo.tsx",
+      "folder": "HomePage",
+      "name": "BookingDemo",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/"
+      ],
+      "inside": []
+    },
+    {
+      "file": "src/components/HomePage/BookingDemo/DemoTool.tsx",
+      "folder": "HomePage",
+      "name": "DemoTool",
+      "parts": [],
+      "client": true,
+      "usedOn": [
+        "/"
+      ],
+      "inside": [
+        "BookingDemo"
+      ]
+    },
+    {
       "file": "src/components/HomePage/BookingFeatures/BookingFeatures.tsx",
       "folder": "HomePage",
       "name": "BookingFeatures",
@@ -2641,6 +2665,7 @@
         "BuildProcess",
         "ContactHero",
         "CopyLink",
+        "DemoTool",
         "Faq",
         "FeaturedPost",
         "FeeCalculator",
@@ -3828,6 +3853,7 @@
         "AboutStory",
         "AboutUsIntro",
         "AuthorBio",
+        "BookingDemo",
         "BookingFeatures",
         "BuildProcess",
         "ComparePlans",
@@ -4098,6 +4124,7 @@
         "AboutHero",
         "AboutUsIntro",
         "AuditTool",
+        "BookingDemo",
         "BookingHero",
         "BuildProcess",
         "ComparePlans",
@@ -4169,6 +4196,7 @@
         "AboutUsIntro",
         "AuditTool",
         "AuthorBio",
+        "BookingDemo",
         "BookingFeatures",
         "BookingHero",
         "BuildProcess",

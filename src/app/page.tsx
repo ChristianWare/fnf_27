@@ -28,6 +28,7 @@ import WhatWeDo from "@/components/ServicesPage/WhatWeDo/WhatWeDo";
 import ComparePlans from "@/components/PricingPage/ComparePlans/ComparePlans";
 import BuildProcess from "@/components/WebsitesPage/BuildProcess/BuildProcess";
 import PageMap from "@/components/WebsitesPage/PageMap/PageMap";
+import BookingDemo from "@/components/HomePage/BookingDemo/BookingDemo";
 import CostingRides from "@/components/HomePage/CostingRides/CostingRides";
 
 export const metadata: Metadata = {
@@ -49,6 +50,7 @@ export default function Home() {
       <CostingRides   />
       <OneLink />
       <ThreeSteps />
+      <BookingDemo />
       <ProofStrip />
       <WhatWeDo />
       {/* <OnePrice /> */}

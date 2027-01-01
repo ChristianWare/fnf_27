@@ -1,0 +1,830 @@
+/* The booking demo: the wizard on the left, and beside it the checklist
+   that fills in as you go (then, once booked, the owner's side in black). */
+.tool {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 0.8rem;
+  /* Where the tool stops when a step change scrolls back to its top. */
+  scroll-margin-top: 2rem;
+}
+
+/* Before the tool is drawn: two quiet boxes holding its place. */
+.waiting {
+  min-height: 72rem;
+}
+
+/* ── The wizard ── */
+.wizard {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  padding: 3rem;
+  border: 1px solid var(--light2);
+  border-radius: 2.4rem;
+  background-color: var(--white);
+}
+
+.wizardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.wizardTitle {
+  font-family: var(--CreatoDisplayExtraBold);
+  font-size: 2.4rem;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.tag {
+  padding: 0.7rem 1.1rem;
+  border-radius: 99rem;
+  border: 1px solid var(--accent3Dark);
+  background-color: var(--accent3);
+  font-family: var(--IBMPlex);
+  font-size: 12px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+/* The three steps along the top. The current one is black; finished ones
+   show a check and can be pressed to go back. */
+.tabs {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.8rem 1.4rem 0.8rem 0.8rem;
+  border-radius: 99rem;
+  background-color: var(--light);
+  font-family: var(--IBMPlex);
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  color: var(--text);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.tab:not(:disabled) {
+  cursor: pointer;
+}
+
+.tabNum {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  background-color: var(--white);
+  color: var(--black);
+}
+
+.tabLabel {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tabCheck {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.tabOn {
+  background-color: var(--black);
+  color: var(--white);
+}
+
+.tabDone {
+  color: var(--black);
+}
+
+.tabDone .tabNum {
+  border: 1px solid var(--accent3Dark);
+  background-color: var(--accent3);
+}
+
+.tab:focus-visible,
+.vehicle:focus-visible,
+.counterBtn:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 2px;
+}
+
+/* One step's worth of fields. */
+.pane {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+}
+
+.paneHead {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.paneTitle {
+  color: var(--black);
+}
+
+.paneNote {
+  color: var(--text);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.label {
+  font-family: var(--IBMPlex);
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+/* The same fields as the contact form: a light box that gets a black
+   ring when it's in use. */
+.field {
+  display: flex;
+  border-radius: 1.2rem;
+  background-color: var(--light);
+  transition: box-shadow 0.2s ease;
+}
+
+.field:focus-within {
+  box-shadow: inset 0 0 0 2px var(--black);
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  padding: 1.6rem 1.8rem;
+  border: none;
+  border-radius: 1.2rem;
+  background: transparent;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--black);
+}
+
+.input::placeholder {
+  color: var(--text);
+}
+
+.input:focus {
+  outline: none;
+}
+
+select.input {
+  cursor: pointer;
+}
+
+.textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.hint {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.error {
+  padding: 1.2rem 1.6rem;
+  border-radius: 1.2rem;
+  background-color: #fdecea;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #b42318;
+}
+
+/* Passengers and bags: minus, the number, plus. */
+.counter {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  padding: 0.6rem;
+  border-radius: 1.2rem;
+  background-color: var(--light);
+}
+
+.counterBtn {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 0.9rem;
+  background-color: var(--white);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--black);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.counterBtn:disabled {
+  color: var(--textDarkiii);
+  cursor: default;
+}
+
+.counterValue {
+  font-family: var(--CreatoDisplayBold);
+  font-size: 1.8rem;
+  text-align: center;
+  color: var(--black);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.6rem;
+}
+
+/* ── Step 2: the vehicles ── */
+.vehicles {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.vehicle {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.8rem;
+  border-radius: 1.6rem;
+  background-color: var(--light);
+  box-shadow: inset 0 0 0 1px transparent;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.vehicleOn {
+  background-color: var(--accent3Light);
+  box-shadow: inset 0 0 0 2px var(--black);
+}
+
+.vehicleTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.vehicleName,
+.vehiclePrice {
+  font-family: var(--CreatoDisplayExtraBold);
+  font-size: 2rem;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+  color: var(--black);
+}
+
+.vehicleFacts {
+  font-family: var(--IBMPlex);
+  font-size: 14px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.vehicleDesc {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+/* ── Step 3: the overview ── */
+.rows {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--light2);
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--light2);
+}
+
+.rowLabel {
+  flex: none;
+  font-family: var(--IBMPlex);
+  font-size: 14px;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.rowValue {
+  font-size: 16px;
+  line-height: 1.35;
+  text-align: right;
+  color: var(--black);
+}
+
+/* The total stands out from the lines around it. */
+.totals .row:nth-last-child(3) .rowValue,
+.totals .row:nth-last-child(3) .rowLabel {
+  font-family: var(--CreatoDisplayExtraBold);
+  font-size: 1.8rem;
+  letter-spacing: -0.3px;
+  text-transform: none;
+  color: var(--black);
+}
+
+.addons {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.addon {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.4rem 1.6rem;
+  border-radius: 1.2rem;
+  background-color: var(--light);
+  cursor: pointer;
+}
+
+.addonBox {
+  width: 1.8rem;
+  height: 1.8rem;
+  accent-color: var(--black);
+  cursor: pointer;
+}
+
+.addonName {
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--black);
+}
+
+.addonPrice {
+  font-family: var(--IBMPlex);
+  font-size: 14px;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+/* The sample card. It's a label, not a field. */
+.card {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  padding: 1.4rem 1.6rem;
+  border: 1px dashed var(--textDarkiii);
+  border-radius: 1.2rem;
+}
+
+.cardChip {
+  flex: none;
+  width: 4.2rem;
+  height: 2.8rem;
+  border-radius: 0.6rem;
+  background-color: var(--black);
+}
+
+.cardText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.cardName {
+  font-family: var(--CreatoDisplayBold);
+  font-size: 16px;
+  color: var(--black);
+}
+
+.cardNote {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+/* Booked. */
+.doneHead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2rem;
+}
+
+.doneMark {
+  display: grid;
+  place-items: center;
+  width: 5.6rem;
+  height: 5.6rem;
+  border-radius: 50%;
+  border: 1px solid var(--accent3Dark);
+  background-color: var(--accent3);
+  color: var(--black);
+}
+
+.doneCheck {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+/* A pointer to the owner's side, for when it sits under the wizard. */
+.below {
+  display: none;
+  font-family: var(--CreatoDisplayBold);
+  font-size: 16px;
+  color: var(--black);
+}
+
+/* ── Beside the wizard ── */
+.side {
+  position: sticky;
+  top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+  padding: 3rem;
+  border-radius: 2.4rem;
+  background-color: var(--light);
+}
+
+.sideHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.6rem;
+}
+
+.sideTitle {
+  font-family: var(--CreatoDisplayExtraBold);
+  font-size: 2.4rem;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.sideCount {
+  font-family: var(--IBMPlex);
+  font-size: 14px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-align: right;
+  color: var(--text);
+}
+
+.bar {
+  height: 0.6rem;
+  border-radius: 99rem;
+  overflow: hidden;
+  background-color: var(--light2);
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  border-radius: 99rem;
+  background-color: var(--black);
+  transition: width 0.4s ease;
+}
+
+.checkGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.checkStep {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--IBMPlex);
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.current {
+  padding: 0.5rem 0.8rem;
+  border-radius: 99rem;
+  background-color: var(--black);
+  font-size: 12px;
+  color: var(--white);
+}
+
+.checks {
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  padding: 1.2rem 1.4rem;
+  border-radius: 1.2rem;
+  background-color: var(--white);
+}
+
+.checkMark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background-color: var(--light);
+  color: var(--textDarkiii);
+}
+
+.checkMarkOn {
+  border: 1px solid var(--accent3Dark);
+  background-color: var(--accent3);
+  color: var(--black);
+}
+
+.checkIcon {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.checkWords {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.checkLabel {
+  font-family: var(--CreatoDisplayBold);
+  font-size: 16px;
+  line-height: 1.25;
+  color: var(--black);
+}
+
+.checkValue {
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+/* ── The owner's side, once the ride is booked: black, so it reads as the
+   other side of the same booking. ── */
+.owner {
+  background-color: var(--black);
+  color: var(--white);
+  animation: arrive 0.6s ease both;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(1.2rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .owner {
+    animation: none;
+  }
+}
+
+.owner .sideTitle {
+  color: var(--white);
+}
+
+.owner .sideCount {
+  color: rgb(255 255 255 / 65%);
+}
+
+.alert {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 2rem;
+  border-radius: 1.6rem;
+  background-color: rgb(255 255 255 / 10%);
+}
+
+.alertTag {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--IBMPlex);
+  font-size: 14px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--accent3);
+}
+
+.alertDot {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background-color: var(--accent3);
+}
+
+.alertTitle {
+  font-family: var(--CreatoDisplayExtraBold);
+  font-size: 2rem;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+  color: var(--white);
+}
+
+.alertRows {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgb(255 255 255 / 14%);
+}
+
+.owner .row {
+  border-bottom-color: rgb(255 255 255 / 14%);
+}
+
+.owner .rowLabel {
+  color: rgb(255 255 255 / 60%);
+}
+
+.owner .rowValue {
+  color: var(--white);
+}
+
+.money {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.moneyCell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.6rem;
+  border-radius: 1.4rem;
+  background-color: rgb(255 255 255 / 10%);
+}
+
+.moneyCell:first-child {
+  background-color: var(--accent3);
+  color: var(--black);
+}
+
+.moneyLabel {
+  font-family: var(--IBMPlex);
+  font-size: 14px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.moneyValue {
+  font-family: var(--CreatoDisplayExtraBold);
+  font-size: 2.6rem;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+
+.ownerNote {
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgb(255 255 255 / 70%);
+}
+
+/* The ride on the owner's calendar. */
+.calendar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.4rem 1.6rem;
+  border-radius: 1.4rem;
+  background-color: var(--white);
+  color: var(--black);
+}
+
+.calendarDay {
+  font-family: var(--CreatoDisplayBold);
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.calendarRide {
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.calendarNew {
+  padding: 0.5rem 0.9rem;
+  border-radius: 99rem;
+  border: 1px solid var(--accent3Dark);
+  background-color: var(--accent3);
+  font-family: var(--IBMPlex);
+  font-size: 12px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* One column: the wizard, then what's beside it. */
+@media screen and (max-width: 1068px) {
+  .tool {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side {
+    position: static;
+  }
+
+  .below {
+    display: block;
+  }
+
+  .waiting {
+    min-height: 40rem;
+  }
+}
+
+@media screen and (max-width: 568px) {
+  .wizard,
+  .side {
+    gap: 2.4rem;
+    padding: 2rem 1.6rem;
+    border-radius: 2rem;
+  }
+
+  /* Only the current step keeps its name. */
+  .tabs {
+    grid-template-columns: auto auto auto;
+    justify-content: start;
+  }
+
+  .tab:not(.tabOn) {
+    padding: 0.8rem;
+  }
+
+  .tab:not(.tabOn) .tabLabel {
+    display: none;
+  }
+
+  .vehicleName,
+  .vehiclePrice {
+    font-size: 1.8rem;
+  }
+
+  .row {
+    gap: 1.2rem;
+  }
+
+  .actions > * {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}

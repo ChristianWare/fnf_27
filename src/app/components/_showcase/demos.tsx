@@ -33,6 +33,7 @@ import BookingPage_UserTour from "@/components/BookingPage/UserTour/UserTour";
 import BookingPage_WhatItDoes from "@/components/BookingPage/WhatItDoes/WhatItDoes";
 import ContactPage_ContactDetails from "@/components/ContactPage/ContactDetails/ContactDetails";
 import HomePage_AboutUsIntro from "@/components/HomePage/AboutUsIntro/AboutUsIntro";
+import HomePage_BookingDemo from "@/components/HomePage/BookingDemo/BookingDemo";
 import HomePage_BookingFeatures from "@/components/HomePage/BookingFeatures/BookingFeatures";
 import HomePage_FeatureMarquee from "@/components/HomePage/FeatureMarquee/FeatureMarquee";
 import HomePage_FinalCta from "@/components/HomePage/FinalCta/FinalCta";
@@ -224,6 +225,13 @@ export const demos: Record<string, Demo> = {
   },
   "HomePage/AboutUsIntro/AboutUsIntro.tsx": {
     draw: () => <HomePage_AboutUsIntro />,
+  },
+  "HomePage/BookingDemo/BookingDemo.tsx": {
+    sample: true,
+    draw: () => <HomePage_BookingDemo />,
+  },
+  "HomePage/BookingDemo/DemoTool.tsx": {
+    note: "The booking demo inside BookingDemo. See it there.",
   },
   "HomePage/BookingFeatures/BookingFeatures.tsx": {
     draw: () => <HomePage_BookingFeatures />,

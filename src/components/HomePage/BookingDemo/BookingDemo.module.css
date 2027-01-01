@@ -1,0 +1,59 @@
+/* The demo's section: a white card like the ones around it, with the
+   heading on top, the tool under it and the fine print last. */
+.container {
+  margin: 0 0.5rem;
+  padding: 10rem 0rem;
+  border-radius: 3rem;
+  background-color: var(--white);
+  /* Where a link to this section stops. */
+  scroll-margin-top: 2rem;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
+  width: 100%;
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.heading {
+  max-width: 800px;
+}
+
+.copy {
+  max-width: 520px;
+}
+
+.fine {
+  max-width: 620px;
+  font-family: var(--IBMPlex);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.3px;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+@media screen and (max-width: 768px) {
+  .container {
+    padding: 7rem 0rem;
+  }
+
+  .content {
+    gap: 4rem;
+  }
+}
+
+@media screen and (max-width: 568px) {
+  .container {
+    padding: 5rem 0rem;
+    border-radius: 2rem;
+  }
+}
