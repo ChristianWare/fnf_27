@@ -313,9 +313,7 @@ export default function DemoTool() {
           void celebrate();
           // The same toast the dashboard uses, bottom right. It only shows
           // where a ToastProvider is around the tool (BookingDemo has one).
-          toast("Sample ride booked!", {
-            detail: "This is a demo. Nothing was booked or charged.",
-          });
+          toast("Sample ride booked!");
         },
       );
     }, 1400);
