@@ -2,7 +2,7 @@
 // exist, what the two website plans are, and where to see them. The same
 // section as TemplateVsCustom on the Websites page (the dark card over a
 // fixed picture, with two frosted cards side by side), with its own words
-// and two buttons under the cards.
+// and a button under the cards.
 
 import Image from "next/image";
 import LayoutWrapper from "@/components/shared/LayoutWrapper";
@@ -11,7 +11,6 @@ import EyeBrow from "@/components/shared/EyeBrow/EyeBrow";
 import Button from "@/components/shared/Button/Button";
 import Reveal from "@/components/shared/Reveal/Reveal";
 import BgImg from "../../../../public/images/irr.webp";
-import { CALENDAR } from "@/lib/dashboard/plans";
 
 const rows = ["Price", "Built for", "Website", "Booking"] as const;
 
@@ -57,7 +56,7 @@ export default function WebsitesStrip() {
       <LayoutWrapper>
         <div className={styles.content}>
           <div className={styles.top}>
-            <EyeBrow text='Websites' color='white' />
+            <EyeBrow text='Websites' />
             <h2
               id='websites-strip'
               className={styles.heading}
@@ -106,12 +105,6 @@ export default function WebsitesStrip() {
               btnType='white'
               text='See website plans'
               arrow
-            />
-            <Button
-              href={CALENDAR}
-              target='_blank'
-              btnType='gray'
-              text='Book a call'
             />
           </div>
         </div>

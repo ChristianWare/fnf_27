@@ -8,8 +8,11 @@ import Button from "@/components/shared/Button/Button";
 import LayoutWrapper from "@/components/shared/LayoutWrapper";
 import PulseEyeBrow from "@/components/shared/PulseEyeBrow/PulseEyeBrow";
 import Reveal from "@/components/shared/Reveal/Reveal";
-import { CALENDAR } from "@/lib/dashboard/plans";
 import styles from "./Heroii.module.css";
+
+// Where "Start free trial" goes. Nowhere yet: it's "#" until sign-up is
+// decided.
+const TRIAL = "#";
 
 export default function Heroii() {
   return (
@@ -41,13 +44,12 @@ export default function Heroii() {
             </p>
             <div className={styles.btnContainer} data-reveal>
               <Button
-                href={CALENDAR}
-                target='_blank'
+                href={TRIAL}
                 btnType='green'
                 text='Start free trial'
                 arrow
               />
-              <Button href='/contact' btnType='grayNav' text='See demo' arrow />
+              <Button href='#demo' btnType='grayNav' text='See demo' arrow />
             </div>
           </div>
         </LayoutWrapper>

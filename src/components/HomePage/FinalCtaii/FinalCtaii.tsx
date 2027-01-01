@@ -10,7 +10,6 @@ import Button from "@/components/shared/Button/Button";
 import LayoutWrapper from "@/components/shared/LayoutWrapper";
 import PulseEyeBrow from "@/components/shared/PulseEyeBrow/PulseEyeBrow";
 import Reveal from "@/components/shared/Reveal/Reveal";
-import { CALENDAR } from "@/lib/dashboard/plans";
 import Opening from "./Opening";
 import styles from "./FinalCtaii.module.css";
 
@@ -19,6 +18,10 @@ const points = [
   "Paid to your own account",
   "Cancel any time",
 ];
+
+// Where "Start free trial" goes. Nowhere yet: it's "#" until sign-up is
+// decided.
+const TRIAL = "#";
 
 export default function FinalCtaii() {
   return (
@@ -52,8 +55,7 @@ export default function FinalCtaii() {
             </p>
             <div className={styles.btnContainer} data-reveal>
               <Button
-                href={CALENDAR}
-                target='_blank'
+                href={TRIAL}
                 btnType='green'
                 text='Start free trial'
                 arrow

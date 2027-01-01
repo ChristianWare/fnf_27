@@ -1,0 +1,15 @@
+/* The placeholder: a white card like the other sections, with room above
+   the heading for the nav. */
+.container {
+  margin: 0 0.5rem;
+  padding: 16rem 0rem 12rem;
+  border-radius: 3rem;
+  background-color: var(--white);
+}
+
+@media screen and (max-width: 568px) {
+  .container {
+    padding: 12rem 0rem 8rem;
+    border-radius: 2rem;
+  }
+}

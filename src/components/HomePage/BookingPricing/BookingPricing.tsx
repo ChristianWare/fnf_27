@@ -18,7 +18,10 @@ import Button from "@/components/shared/Button/Button";
 import PulseEyeBrow from "@/components/shared/PulseEyeBrow/PulseEyeBrow";
 import Reveal from "@/components/shared/Reveal/Reveal";
 import Calendar from "@/components/shared/icons/Calendar/Calendar";
-import { CALENDAR } from "@/lib/dashboard/plans";
+
+// Where "Start free trial" goes. Nowhere yet: it's "#" until sign-up is
+// decided.
+const TRIAL = "#";
 
 const MONTHLY = 79;
 const FREE_MONTHS = 2; // when paying for the year up front
@@ -218,13 +221,17 @@ export default function BookingPricing() {
 
                 <div className={styles.btnContainer}>
                   <Button
-                    href={CALENDAR}
-                    target='_blank'
+                    href={TRIAL}
                     btnType='black'
                     text='Start free trial'
                     arrow
                   />
-                  <Button href='#demo' btnType='gray' text='See all features' />
+                  <Button
+                    href='/features'
+                    btnType='green'
+                    text='See all features'
+                    arrow
+                  />
                 </div>
                 <p className={styles.small}>
                   Card required to start. We email you 3 days before your first

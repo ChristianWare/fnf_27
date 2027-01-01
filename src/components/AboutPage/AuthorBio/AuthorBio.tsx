@@ -84,13 +84,16 @@ export default function AuthorBio({ home = false }: { home?: boolean }) {
             </dl>
 
             <div className={styles.btnContainer} data-reveal>
-              <Button
-                href={CALENDAR}
-                target='_blank'
-                btnType='black'
-                text='Book a 20-minute call'
-                arrow
-              />
+              {/* The home page keeps only the About button. */}
+              {!home && (
+                <Button
+                  href={CALENDAR}
+                  target='_blank'
+                  btnType='black'
+                  text='Book a 20-minute call'
+                  arrow
+                />
+              )}
               <Button
                 href='/about'
                 btnType='gray'

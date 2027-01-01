@@ -48,6 +48,7 @@ import Plane from "@/components/shared/icons/Plane/Plane";
 import Platform from "@/components/shared/icons/Platform/Platform";
 import Rule from "@/components/shared/icons/Rule/Rule";
 import ScatteredIcon from "@/components/shared/icons/ScatteredIcon/ScatteredIcon";
+import Search from "@/components/shared/icons/Search/Search";
 import Speedometer from "@/components/shared/icons/Speedometer/Speedometer";
 import Stariii from "@/components/shared/icons/Stariii/Stariii";
 import Target from "@/components/shared/icons/Target/Target";
@@ -101,6 +102,7 @@ export const icons: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
   "shared/icons/Platform/Platform.tsx": Platform,
   "shared/icons/Rule/Rule.tsx": Rule,
   "shared/icons/ScatteredIcon/ScatteredIcon.tsx": ScatteredIcon,
+  "shared/icons/Search/Search.tsx": Search,
   "shared/icons/Speedometer/Speedometer.tsx": Speedometer,
   "shared/icons/Stariii/Stariii.tsx": Stariii,
   "shared/icons/Target/Target.tsx": Target,

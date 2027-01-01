@@ -1,6 +1,6 @@
 /* TemplateVsCustom's styles, copied here so each section can be adjusted
-   without changing the other. The only addition is the row of buttons
-   under the cards. */
+   without changing the other. The only addition is the button under the
+   cards. */
 .container {
   position: relative;
   isolation: isolate;
@@ -152,7 +152,7 @@
   color: var(--white);
 }
 
-/* The two buttons under the cards. The gap above them is smaller than the
+/* The button under the cards. The gap above it is smaller than the
    one between the heading and the cards. */
 .btnContainer {
   display: flex;

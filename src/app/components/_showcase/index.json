@@ -2690,6 +2690,7 @@
         "/journal",
         "/pricing",
         "/privacy",
+        "/features",
         "/projects",
         "/register",
         "/services",
@@ -2797,6 +2798,7 @@
         "/journal",
         "/pricing",
         "/privacy",
+        "/features",
         "/projects",
         "/register",
         "/services",
@@ -2901,6 +2903,7 @@
         "/journal",
         "/pricing",
         "/privacy",
+        "/features",
         "/projects",
         "/services",
         "/not-found",
@@ -2932,6 +2935,7 @@
         "/journal",
         "/pricing",
         "/privacy",
+        "/features",
         "/projects",
         "/services",
         "/not-found",
@@ -2992,6 +2996,7 @@
         "/journal",
         "/pricing",
         "/privacy",
+        "/features",
         "/projects",
         "/register",
         "/services",
@@ -3300,6 +3305,7 @@
         "/journal",
         "/pricing",
         "/privacy",
+        "/features",
         "/projects",
         "/services",
         "/not-found",
@@ -3317,6 +3323,7 @@
       "inside": [
         "Footer",
         "OneLink",
+        "PageMock",
         "ShareArticle"
       ]
     },
@@ -3359,6 +3366,7 @@
         "/journal",
         "/pricing",
         "/privacy",
+        "/features",
         "/projects",
         "/services",
         "/not-found",
@@ -3375,7 +3383,8 @@
       ],
       "inside": [
         "Footer",
-        "OneLink"
+        "OneLink",
+        "ProfileMock"
       ]
     },
     {
@@ -3472,6 +3481,7 @@
         "/journal",
         "/pricing",
         "/privacy",
+        "/features",
         "/projects",
         "/services",
         "/not-found",
@@ -3775,6 +3785,19 @@
       ]
     },
     {
+      "file": "src/components/shared/icons/Search/Search.tsx",
+      "folder": "shared",
+      "name": "Search",
+      "parts": [],
+      "client": false,
+      "usedOn": [
+        "/"
+      ],
+      "inside": [
+        "ListingMock"
+      ]
+    },
+    {
       "file": "src/components/shared/icons/Speedometer/Speedometer.tsx",
       "folder": "shared",
       "name": "Speedometer",
@@ -3882,6 +3905,7 @@
         "/journal",
         "/pricing",
         "/privacy",
+        "/features",
         "/projects",
         "/register",
         "/services",
@@ -3996,6 +4020,7 @@
         "/journal",
         "/pricing",
         "/privacy",
+        "/features",
         "/projects",
         "/register",
         "/services",
@@ -4096,6 +4121,7 @@
         "/journal",
         "/pricing",
         "/privacy",
+        "/features",
         "/projects",
         "/register",
         "/services",
@@ -4234,6 +4260,7 @@
         "/journal",
         "/pricing",
         "/privacy",
+        "/features",
         "/projects",
         "/services",
         "/not-found",

@@ -1,5 +1,6 @@
-// A made-up social profile for "Your Business Here", the kind with a grid
-// of posts: a logo, a few lines of bio, plain gray squares for the posts,
+// A made-up social profile, "Your Instagram Profile", the kind with a grid
+// of posts: a profile picture with a colored ring around it and the
+// Instagram icon in the middle, a few lines of bio, gray squares for posts,
 // and the booking link pulsing where a link in bio goes. It's a drawing,
 // not a real account or a real app: nothing in it can be clicked, and the
 // numbers are placeholders.
@@ -10,9 +11,10 @@
 
 import styles from "./ProfileMock.module.css";
 import { BookingLink, Logo } from "./MockBits";
+import Instagram from "@/components/shared/icons/Instagram/Instagram";
 
 const USER = "yourbusiness";
-const NAME = "Your Business Here";
+const NAME = "Your Instagram Profile";
 const BIO = [
   "Private car service",
   "Airport rides, events and nights out",
@@ -70,7 +72,7 @@ export default function ProfileMock() {
     <div
       className={styles.mock}
       role='img'
-      aria-label='A sample social profile for Your Business Here, with a booking link in its bio'
+      aria-label='A sample Instagram profile, with a booking link in its bio'
     >
       {/* Bigger screens: the wide layout. */}
       <div className={styles.wide} aria-hidden='true'>
@@ -82,10 +84,10 @@ export default function ProfileMock() {
         <div className={styles.main}>
           <div className={styles.head}>
             <span className={styles.logoWide}>
-              <Logo size={13} />
+              <Logo size={13} ring='color' Icon={Instagram} />
             </span>
             <span className={styles.logoNarrow}>
-              <Logo size={9} />
+              <Logo size={9} ring='color' Icon={Instagram} />
             </span>
             <div className={styles.info}>
               <span className={styles.user}>{USER}</span>
@@ -119,7 +121,7 @@ export default function ProfileMock() {
         </div>
         <div className={styles.tallBody}>
           <div className={styles.tallHead}>
-            <Logo size={8} />
+            <Logo size={8} ring='color' Icon={Instagram} />
             <div className={styles.tallStats}>
               {STATS.map((stat) => (
                 <span key={stat.label}>

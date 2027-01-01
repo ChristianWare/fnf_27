@@ -313,9 +313,12 @@
   }
 
   /* The cover picture, with the logo sitting half over its bottom edge. */
+  /* On a short screen the cover gives up some height, but never so much
+     that the profile picture rides up over the name above it. */
   .cover {
     position: relative;
     height: 8rem;
+    min-height: 4.6rem;
     margin-bottom: 4.6rem;
     background-color: var(--m-fill2);
   }

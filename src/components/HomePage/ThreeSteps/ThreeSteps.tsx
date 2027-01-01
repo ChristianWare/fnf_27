@@ -12,7 +12,6 @@ import LinkIcon from "@/components/shared/icons/LinkIcon/LinkIcon";
 import MouseIcon from "@/components/shared/icons/MouseIcon/MouseIcon";
 import Payment from "@/components/shared/icons/Payment/Payment";
 import Speedometer from "@/components/shared/icons/Speedometer/Speedometer";
-import { CALENDAR } from "@/lib/dashboard/plans";
 
 type Step = {
   id: number;
@@ -80,10 +79,9 @@ export default function ThreeSteps() {
           </p>
           <div data-reveal>
             <Button
-              href={CALENDAR}
-              target='_blank'
+              href='/features'
               btnType='black'
-              text='Start free trial'
+              text='See all Features'
               arrow
             />
           </div>

@@ -8,7 +8,6 @@ import styles from "./WhoItsFor.module.css";
 import EyeBrow from "@/components/shared/EyeBrow/EyeBrow";
 import Button from "@/components/shared/Button/Button";
 import Reveal from "@/components/shared/Reveal/Reveal";
-import { CALENDAR } from "@/lib/dashboard/plans";
 
 const fits = [
   {
@@ -30,6 +29,10 @@ const fits = [
     desc: "You want a deposit in hand before you roll.",
   },
 ];
+
+// Where "Start free trial" goes. Nowhere yet: it's "#" until sign-up is
+// decided.
+const TRIAL = "#";
 
 export default function WhoItsFor() {
   return (
@@ -56,8 +59,7 @@ export default function WhoItsFor() {
             </div>
             <div className={styles.topRight}>
               <Button
-                href={CALENDAR}
-                target='_blank'
+                href={TRIAL}
                 btnType='white'
                 text='Start free trial'
                 arrow

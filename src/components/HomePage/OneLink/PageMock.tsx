@@ -1,5 +1,6 @@
-// A made-up business page for "Your Business Here", the kind with a
-// details card beside the posts: a logo, the name, a line about the
+// A made-up business page, "Your Facebook Profile", the kind with a
+// details card beside the posts: a profile picture with a blue ring and
+// the Facebook icon in the middle, the name, a line about the
 // business, and the booking link pulsing under "Links". It's a drawing,
 // not a real page or a real app: nothing in it can be clicked, and the
 // numbers are placeholders.
@@ -9,8 +10,9 @@
 
 import styles from "./PageMock.module.css";
 import { Bar, BookingLink, Logo } from "./MockBits";
+import Facebook from "@/components/shared/icons/Facebook/Facebook";
 
-const NAME = "Your Business Here";
+const NAME = "Your Facebook Profile";
 const COUNTS = "1,280 followers · 312 following";
 const ABOUT = "Private car service. Airport rides, events and nights out.";
 
@@ -40,7 +42,7 @@ export default function PageMock() {
     <div
       className={styles.mock}
       role='img'
-      aria-label='A sample business page for Your Business Here, with a booking link under Links'
+      aria-label='A sample Facebook page, with a booking link under Links'
     >
       {/* Bigger screens: the wide layout. */}
       <div className={styles.wide} aria-hidden='true'>
@@ -57,10 +59,10 @@ export default function PageMock() {
 
         <div className={styles.head}>
           <span className={styles.logoWide}>
-            <Logo size={11} />
+            <Logo size={11} ring='blue' Icon={Facebook} />
           </span>
           <span className={styles.logoNarrow}>
-            <Logo size={8} />
+            <Logo size={8} ring='blue' Icon={Facebook} />
           </span>
           <div className={styles.info}>
             <span className={styles.name}>{NAME}</span>
@@ -95,7 +97,7 @@ export default function PageMock() {
           <div className={styles.card}>
             <span className={styles.cardTitle}>Posts</span>
             <span className={styles.postHead}>
-              <Logo size={3.6} />
+              <Logo size={3.6} Icon={Facebook} />
               <span className={styles.postWho}>
                 <Bar width='14rem' />
                 <Bar width='8rem' />
@@ -115,7 +117,7 @@ export default function PageMock() {
         </div>
         <div className={styles.cover}>
           <span className={styles.coverLogo}>
-            <Logo size={8} />
+            <Logo size={8} ring='blue' Icon={Facebook} />
           </span>
         </div>
         <div className={styles.tallInfo}>

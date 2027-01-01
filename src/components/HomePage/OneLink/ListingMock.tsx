@@ -1,4 +1,4 @@
-// A made-up business listing for "Your Business Here", the kind a search
+// A made-up business listing, "Your Google Profile", the kind a search
 // for "black car service near me" brings up: the search bar, the results,
 // and the business's own panel with the booking link pulsing where its
 // website button goes. It's a drawing, not a real listing or a real
@@ -10,8 +10,11 @@
 
 import styles from "./ListingMock.module.css";
 import { Bar, BookingLink, Stars } from "./MockBits";
+// The icon to the left of the search field. To use a different one, point
+// this line at another file in the icons folder.
+import SearchIcon from "@/components/shared/icons/Search/Search";
 
-const NAME = "Your Business Here";
+const NAME = "Your Google Profile";
 const KIND = "Transportation service";
 const QUERY = "black car service near me";
 
@@ -60,12 +63,12 @@ export default function ListingMock() {
     <div
       className={styles.mock}
       role='img'
-      aria-label='A sample search listing for Your Business Here, with a booking link where its website button goes'
+      aria-label='A sample Google listing, with a booking link where its website button goes'
     >
       {/* Bigger screens: the wide layout. */}
       <div className={styles.wide} aria-hidden='true'>
         <div className={styles.top}>
-          <span className={styles.brand} />
+          <SearchIcon className={styles.brand} />
           <span className={styles.search}>
             {QUERY}
             <i />
@@ -106,6 +109,7 @@ export default function ListingMock() {
       {/* Phones: the tall layout, as a phone screen. */}
       <div className={styles.tall} aria-hidden='true'>
         <div className={styles.tallTop}>
+          <SearchIcon className={styles.brand} />
           <span className={styles.search}>
             {QUERY}
             <i />

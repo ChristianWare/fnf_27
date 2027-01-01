@@ -1,7 +1,8 @@
 // Pieces the three sample profiles share: the pulsing booking link, the
-// "Your logo" circle, and the gray bars that stand in for lines of text.
+// profile picture circle, and the gray bars that stand in for lines of
+// text.
 
-import type { CSSProperties } from "react";
+import type { ComponentType, CSSProperties, SVGProps } from "react";
 import styles from "./MockBits.module.css";
 import LinkIcon from "@/components/shared/icons/LinkIcon/LinkIcon";
 
@@ -15,14 +16,33 @@ export function BookingLink() {
   );
 }
 
-/** Where the business's logo goes. `size` is in rem. */
-export function Logo({ size }: { size: number }) {
+/** Where the business's profile picture goes. `size` is in rem, ring and
+ *  all. With an `Icon` the circle shows that icon in place of the words
+ *  "Your logo". With a `ring` it gets a colored ring around it: "color"
+ *  for a many-colored one, "blue" for a plain blue one. */
+export function Logo({
+  size,
+  ring,
+  Icon,
+}: {
+  size: number;
+  ring?: "color" | "blue";
+  Icon?: ComponentType<SVGProps<SVGSVGElement>>;
+}) {
+  const sized = { "--size": `${size}rem` } as CSSProperties;
+  const logo = (
+    <span className={styles.logo} style={ring ? undefined : sized}>
+      {Icon ? <Icon className={styles.logoMark} /> : "Your logo"}
+    </span>
+  );
+  if (!ring) return logo;
+
   return (
     <span
-      className={styles.logo}
-      style={{ "--size": `${size}rem` } as CSSProperties}
+      className={`${styles.ring} ${ring === "blue" ? styles.ringBlue : styles.ringColor}`}
+      style={sized}
     >
-      Your logo
+      {logo}
     </span>
   );
 }

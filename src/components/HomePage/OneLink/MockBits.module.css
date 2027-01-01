@@ -62,6 +62,51 @@
   color: var(--m-muted);
 }
 
+/* The icon in the middle of a profile picture. */
+.logoMark {
+  width: 38%;
+  height: 38%;
+  color: var(--m-ink);
+}
+
+/* A colored ring around the profile picture. The ring is the outer
+   circle's background; the picture sits inside it with a border in the
+   profile's own background color, which makes the gap between the two. */
+.ring {
+  --thick: max(0.25rem, calc(var(--size) * 0.035));
+
+  flex: none;
+  display: grid;
+  width: var(--size);
+  height: var(--size);
+  padding: var(--thick);
+  border-radius: 50%;
+}
+
+.ringColor {
+  background: linear-gradient(
+    45deg,
+    #ffd34e 0%,
+    #ff7a3d 30%,
+    #f0407f 62%,
+    #8b5cf6 100%
+  );
+}
+
+.ringBlue {
+  background: #2f7bff;
+}
+
+/* Solid behind the picture, so the ring doesn't show through it. */
+.ring .logo {
+  width: 100%;
+  height: 100%;
+  border: var(--thick) solid var(--m-bg);
+  background:
+    linear-gradient(var(--m-fill), var(--m-fill)) padding-box,
+    var(--m-bg);
+}
+
 .bar {
   display: block;
   max-width: 100%;

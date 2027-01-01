@@ -251,6 +251,12 @@
   border-top-style: dashed;
 }
 
+/* The three steps' icons are green. The pointer in the result row stays
+   black on its white tile. */
+.row:not(.rowResult) .icon {
+  color: var(--accent3);
+}
+
 .rowResult .iconTile {
   background-color: var(--white);
   color: var(--black);
