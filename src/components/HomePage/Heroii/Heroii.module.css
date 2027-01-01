@@ -148,6 +148,10 @@
     gap: 1.5rem;
   }
 
+  .copy {
+    display: none;
+  }
+
   .btnContainer {
     display: grid;
     width: 90%;
