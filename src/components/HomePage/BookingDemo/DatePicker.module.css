@@ -179,6 +179,7 @@
   line-height: 1;
   color: var(--black);
   cursor: pointer;
+  letter-spacing: .7px;
   transition:
     background-color 0.15s ease,
     color 0.15s ease;
